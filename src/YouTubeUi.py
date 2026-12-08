@@ -26,11 +26,12 @@ from Screens.InfoBar import InfoBar, MoviePlayer
 from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 from Tools.BoundFunction import boundFunction
-from Tools.Directories import resolveFilename, SCOPE_HDD, SCOPE_PLUGINS
+from Tools.Directories import resolveFilename, SCOPE_CONFIG, SCOPE_HDD, SCOPE_PLUGINS
 from Tools.LoadPixmap import LoadPixmap
 
 from .compat import compat_urlretrieve
 from .compat import SUBURI
+from .YouTubeFavorites import YouTubeFavorites, channel_id
 
 from . import _, screenwidth
 from . import ngettext
@@ -390,6 +391,7 @@ class YouTubeMain(Screen):
 		self.thumbnails = {'default': ''}  # Set default for python 2.7 test workaround
 		self.use_picload = True
 		self.ytapi = None
+		self.favorites = YouTubeFavorites(resolveFilename(SCOPE_CONFIG, 'YouTubeFavorites.json'))
 		self.yts = [{}]
 		self.onLayoutFinish.append(self.layoutFinish)
 		self.onClose.append(self.cleanVariables)
@@ -474,6 +476,7 @@ class YouTubeMain(Screen):
 		))
 		if self.is_auth:
 			self.createDefEntryList([('MyFeeds', _('My feeds'))], True)
+		self.createDefEntryList([('Favorites', _('Favorite channels'))], True)
 		self.showButtons()
 		self.setEntryList()
 
@@ -512,6 +515,53 @@ class YouTubeMain(Screen):
 			('my_playlists', _('Playlists'))
 		))
 		self.setEntryList()
+
+	def createFavoritesList(self):
+		entry_list = self.favorites.entries()
+		if not entry_list:
+			self.yts.pop(0)
+			self.session.open(MessageBox,
+					_('There are no favorite channels yet.\nUse the menu button in a video or channel list to add a channel.'),
+					MessageBox.TYPE_INFO, timeout=8)
+			return
+		if len(entry_list) > 1:
+			entry_list.insert(0, ('recent_subscr', '', None, _('Recent'), '', '',
+				None, None, None, None, None, ''))
+		self.yts[0]['list'] = 'playlist'
+		self.yts[0]['favorites'] = True
+		self.yts[0]['title'] = _('Favorite channels')
+		self.yts[0]['entry_list'] = entry_list
+		self.setEntryList()
+
+	def favoriteChannel(self):
+		"""Channel id, title and thumbnail of the selected entry, if it is a channel."""
+		current = self['list'].getCurrent()
+		if not current:
+			return None
+		_list = self.yts[0]['list']
+		if _list == 'videolist':
+			title = ''
+			prefix = _('Channel ')
+			if current[7] and current[7].startswith(prefix):
+				title = current[7][len(prefix):].split('\n', 1)[0]
+			return current[10], title, ''
+		if _list == 'channel' or (_list == 'playlist' and (self.yts[0].get('favorites') or
+				(self.yts[1]['list'] == 'myfeeds' and len(self.yts) == 3))):
+			if channel_id(current[0]):
+				return current[0], current[3], current[1]
+		return None
+
+	def updateFavoritesList(self, index=None):
+		"""Rebuild the favorites list after a change, if it is the current list."""
+		if not self.yts[0].get('favorites'):
+			return
+		if not self.favorites.channels:
+			self.cancel()
+			return
+		if index is None:
+			index = self['list'].index
+		self.createFavoritesList()
+		self['list'].index = min(index, self['list'].count() - 1)
 
 	def screenCallback(self, text, action):
 		self.yts[0]['title'] = text
@@ -708,6 +758,8 @@ class YouTubeMain(Screen):
 				self.createFeedList()
 			elif current[0] == 'MyFeeds':
 				self.createMyFeedList()
+			elif current[0] == 'Favorites':
+				self.createFavoritesList()
 			elif self.yts[1]['list'] == 'search':
 				from .YouTubeSearch import YouTubeSearch
 				self.session.openWithCallback(self.searchScreenCallback, YouTubeSearch, current[0])
@@ -1129,7 +1181,10 @@ class YouTubeMain(Screen):
 			else:
 				if self.yts[0]['list'] != 'videolist':
 					self['info'].hide()
-				self.setEntryList()
+				if self.yts[0].get('favorites'):
+					self.updateFavoritesList(self.yts[0].get('index', 0))
+				else:
+					self.setEntryList()
 
 	def openMenu(self):
 		if self.yts[0]['list'] == 'main':
@@ -1152,6 +1207,12 @@ class YouTubeMain(Screen):
 				elif self.yts[0]['list'] == 'playlist' and self.yts[1]['list'] == 'myfeeds' and \
 						len(self.yts) == 3:
 					clist += ((_('Unsubscribe'), 'unsubscribe'),)
+			favorite = self.favoriteChannel()
+			if favorite and channel_id(favorite[0]):
+				if self.favorites.contains(favorite[0]):
+					clist += ((_('Remove channel from favorites'), 'fav_remove'),)
+				else:
+					clist += ((_('Add channel to favorites'), 'fav_add'),)
 			if self.yts[0]['list'] == 'videolist':
 				clist += ((_('Search'), 'search'),
 						(_('Download video'), 'download'),)
@@ -1184,6 +1245,19 @@ class YouTubeMain(Screen):
 				msg = self.subscribeChannel(current)
 			elif answer == 'unsubscribe':
 				msg = self.unsubscribeChannel()
+			elif answer == 'fav_add':
+				_id, title, thumbnail = self.favoriteChannel()
+				if self.favorites.add(_id, title, thumbnail):
+					msg = _('Added to favorites!')
+				else:
+					msg = ERROR_WARNING
+			elif answer == 'fav_remove':
+				_id = self.favoriteChannel()[0]
+				if self.favorites.remove(_id):
+					msg = _('Removed from favorites!')
+					self.updateFavoritesList()
+				else:
+					msg = ERROR_WARNING
 			elif answer == 'search':
 				clist = ((_('Search for similar'), 'similar'),
 						(_('Videos from this video channel'), 'channel_videos'),)
