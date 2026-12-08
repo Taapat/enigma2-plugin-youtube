@@ -517,3 +517,9 @@ msgstr "Ditambahkan ke favorit!"
 
 msgid "Removed from favorites!"
 msgstr "Dihapus dari favorit!"
+
+msgid "Merged file format:"
+msgstr "Format file gabungan:"
+
+msgid "Container of the merged video file. MKV and MP4 can be played on PC, TV and phone, TS is the receiver recording format."
+msgstr "Kontainer file video gabungan. MKV dan MP4 dapat diputar di PC, TV, dan ponsel, TS adalah format rekaman penerima."

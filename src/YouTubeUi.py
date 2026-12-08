@@ -96,6 +96,8 @@ config.plugins.YouTube.login = ConfigYesNo(default=False)
 config.plugins.YouTube.downloadDir = ConfigDirectory(default=resolveFilename(SCOPE_HDD))
 config.plugins.YouTube.useDashMP4 = ConfigYesNo(default=True)
 config.plugins.YouTube.mergeFiles = ConfigYesNo(default=False)
+config.plugins.YouTube.mergeFormat = ConfigSelection(default='mkv', choices=[
+	('mkv', 'MKV'), ('mp4', 'MP4'), ('ts', 'TS')])
 config.plugins.YouTube.player = ConfigSelection(default='4097', choices=[
 	('4097', _('Default')), ('5002', _('Exteplayer')), ('5001', _('Gstplayer'))])
 
@@ -1339,7 +1341,7 @@ class YouTubeMain(Screen):
 			else:
 				job_title = title[:20]
 			outputfile = os.path.join(download_dir, title.replace('/', '-').replace("'", '’') + '.mp4')
-			for x in ('%s.mp4', '%s.m4a', '%s_suburi.mp4', '%s.ts'):
+			for x in ('%s.mp4', '%s.m4a', '%s_suburi.mp4', '%s.ts', '%s.mkv'):
 				if os.path.exists(x % outputfile[:-4]):
 					msg = _('Sorry, this file already exists:\n%s') % title
 					break
@@ -1354,7 +1356,9 @@ class YouTubeMain(Screen):
 					outputfile = outputfile[:-4] + '_suburi.mp4'
 				job_manager.AddJob(DownloadJob(url, outputfile, job_title, self.downloadStop))
 				try:
-					with open('%s.ts.meta' % outputfile[:-11], 'w') as meta_file:
+					meta_ext = config.plugins.YouTube.mergeFormat.value if outputfile.endswith('_suburi.mp4') else 'mp4'
+					meta_base = outputfile[:-11] if outputfile.endswith('_suburi.mp4') else outputfile[:-4]
+					with open('%s.%s.meta' % (meta_base, meta_ext), 'w') as meta_file:
 						meta_file.write('\n%s\n%s\n\n\n\n\n\n\n0\n' % (title.replace('\n', ' '), current[7].replace('\n', ' ')))
 				except IOError as e:
 					print('[YouTube] Meta file creation error', e)
@@ -1559,6 +1563,9 @@ class YouTubeSetup(ConfigListScreen, Screen):
 			self.list.append((_('Merge downloaded files:'),
 				config.plugins.YouTube.mergeFiles,
 				_('FFmpeg will be used to merge downloaded DASH video and audio files.\nFFmpeg will be installed if necessary.')))
+			self.list.append((_('Merged file format:'),
+				config.plugins.YouTube.mergeFormat,
+				_('Container of the merged video file. MKV and MP4 can be played on PC, TV and phone, TS is the receiver recording format.')))
 		for p in plugins.getPlugins(where=PluginDescriptor.WHERE_MENU):
 			if 'ServiceApp' in p.path:
 				self.list.append((_('Media player:'),

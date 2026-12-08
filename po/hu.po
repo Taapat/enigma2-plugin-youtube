@@ -515,3 +515,9 @@ msgstr "Hozzáadva a kedvencekhez!"
 
 msgid "Removed from favorites!"
 msgstr "Eltávolítva a kedvencekből!"
+
+msgid "Merged file format:"
+msgstr "Egyesített fájl formátuma:"
+
+msgid "Container of the merged video file. MKV and MP4 can be played on PC, TV and phone, TS is the receiver recording format."
+msgstr "Az egyesített videofájl konténere. Az MKV és az MP4 lejátszható számítógépen, tévén és telefonon, a TS a vevő felvételi formátuma."
