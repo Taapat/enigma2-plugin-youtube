@@ -525,3 +525,9 @@ msgstr "Formato del file unito:"
 
 msgid "Container of the merged video file. MKV and MP4 can be played on PC, TV and phone, TS is the receiver recording format."
 msgstr "Contenitore del file video unito. MKV e MP4 si riproducono su PC, TV e telefono, TS è il formato di registrazione del ricevitore."
+
+msgid "Search history size:"
+msgstr "Dimensione della cronologia di ricerca:"
+
+msgid "How many searches are kept in the history."
+msgstr "Quante ricerche vengono conservate nella cronologia."

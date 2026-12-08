@@ -516,3 +516,9 @@ msgstr "Формат на обединения файл:"
 
 msgid "Container of the merged video file. MKV and MP4 can be played on PC, TV and phone, TS is the receiver recording format."
 msgstr "Контейнер на обединения видеофайл. MKV и MP4 се възпроизвеждат на компютър, телевизор и телефон, TS е форматът на записите на приемника."
+
+msgid "Search history size:"
+msgstr "Размер на историята на търсенето:"
+
+msgid "How many searches are kept in the history."
+msgstr "Колко търсения се пазят в историята."

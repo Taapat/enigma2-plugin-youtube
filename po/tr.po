@@ -529,3 +529,9 @@ msgstr "Birleştirilmiş dosya biçimi:"
 
 msgid "Container of the merged video file. MKV and MP4 can be played on PC, TV and phone, TS is the receiver recording format."
 msgstr "Birleştirilmiş video dosyasının kapsayıcısı. MKV ve MP4 bilgisayarda, televizyonda ve telefonda oynatılabilir, TS alıcının kayıt biçimidir."
+
+msgid "Search history size:"
+msgstr "Arama geçmişi boyutu:"
+
+msgid "How many searches are kept in the history."
+msgstr "Geçmişte kaç arama saklanacağı."

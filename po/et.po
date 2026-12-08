@@ -524,3 +524,9 @@ msgstr "Ühendatud faili vorming:"
 
 msgid "Container of the merged video file. MKV and MP4 can be played on PC, TV and phone, TS is the receiver recording format."
 msgstr "Ühendatud videofaili konteiner. MKV ja MP4 mängivad arvutis, teleris ja telefonis, TS on vastuvõtja salvestusvorming."
+
+msgid "Search history size:"
+msgstr "Otsinguajaloo suurus:"
+
+msgid "How many searches are kept in the history."
+msgstr "Mitu otsingut ajaloos hoitakse."

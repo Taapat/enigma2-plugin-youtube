@@ -477,3 +477,9 @@ msgstr ""
 
 msgid "Container of the merged video file. MKV and MP4 can be played on PC, TV and phone, TS is the receiver recording format."
 msgstr ""
+
+msgid "Search history size:"
+msgstr ""
+
+msgid "How many searches are kept in the history."
+msgstr ""

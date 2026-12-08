@@ -526,3 +526,9 @@ msgstr "Format file gabungan:"
 
 msgid "Container of the merged video file. MKV and MP4 can be played on PC, TV and phone, TS is the receiver recording format."
 msgstr "Kontainer file video gabungan. MKV dan MP4 dapat diputar di PC, TV, dan ponsel, TS adalah format rekaman penerima."
+
+msgid "Search history size:"
+msgstr "Ukuran riwayat pencarian:"
+
+msgid "How many searches are kept in the history."
+msgstr "Berapa banyak pencarian yang disimpan dalam riwayat."

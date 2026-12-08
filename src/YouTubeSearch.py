@@ -281,8 +281,7 @@ class YouTubeSearch(Screen, ConfigListScreen):
 				if search_value in self.searchHistory:
 					self.searchHistory.remove(search_value)
 				self.searchHistory.insert(0, search_value)
-				if len(self.searchHistory) > 41:
-					self.searchHistory.pop()
+				del self.searchHistory[int(config.plugins.YouTube.searchHistorySize.value):]
 				config.plugins.YouTube.searchHistoryDict[self.curList].value = self.searchHistory
 				config.plugins.YouTube.searchHistoryDict[self.curList].save()
 			self.close(search_value)
