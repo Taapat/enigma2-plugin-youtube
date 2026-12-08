@@ -520,3 +520,9 @@ msgstr "Favorilere eklendi!"
 
 msgid "Removed from favorites!"
 msgstr "Favorilerden kaldırıldı!"
+
+msgid "Search history size:"
+msgstr "Arama geçmişi boyutu:"
+
+msgid "How many searches are kept in the history."
+msgstr "Geçmişte kaç arama saklanacağı."

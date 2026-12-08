@@ -515,3 +515,9 @@ msgstr "Pievienots izlasei!"
 
 msgid "Removed from favorites!"
 msgstr "Noņemts no izlases!"
+
+msgid "Search history size:"
+msgstr "Meklēšanas vēstures lielums:"
+
+msgid "How many searches are kept in the history."
+msgstr "Cik meklējumu tiek saglabāts vēsturē."

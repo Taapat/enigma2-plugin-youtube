@@ -514,3 +514,9 @@ msgstr "Pridané do obľúbených!"
 
 msgid "Removed from favorites!"
 msgstr "Odstránené z obľúbených!"
+
+msgid "Search history size:"
+msgstr "Veľkosť histórie vyhľadávania:"
+
+msgid "How many searches are kept in the history."
+msgstr "Koľko vyhľadávaní sa uchováva v histórii."

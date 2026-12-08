@@ -517,3 +517,9 @@ msgstr "Ditambahkan ke favorit!"
 
 msgid "Removed from favorites!"
 msgstr "Dihapus dari favorit!"
+
+msgid "Search history size:"
+msgstr "Ukuran riwayat pencarian:"
+
+msgid "How many searches are kept in the history."
+msgstr "Berapa banyak pencarian yang disimpan dalam riwayat."

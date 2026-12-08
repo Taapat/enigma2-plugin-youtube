@@ -505,3 +505,9 @@ msgstr "Toegevoegd aan favorieten!"
 
 msgid "Removed from favorites!"
 msgstr "Verwijderd uit favorieten!"
+
+msgid "Search history size:"
+msgstr "Grootte zoekgeschiedenis:"
+
+msgid "How many searches are kept in the history."
+msgstr "Hoeveel zoekopdrachten in de geschiedenis worden bewaard."
