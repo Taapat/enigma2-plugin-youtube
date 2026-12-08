@@ -512,3 +512,6 @@ msgstr "Lisätty suosikkeihin!"
 
 msgid "Removed from favorites!"
 msgstr "Poistettu suosikeista!"
+
+msgid "Upcoming live broadcast"
+msgstr "Tuleva suora lähetys"

@@ -514,3 +514,6 @@ msgstr "Добавлено в избранное!"
 
 msgid "Removed from favorites!"
 msgstr "Удалено из избранного!"
+
+msgid "Upcoming live broadcast"
+msgstr "Запланированная трансляция"

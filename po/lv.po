@@ -515,3 +515,6 @@ msgstr "Pievienots izlasei!"
 
 msgid "Removed from favorites!"
 msgstr "Noņemts no izlases!"
+
+msgid "Upcoming live broadcast"
+msgstr "Plānota tiešraide"

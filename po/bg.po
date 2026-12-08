@@ -507,3 +507,6 @@ msgstr "Добавено в любими!"
 
 msgid "Removed from favorites!"
 msgstr "Премахнато от любими!"
+
+msgid "Upcoming live broadcast"
+msgstr "Предстоящо предаване на живо"

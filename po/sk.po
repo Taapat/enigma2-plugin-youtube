@@ -514,3 +514,6 @@ msgstr "Pridané do obľúbených!"
 
 msgid "Removed from favorites!"
 msgstr "Odstránené z obľúbených!"
+
+msgid "Upcoming live broadcast"
+msgstr "Plánované živé vysielanie"

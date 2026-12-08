@@ -515,3 +515,6 @@ msgstr "Hozzáadva a kedvencekhez!"
 
 msgid "Removed from favorites!"
 msgstr "Eltávolítva a kedvencekből!"
+
+msgid "Upcoming live broadcast"
+msgstr "Ütemezett élő közvetítés"
