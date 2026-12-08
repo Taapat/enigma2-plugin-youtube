@@ -495,3 +495,9 @@ msgstr "Αφαιρέθηκε από τα αγαπημένα!"
 
 msgid "Upcoming live broadcast"
 msgstr "Προγραμματισμένη ζωντανή μετάδοση"
+
+msgid "Merged file format:"
+msgstr "Μορφή συγχωνευμένου αρχείου:"
+
+msgid "Container of the merged video file. MKV and MP4 can be played on PC, TV and phone, TS is the receiver recording format."
+msgstr "Μορφή του συγχωνευμένου αρχείου βίντεο. Τα MKV και MP4 αναπαράγονται σε υπολογιστή, τηλεόραση και κινητό, το TS είναι η μορφή εγγραφής του δέκτη."

@@ -518,3 +518,9 @@ msgstr "Noņemts no izlases!"
 
 msgid "Upcoming live broadcast"
 msgstr "Plānota tiešraide"
+
+msgid "Merged file format:"
+msgstr "Apvienotā faila formāts:"
+
+msgid "Container of the merged video file. MKV and MP4 can be played on PC, TV and phone, TS is the receiver recording format."
+msgstr "Apvienotā video faila konteiners. MKV un MP4 var atskaņot datorā, televizorā un tālrunī, TS ir uztvērēja ierakstu formāts."

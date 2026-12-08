@@ -517,3 +517,9 @@ msgstr "Удалено из избранного!"
 
 msgid "Upcoming live broadcast"
 msgstr "Запланированная трансляция"
+
+msgid "Merged file format:"
+msgstr "Формат объединённого файла:"
+
+msgid "Container of the merged video file. MKV and MP4 can be played on PC, TV and phone, TS is the receiver recording format."
+msgstr "Контейнер объединённого видеофайла. MKV и MP4 воспроизводятся на компьютере, телевизоре и телефоне, TS — формат записей ресивера."

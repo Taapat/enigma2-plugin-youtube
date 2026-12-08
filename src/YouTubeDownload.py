@@ -77,14 +77,22 @@ class DownloadTask(Task):
 		self.downloadStop()
 		if '_suburi.mp4' in self.outputfile and \
 			config.plugins.YouTube.mergeFiles.value and \
-			os.path.exists('%s.m4a' % self.outputfile[:-11]) and \
-			not os.path.exists('%s.ts' % self.outputfile[:-11]):
+			os.path.exists('%s.m4a' % self.outputfile[:-11]):
+			self.mergeFormat = config.plugins.YouTube.mergeFormat.value
+			merged = '%s.%s' % (self.outputfile[:-11], self.mergeFormat)
+			if os.path.exists(merged):
+				return
+			extra = ' -movflags +faststart' if self.mergeFormat == 'mp4' else ''
 			from Components.Console import Console
-			Console().ePopen("ffmpeg -i '%s' -i '%s.m4a' -c copy '%s.ts'" % (self.outputfile,
-				self.outputfile[:-11], self.outputfile[:-11]), self.mergeCompleted)
+
+			def q(path):
+				return "'%s'" % path.replace("'", "'\\''")
+			Console().ePopen('ffmpeg -loglevel error -i %s -i %s -map 0:v:0 -map 1:a:0 -c copy%s %s' % (
+				q(self.outputfile), q('%s.m4a' % self.outputfile[:-11]), extra, q(merged)), self.mergeCompleted)
 
 	def mergeCompleted(self, result, retval, extra_args):
-		if os.path.exists('%s.ts' % self.outputfile[:-11]):
+		merged = '%s.%s' % (self.outputfile[:-11], getattr(self, 'mergeFormat', 'ts'))
+		if retval == 0 and os.path.exists(merged) and os.path.getsize(merged) > 0:
 			try:
 				os.remove(self.outputfile)
 				os.remove('%s.m4a' % self.outputfile[:-11])
