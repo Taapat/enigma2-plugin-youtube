@@ -1,3 +1,7 @@
+#
+msgid ""
+msgstr ""
+
 #, python-format
 msgid "  (%d-%d of %d)"
 msgstr ""
@@ -443,4 +447,24 @@ msgid "YouTube setup"
 msgstr ""
 
 msgid "YouTube starting. Please wait..."
+msgstr ""
+
+msgid "Favorite channels"
+msgstr ""
+
+msgid ""
+"There are no favorite channels yet.\n"
+"Use the menu button in a video or channel list to add a channel."
+msgstr ""
+
+msgid "Add channel to favorites"
+msgstr ""
+
+msgid "Remove channel from favorites"
+msgstr ""
+
+msgid "Added to favorites!"
+msgstr ""
+
+msgid "Removed from favorites!"
 msgstr ""
