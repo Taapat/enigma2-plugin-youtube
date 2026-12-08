@@ -493,3 +493,25 @@ msgstr "YouTube beállítás"
 
 msgid "YouTube starting. Please wait..."
 msgstr "A YouTube elindult. Kérem, várjon..."
+
+msgid "Favorite channels"
+msgstr "Kedvenc csatornák"
+
+msgid ""
+"There are no favorite channels yet.\n"
+"Use the menu button in a video or channel list to add a channel."
+msgstr ""
+"Még nincsenek kedvenc csatornák.\n"
+"Csatorna hozzáadásához használja a Menü gombot egy videó- vagy csatornalistában."
+
+msgid "Add channel to favorites"
+msgstr "Csatorna hozzáadása a kedvencekhez"
+
+msgid "Remove channel from favorites"
+msgstr "Csatorna eltávolítása a kedvencekből"
+
+msgid "Added to favorites!"
+msgstr "Hozzáadva a kedvencekhez!"
+
+msgid "Removed from favorites!"
+msgstr "Eltávolítva a kedvencekből!"

@@ -495,3 +495,25 @@ msgstr "Pengaturan YouTube"
 
 msgid "YouTube starting. Please wait..."
 msgstr "YouTube sedang mulai. Silakan tunggu..."
+
+msgid "Favorite channels"
+msgstr "Kanal favorit"
+
+msgid ""
+"There are no favorite channels yet.\n"
+"Use the menu button in a video or channel list to add a channel."
+msgstr ""
+"Belum ada kanal favorit.\n"
+"Gunakan tombol Menu di daftar video atau kanal untuk menambahkan kanal."
+
+msgid "Add channel to favorites"
+msgstr "Tambahkan kanal ke favorit"
+
+msgid "Remove channel from favorites"
+msgstr "Hapus kanal dari favorit"
+
+msgid "Added to favorites!"
+msgstr "Ditambahkan ke favorit!"
+
+msgid "Removed from favorites!"
+msgstr "Dihapus dari favorit!"
