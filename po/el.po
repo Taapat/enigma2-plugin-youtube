@@ -492,3 +492,6 @@ msgstr "Προστέθηκε στα αγαπημένα!"
 
 msgid "Removed from favorites!"
 msgstr "Αφαιρέθηκε από τα αγαπημένα!"
+
+msgid "Upcoming live broadcast"
+msgstr "Προγραμματισμένη ζωντανή μετάδοση"

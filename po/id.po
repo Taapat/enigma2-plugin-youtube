@@ -517,3 +517,6 @@ msgstr "Ditambahkan ke favorit!"
 
 msgid "Removed from favorites!"
 msgstr "Dihapus dari favorit!"
+
+msgid "Upcoming live broadcast"
+msgstr "Siaran langsung terjadwal"

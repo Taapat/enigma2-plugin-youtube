@@ -512,3 +512,6 @@ msgstr "Ajouté aux favoris!"
 
 msgid "Removed from favorites!"
 msgstr "Retiré des favoris!"
+
+msgid "Upcoming live broadcast"
+msgstr "Diffusion en direct programmée"

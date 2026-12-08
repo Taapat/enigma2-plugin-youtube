@@ -1095,7 +1095,10 @@ class YouTubeMain(Screen):
 				self._tryList(result, lambda x: x['snippet']['channelId']),  # Channel id
 				published_at)
 
-			if self._tryList(result, lambda x: x['snippet']['liveBroadcastContent']) == 'live':
+			broadcast = self._tryList(result, lambda x: x['snippet']['liveBroadcastContent'])
+			if broadcast == 'upcoming':  # scheduled, not live yet
+				videos_info = videos_info[:5] + (_('Upcoming live broadcast'),) + videos_info[6:]
+			if broadcast == 'live':
 				videos.insert(0, videos_info)  # if live broadcast insert in top of list
 			else:
 				videos.append(videos_info)

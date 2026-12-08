@@ -520,3 +520,6 @@ msgstr "Favorilere eklendi!"
 
 msgid "Removed from favorites!"
 msgstr "Favorilerden kaldırıldı!"
+
+msgid "Upcoming live broadcast"
+msgstr "Planlanmış canlı yayın"
