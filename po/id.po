@@ -532,3 +532,16 @@ msgstr "Ukuran riwayat pencarian:"
 
 msgid "How many searches are kept in the history."
 msgstr "Berapa banyak pencarian yang disimpan dalam riwayat."
+
+msgid "Videos and Shorts"
+msgstr "Video dan Shorts"
+
+msgid "Videos only"
+msgstr "Hanya video"
+
+msgid "Shorts only"
+msgstr "Hanya Shorts"
+
+#, python-format
+msgid "Show: %s"
+msgstr "Tampilkan: %s"

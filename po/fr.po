@@ -527,3 +527,16 @@ msgstr "Taille de l’historique de recherche:"
 
 msgid "How many searches are kept in the history."
 msgstr "Nombre de recherches conservées dans l’historique."
+
+msgid "Videos and Shorts"
+msgstr "Vidéos et Shorts"
+
+msgid "Videos only"
+msgstr "Vidéos uniquement"
+
+msgid "Shorts only"
+msgstr "Shorts uniquement"
+
+#, python-format
+msgid "Show: %s"
+msgstr "Afficher : %s"

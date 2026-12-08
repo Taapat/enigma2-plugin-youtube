@@ -530,3 +530,16 @@ msgstr "Meklēšanas vēstures lielums:"
 
 msgid "How many searches are kept in the history."
 msgstr "Cik meklējumu tiek saglabāts vēsturē."
+
+msgid "Videos and Shorts"
+msgstr "Video un Shorts"
+
+msgid "Videos only"
+msgstr "Tikai video"
+
+msgid "Shorts only"
+msgstr "Tikai Shorts"
+
+#, python-format
+msgid "Show: %s"
+msgstr "Rādīt: %s"

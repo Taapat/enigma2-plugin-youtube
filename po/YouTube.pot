@@ -483,3 +483,16 @@ msgstr ""
 
 msgid "How many searches are kept in the history."
 msgstr ""
+
+msgid "Videos and Shorts"
+msgstr ""
+
+msgid "Videos only"
+msgstr ""
+
+msgid "Shorts only"
+msgstr ""
+
+#, python-format
+msgid "Show: %s"
+msgstr ""

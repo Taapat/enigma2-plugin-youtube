@@ -529,3 +529,16 @@ msgstr "Velikost historie hledání:"
 
 msgid "How many searches are kept in the history."
 msgstr "Kolik hledání se uchovává v historii."
+
+msgid "Videos and Shorts"
+msgstr "Videa a Shorts"
+
+msgid "Videos only"
+msgstr "Pouze videa"
+
+msgid "Shorts only"
+msgstr "Pouze Shorts"
+
+#, python-format
+msgid "Show: %s"
+msgstr "Zobrazit: %s"

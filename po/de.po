@@ -527,3 +527,16 @@ msgstr "Größe des Suchverlaufs:"
 
 msgid "How many searches are kept in the history."
 msgstr "Wie viele Suchen im Verlauf gespeichert werden."
+
+msgid "Videos and Shorts"
+msgstr "Videos und Shorts"
+
+msgid "Videos only"
+msgstr "Nur Videos"
+
+msgid "Shorts only"
+msgstr "Nur Shorts"
+
+#, python-format
+msgid "Show: %s"
+msgstr "Anzeigen: %s"

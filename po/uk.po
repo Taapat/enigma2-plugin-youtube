@@ -531,3 +531,16 @@ msgstr "Розмір історії пошуку:"
 
 msgid "How many searches are kept in the history."
 msgstr "Скільки пошукових запитів зберігається в історії."
+
+msgid "Videos and Shorts"
+msgstr "Відео та Shorts"
+
+msgid "Videos only"
+msgstr "Лише відео"
+
+msgid "Shorts only"
+msgstr "Лише Shorts"
+
+#, python-format
+msgid "Show: %s"
+msgstr "Показати: %s"

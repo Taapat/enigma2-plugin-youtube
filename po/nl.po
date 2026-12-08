@@ -520,3 +520,16 @@ msgstr "Grootte zoekgeschiedenis:"
 
 msgid "How many searches are kept in the history."
 msgstr "Hoeveel zoekopdrachten in de geschiedenis worden bewaard."
+
+msgid "Videos and Shorts"
+msgstr "Video's en Shorts"
+
+msgid "Videos only"
+msgstr "Alleen video's"
+
+msgid "Shorts only"
+msgstr "Alleen Shorts"
+
+#, python-format
+msgid "Show: %s"
+msgstr "Toon: %s"

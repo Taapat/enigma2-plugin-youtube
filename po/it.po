@@ -531,3 +531,16 @@ msgstr "Dimensione della cronologia di ricerca:"
 
 msgid "How many searches are kept in the history."
 msgstr "Quante ricerche vengono conservate nella cronologia."
+
+msgid "Videos and Shorts"
+msgstr "Video e Shorts"
+
+msgid "Videos only"
+msgstr "Solo video"
+
+msgid "Shorts only"
+msgstr "Solo Shorts"
+
+#, python-format
+msgid "Show: %s"
+msgstr "Mostra: %s"
