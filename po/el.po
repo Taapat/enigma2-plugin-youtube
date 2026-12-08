@@ -492,3 +492,16 @@ msgstr "Προστέθηκε στα αγαπημένα!"
 
 msgid "Removed from favorites!"
 msgstr "Αφαιρέθηκε από τα αγαπημένα!"
+
+msgid "Videos and Shorts"
+msgstr "Βίντεο και Shorts"
+
+msgid "Videos only"
+msgstr "Μόνο βίντεο"
+
+msgid "Shorts only"
+msgstr "Μόνο Shorts"
+
+#, python-format
+msgid "Show: %s"
+msgstr "Εμφάνιση: %s"

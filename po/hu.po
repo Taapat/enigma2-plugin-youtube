@@ -515,3 +515,16 @@ msgstr "Hozzáadva a kedvencekhez!"
 
 msgid "Removed from favorites!"
 msgstr "Eltávolítva a kedvencekből!"
+
+msgid "Videos and Shorts"
+msgstr "Videók és Shorts"
+
+msgid "Videos only"
+msgstr "Csak videók"
+
+msgid "Shorts only"
+msgstr "Csak Shorts"
+
+#, python-format
+msgid "Show: %s"
+msgstr "Megjelenítés: %s"

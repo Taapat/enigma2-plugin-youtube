@@ -520,3 +520,16 @@ msgstr "Favorilere eklendi!"
 
 msgid "Removed from favorites!"
 msgstr "Favorilerden kaldırıldı!"
+
+msgid "Videos and Shorts"
+msgstr "Videolar ve Shorts"
+
+msgid "Videos only"
+msgstr "Yalnızca videolar"
+
+msgid "Shorts only"
+msgstr "Yalnızca Shorts"
+
+#, python-format
+msgid "Show: %s"
+msgstr "Göster: %s"

@@ -505,3 +505,16 @@ msgstr "Toegevoegd aan favorieten!"
 
 msgid "Removed from favorites!"
 msgstr "Verwijderd uit favorieten!"
+
+msgid "Videos and Shorts"
+msgstr "Video's en Shorts"
+
+msgid "Videos only"
+msgstr "Alleen video's"
+
+msgid "Shorts only"
+msgstr "Alleen Shorts"
+
+#, python-format
+msgid "Show: %s"
+msgstr "Toon: %s"
