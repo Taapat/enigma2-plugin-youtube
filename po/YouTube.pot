@@ -468,3 +468,6 @@ msgstr ""
 
 msgid "Removed from favorites!"
 msgstr ""
+
+msgid "Upcoming live broadcast"
+msgstr ""

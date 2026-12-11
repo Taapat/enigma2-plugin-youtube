@@ -505,3 +505,6 @@ msgstr "Toegevoegd aan favorieten!"
 
 msgid "Removed from favorites!"
 msgstr "Verwijderd uit favorieten!"
+
+msgid "Upcoming live broadcast"
+msgstr "Geplande live-uitzending"
