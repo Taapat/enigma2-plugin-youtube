@@ -513,3 +513,9 @@ msgstr "Dodano do ulubionych!"
 
 msgid "Removed from favorites!"
 msgstr "Usunięto z ulubionych!"
+
+msgid "Merged file format:"
+msgstr "Format scalonego pliku:"
+
+msgid "Container of the merged video file. MKV and MP4 can be played on PC, TV and phone, TS is the receiver recording format."
+msgstr "Kontener scalonego pliku wideo. MKV i MP4 można odtworzyć na komputerze, telewizorze i telefonie, TS to format nagrań odbiornika."

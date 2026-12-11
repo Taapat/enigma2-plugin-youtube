@@ -514,3 +514,9 @@ msgstr "Přidáno do oblíbených!"
 
 msgid "Removed from favorites!"
 msgstr "Odebráno z oblíbených!"
+
+msgid "Merged file format:"
+msgstr "Formát sloučeného souboru:"
+
+msgid "Container of the merged video file. MKV and MP4 can be played on PC, TV and phone, TS is the receiver recording format."
+msgstr "Formát výsledného videa. MKV a MP4 přehraje počítač, televize i telefon, TS je formát nahrávek přijímače."
