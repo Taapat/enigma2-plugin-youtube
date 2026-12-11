@@ -493,3 +493,25 @@ msgstr "YouTube seadistamine"
 
 msgid "YouTube starting. Please wait..."
 msgstr "YouTube käivitub. Oota..."
+
+msgid "Favorite channels"
+msgstr "Lemmikkanalid"
+
+msgid ""
+"There are no favorite channels yet.\n"
+"Use the menu button in a video or channel list to add a channel."
+msgstr ""
+"Lemmikkanaleid veel pole.\n"
+"Kanali lisamiseks kasuta video- või kanalite loendis menüünuppu."
+
+msgid "Add channel to favorites"
+msgstr "Lisa kanal lemmikutesse"
+
+msgid "Remove channel from favorites"
+msgstr "Eemalda kanal lemmikutest"
+
+msgid "Added to favorites!"
+msgstr "Lisatud lemmikutesse!"
+
+msgid "Removed from favorites!"
+msgstr "Eemaldatud lemmikutest!"

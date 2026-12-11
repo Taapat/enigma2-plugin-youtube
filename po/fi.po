@@ -490,3 +490,25 @@ msgstr "YouTube asetukset"
 
 msgid "YouTube starting. Please wait..."
 msgstr "YouTube käynnistyy. Odota..."
+
+msgid "Favorite channels"
+msgstr "Suosikkikanavat"
+
+msgid ""
+"There are no favorite channels yet.\n"
+"Use the menu button in a video or channel list to add a channel."
+msgstr ""
+"Suosikkikanavia ei ole vielä.\n"
+"Lisää kanava video- tai kanavaluettelossa Valikko-painikkeella."
+
+msgid "Add channel to favorites"
+msgstr "Lisää kanava suosikkeihin"
+
+msgid "Remove channel from favorites"
+msgstr "Poista kanava suosikeista"
+
+msgid "Added to favorites!"
+msgstr "Lisätty suosikkeihin!"
+
+msgid "Removed from favorites!"
+msgstr "Poistettu suosikeista!"

@@ -498,3 +498,25 @@ msgstr "YouTube kurulumu"
 
 msgid "YouTube starting. Please wait..."
 msgstr "YouTube başlıyor. Lütfen bekleyin ..."
+
+msgid "Favorite channels"
+msgstr "Favori kanallar"
+
+msgid ""
+"There are no favorite channels yet.\n"
+"Use the menu button in a video or channel list to add a channel."
+msgstr ""
+"Henüz favori kanal yok.\n"
+"Kanal eklemek için bir video veya kanal listesinde Menü tuşunu kullanın."
+
+msgid "Add channel to favorites"
+msgstr "Kanalı favorilere ekle"
+
+msgid "Remove channel from favorites"
+msgstr "Kanalı favorilerden kaldır"
+
+msgid "Added to favorites!"
+msgstr "Favorilere eklendi!"
+
+msgid "Removed from favorites!"
+msgstr "Favorilerden kaldırıldı!"

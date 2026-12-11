@@ -490,3 +490,25 @@ msgstr "Configuration de YouTube"
 
 msgid "YouTube starting. Please wait..."
 msgstr "YouTube démarre. Merci de patienter…"
+
+msgid "Favorite channels"
+msgstr "Chaînes favorites"
+
+msgid ""
+"There are no favorite channels yet.\n"
+"Use the menu button in a video or channel list to add a channel."
+msgstr ""
+"Aucune chaîne favorite pour le moment.\n"
+"Utilisez la touche Menu dans une liste de vidéos ou de chaînes pour ajouter une chaîne."
+
+msgid "Add channel to favorites"
+msgstr "Ajouter la chaîne aux favoris"
+
+msgid "Remove channel from favorites"
+msgstr "Retirer la chaîne des favoris"
+
+msgid "Added to favorites!"
+msgstr "Ajouté aux favoris!"
+
+msgid "Removed from favorites!"
+msgstr "Retiré des favoris!"

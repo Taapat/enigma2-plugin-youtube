@@ -493,3 +493,25 @@ msgstr "YouTube iestatījumi"
 
 msgid "YouTube starting. Please wait..."
 msgstr "YouTube startējas. Lūdzu uzgaidiet..."
+
+msgid "Favorite channels"
+msgstr "Izlases kanāli"
+
+msgid ""
+"There are no favorite channels yet.\n"
+"Use the menu button in a video or channel list to add a channel."
+msgstr ""
+"Izlases kanālu vēl nav.\n"
+"Lai pievienotu kanālu, video vai kanālu sarakstā izmantojiet pogu Izvēlne."
+
+msgid "Add channel to favorites"
+msgstr "Pievienot kanālu izlasei"
+
+msgid "Remove channel from favorites"
+msgstr "Noņemt kanālu no izlases"
+
+msgid "Added to favorites!"
+msgstr "Pievienots izlasei!"
+
+msgid "Removed from favorites!"
+msgstr "Noņemts no izlases!"

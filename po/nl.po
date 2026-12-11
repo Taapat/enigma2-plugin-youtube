@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Taapat/Rob\n"
@@ -482,3 +483,25 @@ msgstr "YouTube instellingen"
 
 msgid "YouTube starting. Please wait..."
 msgstr "YouTube is aan het starten. Even wachten..."
+
+msgid "Favorite channels"
+msgstr "Favoriete kanalen"
+
+msgid ""
+"There are no favorite channels yet.\n"
+"Use the menu button in a video or channel list to add a channel."
+msgstr ""
+"Er zijn nog geen favoriete kanalen.\n"
+"Gebruik de menuknop in een video- of kanalenlijst om een kanaal toe te voegen."
+
+msgid "Add channel to favorites"
+msgstr "Kanaal toevoegen aan favorieten"
+
+msgid "Remove channel from favorites"
+msgstr "Kanaal verwijderen uit favorieten"
+
+msgid "Added to favorites!"
+msgstr "Toegevoegd aan favorieten!"
+
+msgid "Removed from favorites!"
+msgstr "Verwijderd uit favorieten!"

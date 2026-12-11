@@ -492,3 +492,25 @@ msgstr "Nastavenie služby YouTube"
 
 msgid "YouTube starting. Please wait..."
 msgstr "YouTube začína. Prosím počkajte..."
+
+msgid "Favorite channels"
+msgstr "Obľúbené kanály"
+
+msgid ""
+"There are no favorite channels yet.\n"
+"Use the menu button in a video or channel list to add a channel."
+msgstr ""
+"Zatiaľ nemáte žiadne obľúbené kanály.\n"
+"Kanál pridáte tlačidlom Menu v zozname videí alebo kanálov."
+
+msgid "Add channel to favorites"
+msgstr "Pridať kanál do obľúbených"
+
+msgid "Remove channel from favorites"
+msgstr "Odstrániť kanál z obľúbených"
+
+msgid "Added to favorites!"
+msgstr "Pridané do obľúbených!"
+
+msgid "Removed from favorites!"
+msgstr "Odstránené z obľúbených!"

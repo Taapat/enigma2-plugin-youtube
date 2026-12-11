@@ -470,3 +470,25 @@ msgstr "Ρυθμίσεις YouTube"
 
 msgid "YouTube starting. Please wait..."
 msgstr "Το YouTube ξεκινά. Παρακαλώ περιμένετε..."
+
+msgid "Favorite channels"
+msgstr "Αγαπημένα κανάλια"
+
+msgid ""
+"There are no favorite channels yet.\n"
+"Use the menu button in a video or channel list to add a channel."
+msgstr ""
+"Δεν υπάρχουν ακόμη αγαπημένα κανάλια.\n"
+"Χρησιμοποιήστε το κουμπί Μενού σε μια λίστα βίντεο ή καναλιών για να προσθέσετε ένα κανάλι."
+
+msgid "Add channel to favorites"
+msgstr "Προσθήκη καναλιού στα αγαπημένα"
+
+msgid "Remove channel from favorites"
+msgstr "Αφαίρεση καναλιού από τα αγαπημένα"
+
+msgid "Added to favorites!"
+msgstr "Προστέθηκε στα αγαπημένα!"
+
+msgid "Removed from favorites!"
+msgstr "Αφαιρέθηκε από τα αγαπημένα!"
