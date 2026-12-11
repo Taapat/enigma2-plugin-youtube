@@ -80,6 +80,7 @@ class eTimer:
 			pass
 		self.timeout = slot
 		self.timeout.callback = []
+		self.timeout.get = lambda: self.timeout.callback  # timeout.get().append()
 		self.callback_thread = None
 
 	def start_callback(self, singleshot):
@@ -206,6 +207,17 @@ class EnigmaEnv:
 
 eEnv = EnigmaEnv()
 modules['enigma'].eEnv = eEnv
+
+
+class eDVBCSAEngine:
+	@staticmethod
+	def isAvailable():
+		return False
+
+	isDisabled = isAvailable
+
+
+modules['enigma'].eDVBCSAEngine = eDVBCSAEngine
 
 
 class _getPicture(EnimaInstance):
@@ -425,6 +437,9 @@ class EnigmaAVControl(EnimaInstance):
 	def readAvailableModes(self, flags=None):
 		return self.getAvailableModes()
 
+	def hasVideoAxis(self):  # ATV-8
+		return False
+
 
 eAVControl = EnigmaAVControl()
 modules['enigma'].eAVControl = eAVControl
@@ -598,6 +613,32 @@ class new_movie_player(Screen):
 		pass  # Dummy method
 
 
+def enigma_path(name):
+	from os.path import dirname, join
+	import Components
+	return join(dirname(dirname(Components.__file__)), name)
+
+
+def load_start_enigma_config():
+	"""Newer images (ATV-8) define config settings in StartEnigma.py,
+	which is not imported in tests. Define them here the same way."""
+	from re import match
+	from Components import config as config_module
+	try:
+		with open(enigma_path('StartEnigma.py')) as f:
+			lines = f.readlines()
+	except (IOError, OSError):
+		return
+	print('init StartEnigma config')
+	for line in lines:
+		line = line.strip()
+		if match(r'config(\.\w+)+ = (No)?(Config\w+|NoSave)\(.*\)(\s+#.*)?$', line):
+			try:
+				exec(line, vars(config_module))
+			except Exception as ex:
+				print('Skip', line, ex)
+
+
 _session = None
 
 
@@ -619,6 +660,8 @@ def start_session():
 	else:
 		print('init client mode')
 		Components.ClientMode.InitClientMode()
+
+	load_start_enigma_config()
 
 	print('init simple summary')
 	try:
@@ -661,7 +704,9 @@ def start_session():
 		pass
 	else:
 		print('init epg config')
-		Components.EpgConfig.InitEPGConfig()
+		init_epg = getattr(Components.EpgConfig, 'InitEPGConfig', None) or \
+			Components.EpgConfig.initEPGConfig  # ATV-8
+		init_epg()
 
 	print('init usage')
 	import Components.UsageConfig
