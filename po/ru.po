@@ -514,3 +514,16 @@ msgstr "Добавлено в избранное!"
 
 msgid "Removed from favorites!"
 msgstr "Удалено из избранного!"
+
+msgid "Videos and Shorts"
+msgstr "Видео и Shorts"
+
+msgid "Videos only"
+msgstr "Только видео"
+
+msgid "Shorts only"
+msgstr "Только Shorts"
+
+#, python-format
+msgid "Show: %s"
+msgstr "Показать: %s"

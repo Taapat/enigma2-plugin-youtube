@@ -517,3 +517,16 @@ msgstr "Ditambahkan ke favorit!"
 
 msgid "Removed from favorites!"
 msgstr "Dihapus dari favorit!"
+
+msgid "Videos and Shorts"
+msgstr "Video dan Shorts"
+
+msgid "Videos only"
+msgstr "Hanya video"
+
+msgid "Shorts only"
+msgstr "Hanya Shorts"
+
+#, python-format
+msgid "Show: %s"
+msgstr "Tampilkan: %s"

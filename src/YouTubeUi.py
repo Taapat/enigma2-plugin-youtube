@@ -95,6 +95,8 @@ config.plugins.YouTube.onMovieStop = ConfigSelection(default='ask', choices=[
 config.plugins.YouTube.login = ConfigYesNo(default=False)
 config.plugins.YouTube.downloadDir = ConfigDirectory(default=resolveFilename(SCOPE_HDD))
 config.plugins.YouTube.useDashMP4 = ConfigYesNo(default=True)
+config.plugins.YouTube.channelVideos = ConfigSelection(default='all', choices=[
+	('all', _('Videos and Shorts')), ('videos', _('Videos only')), ('shorts', _('Shorts only'))])
 config.plugins.YouTube.mergeFiles = ConfigYesNo(default=False)
 config.plugins.YouTube.player = ConfigSelection(default='4097', choices=[
 	('4097', _('Default')), ('5002', _('Exteplayer')), ('5001', _('Gstplayer'))])
@@ -241,14 +243,18 @@ class YouTubeMain(Screen):
 				</widget>
 				<widget name="info" position="50*f,489*f" size="35*f,25*f" pixmap="skin_default/buttons/key_info.svg" \
 					transparent="1" alphatest="blend" />
-				<widget name="red" position="215*f,477*f" size="140*f,40*f" pixmap="skin_default/buttons/red.svg" \
+				<widget name="red" position="105*f,477*f" size="140*f,40*f" pixmap="skin_default/buttons/red.svg" \
 					transparent="1" alphatest="blend" />
-				<widget name="green" position="375*f,477*f" size="140*f,40*f" pixmap="skin_default/buttons/green.svg" \
+				<widget name="green" position="265*f,477*f" size="140*f,40*f" pixmap="skin_default/buttons/green.svg" \
 					transparent="1" alphatest="blend" />
-				<widget source="key_red" render="Label" position="215*f,482*f" zPosition="2" size="140*f,30*f" \
+				<widget name="yellow" position="425*f,477*f" size="140*f,40*f" pixmap="skin_default/buttons/yellow.svg" \
+					transparent="1" alphatest="blend" />
+				<widget source="key_red" render="Label" position="105*f,482*f" zPosition="2" size="140*f,30*f" \
 					valign="center" halign="center" font="Regular;22*f" transparent="1" />
-				<widget source="key_green" render="Label" position="375*f,482*f" zPosition="2" size="140*f,30*f" \
+				<widget source="key_green" render="Label" position="265*f,482*f" zPosition="2" size="140*f,30*f" \
 					valign="center" halign="center" font="Regular;22*f" transparent="1" />
+				<widget source="key_yellow" render="Label" position="425*f,482*f" zPosition="2" size="140*f,30*f" \
+					valign="center" halign="center" font="Regular;18*f" transparent="1" />
 				<widget name="menu" position="645*f,489*f" size="35*f,25*f" pixmap="skin_default/buttons/key_menu.svg" \
 					transparent="1" alphatest="blend" />
 				<widget name="thumbnail" position="0,0" size="100*f,72*f" /> # Thumbnail size in list
@@ -276,14 +282,18 @@ class YouTubeMain(Screen):
 				</widget>
 				<widget name="info" position="50,489" size="35,25" pixmap="skin_default/buttons/key_info.png" \
 					transparent="1" alphatest="on" />
-				<widget name="red" position="215,477" size="140,40" pixmap="skin_default/buttons/red.png" \
+				<widget name="red" position="105,477" size="140,40" pixmap="skin_default/buttons/red.png" \
 					transparent="1" alphatest="on" />
-				<widget name="green" position="375,477" size="140,40" pixmap="skin_default/buttons/green.png" \
+				<widget name="green" position="265,477" size="140,40" pixmap="skin_default/buttons/green.png" \
 					transparent="1" alphatest="on" />
-				<widget source="key_red" render="Label" position="215,482" zPosition="2" size="140,30" \
+				<widget name="yellow" position="425,477" size="140,40" pixmap="skin_default/buttons/yellow.png" \
+					transparent="1" alphatest="on" />
+				<widget source="key_red" render="Label" position="105,482" zPosition="2" size="140,30" \
 					valign="center" halign="center" font="Regular;22" transparent="1" />
-				<widget source="key_green" render="Label" position="375,482" zPosition="2" size="140,30" \
+				<widget source="key_green" render="Label" position="265,482" zPosition="2" size="140,30" \
 					valign="center" halign="center" font="Regular;22" transparent="1" />
+				<widget source="key_yellow" render="Label" position="425,482" zPosition="2" size="140,30" \
+					valign="center" halign="center" font="Regular;18" transparent="1" />
 				<widget name="menu" position="645,489" size="35,25" pixmap="skin_default/buttons/key_menu.png" \
 					transparent="1" alphatest="on" />
 				<widget name="thumbnail" position="0,0" size="100,72" /> # Thumbnail size in list
@@ -313,10 +323,14 @@ class YouTubeMain(Screen):
 					transparent="1" alphatest="on" />
 				<widget name="green" position="563,722" size="210,60" pixmap="skin_default/buttons/green.png" \
 					transparent="1" alphatest="on" />
+				<widget name="yellow" position="804,722" size="210,60" pixmap="skin_default/buttons/yellow.png" \
+					transparent="1" alphatest="on" />
 				<widget source="key_red" render="Label" position="322,729" zPosition="2" size="210,45" \
 					valign="center" halign="center" font="Regular;33" transparent="1" />
 				<widget source="key_green" render="Label" position="563,729" zPosition="2" size="210,45" \
 					valign="center" halign="center" font="Regular;33" transparent="1" />
+				<widget source="key_yellow" render="Label" position="804,729" zPosition="2" size="210,45" \
+					valign="center" halign="center" font="Regular;27" transparent="1" />
 				<widget name="thumbnail" position="0,0" size="150,108" /> # Thumbnail size in list
 			</screen>""" % FLAGS
 	else:
@@ -342,14 +356,18 @@ class YouTubeMain(Screen):
 				</widget>
 				<widget name="info" position="30,345" size="35,25" pixmap="skin_default/buttons/key_info.png" \
 					transparent="1" alphatest="on" />
-				<widget name="red" position="114,333" size="140,40" pixmap="skin_default/buttons/red.png" \
+				<widget name="red" position="75,333" size="140,40" pixmap="skin_default/buttons/red.png" \
 					transparent="1" alphatest="on" />
-				<widget name="green" position="374,333" size="140,40" pixmap="skin_default/buttons/green.png" \
+				<widget name="green" position="225,333" size="140,40" pixmap="skin_default/buttons/green.png" \
 					transparent="1" alphatest="on" />
-				<widget source="key_red" render="Label" position="114,338" zPosition="2" size="140,30" \
+				<widget name="yellow" position="375,333" size="140,40" pixmap="skin_default/buttons/yellow.png" \
+					transparent="1" alphatest="on" />
+				<widget source="key_red" render="Label" position="75,338" zPosition="2" size="140,30" \
 					valign="center" halign="center" font="Regular;22" transparent="1" />
-				<widget source="key_green" render="Label" position="374,338" zPosition="2" size="140,30" \
+				<widget source="key_green" render="Label" position="225,338" zPosition="2" size="140,30" \
 					valign="center" halign="center" font="Regular;22" transparent="1" />
+				<widget source="key_yellow" render="Label" position="375,338" zPosition="2" size="140,30" \
+					valign="center" halign="center" font="Regular;18" transparent="1" />
 				<widget name="menu" position="565,345" size="35,25" pixmap="skin_default/buttons/key_menu.png" \
 					transparent="1" alphatest="on" />
 				<widget name="thumbnail" position="0,0" size="100,72" /> # Thumbnail size in list
@@ -363,15 +381,19 @@ class YouTubeMain(Screen):
 		self['red'].hide()
 		self['green'] = Pixmap()
 		self['green'].hide()
+		self['yellow'] = Pixmap()
+		self['yellow'].hide()
 		self['menu'] = Pixmap()
 		self['menu'].hide()
 		self['key_red'] = StaticText('')
 		self['key_green'] = StaticText('')
+		self['key_yellow'] = StaticText('')
 		self['actions'] = ActionMap(['WizardActions', 'ColorActions', 'MovieSelectionActions'], {
 				'back': self.cancel,
 				'ok': self.ok,
 				'red': self.cancel,
 				'green': self.ok,
+				'yellow': self.nextChannelVideos,
 				'up': self.selectPrevious,
 				'down': self.selectNext,
 				'contextMenu': self.openMenu,
@@ -563,6 +585,42 @@ class YouTubeMain(Screen):
 		self.createFavoritesList()
 		self['list'].index = min(index, self['list'].count() - 1)
 
+	def setChannelVideos(self, value):
+		config.plugins.YouTube.channelVideos.value = value
+		config.plugins.YouTube.channelVideos.save()
+		if self.yts[0]['list'] == 'videolist' and self.channelVideosMenu():
+			self.cancel()
+			self.ok()
+
+	def nextChannelVideos(self):
+		"""Yellow button: videos and Shorts > videos only > Shorts only."""
+		if self.channelVideosMenu():
+			order = ['all', 'videos', 'shorts']
+			current = order.index(config.plugins.YouTube.channelVideos.value)
+			self.setChannelVideos(order[(current + 1) % len(order)])
+			self.updateYellowButton()
+
+	def updateYellowButton(self):
+		"""Show the yellow button with the current filter where it applies."""
+		if self.channelVideosMenu():
+			self['key_yellow'].text = config.plugins.YouTube.channelVideos.getText()
+			self['yellow'].show()
+		else:
+			self['key_yellow'].text = ''
+			self['yellow'].hide()
+
+	def channelVideosMenu(self):
+		"""True in a channel video list and in lists of channels."""
+		if len(self.yts) < 2:
+			return False
+		if self.yts[0]['list'] == 'videolist':
+			parent = self.yts[1]
+			entry = parent.get('entry_list') and parent['entry_list'][parent.get('index', 0)]
+			return bool(entry) and parent.get('list') in ('playlist', 'channel') and \
+				(entry[0] == 'recent_subscr' or str(self.uploadsOf(entry[0])).startswith('UU'))
+		return self.yts[0]['list'] in ('playlist', 'channel') and any(
+			str(self.uploadsOf(e[0])).startswith('UU') for e in self.yts[0].get('entry_list', []))
+
 	def screenCallback(self, text, action):
 		self.yts[0]['title'] = text
 		self.yts[0]['list'] = action
@@ -575,8 +633,10 @@ class YouTubeMain(Screen):
 		self['list'].list = []
 		self['key_red'].text = ''
 		self['key_green'].text = ''
+		self['key_yellow'].text = ''
 		self['red'].hide()
 		self['green'].hide()
+		self['yellow'].hide()
 		self['menu'].hide()
 		self['info'].hide()
 		self.splitTaimer.start(0, True)
@@ -599,6 +659,7 @@ class YouTubeMain(Screen):
 
 	def setEntryList(self):
 		self.title = self.yts[0].get('title', '')
+		self.updateYellowButton()
 		self['list'].list = self.yts[0].get('entry_list', [])
 		self['list'].index = (self.yts[0].get('index', 0))
 
@@ -950,6 +1011,8 @@ class YouTubeMain(Screen):
 
 	def playlists(self, current):
 		videos = self.videoIdFromPlaylist(current)
+		if not videos and self.channelPlaylist(current) != current:
+			return None  # no videos or Shorts in this channel
 		if not videos:  # if channel list from subscription
 			search_response = self.ytapi.search_list(
 				order='date',
@@ -1032,6 +1095,8 @@ class YouTubeMain(Screen):
 			else:
 				return self.playlists(current)
 		elif self.yts[0]['list'] == 'channel':
+			if self.channelPlaylist(self.uploadsOf(current)) != self.uploadsOf(current):
+				return self.extractVideoIdList(self.videoIdFromPlaylist(self.uploadsOf(current)))
 			return self.extractVideoIdList(self.videoIdFromChannellist(current))
 		else:
 			return self.searchAndFeeds(current)
@@ -1101,8 +1166,25 @@ class YouTubeMain(Screen):
 				videos.append(videos_info)
 		return videos
 
+	@staticmethod
+	def uploadsOf(ytid):
+		"""Uploads playlist id for a channel id (UC...), else the id itself."""
+		if ytid and ytid.startswith('UC') and len(ytid) == 24:
+			return 'UU' + ytid[2:]
+		return ytid
+
+	@staticmethod
+	def channelPlaylist(playlist_id):
+		"""Uploads playlist of a channel, filtered on videos or Shorts if set."""
+		if playlist_id and playlist_id.startswith('UU') and len(playlist_id) == 24:
+			prefix = {'videos': 'UULF', 'shorts': 'UUSH'}.get(config.plugins.YouTube.channelVideos.value)
+			if prefix:
+				return prefix + playlist_id[2:]
+		return playlist_id
+
 	def videoIdFromPlaylist(self, channel, get_page_token=True):
 		videos = []
+		channel = self.channelPlaylist(channel)
 		search_response = self.ytapi.playlist_items_list(
 				order='date',
 				max_results=self.search_result,
@@ -1213,6 +1295,8 @@ class YouTubeMain(Screen):
 					clist += ((_('Remove channel from favorites'), 'fav_remove'),)
 				else:
 					clist += ((_('Add channel to favorites'), 'fav_add'),)
+			if self.channelVideosMenu():
+				clist += ((_('Show: %s') % config.plugins.YouTube.channelVideos.getText(), 'cvf_menu'),)
 			if self.yts[0]['list'] == 'videolist':
 				clist += ((_('Search'), 'search'),
 						(_('Download video'), 'download'),)
@@ -1258,6 +1342,12 @@ class YouTubeMain(Screen):
 					self.updateFavoritesList()
 				else:
 					msg = ERROR_WARNING
+			elif answer == 'cvf_menu':
+				clist = ((_('Videos and Shorts'), 'cvf_all'),
+						(_('Videos only'), 'cvf_videos'),
+						(_('Shorts only'), 'cvf_shorts'))
+			elif answer.startswith('cvf_'):
+				self.setChannelVideos(answer[4:])
 			elif answer == 'search':
 				clist = ((_('Search for similar'), 'similar'),
 						(_('Videos from this video channel'), 'channel_videos'),)

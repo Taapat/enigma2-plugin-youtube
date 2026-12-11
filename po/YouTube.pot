@@ -468,3 +468,16 @@ msgstr ""
 
 msgid "Removed from favorites!"
 msgstr ""
+
+msgid "Videos and Shorts"
+msgstr ""
+
+msgid "Videos only"
+msgstr ""
+
+msgid "Shorts only"
+msgstr ""
+
+#, python-format
+msgid "Show: %s"
+msgstr ""

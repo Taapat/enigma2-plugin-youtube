@@ -513,3 +513,16 @@ msgstr "Dodano do ulubionych!"
 
 msgid "Removed from favorites!"
 msgstr "Usunięto z ulubionych!"
+
+msgid "Videos and Shorts"
+msgstr "Filmy i Shorts"
+
+msgid "Videos only"
+msgstr "Tylko filmy"
+
+msgid "Shorts only"
+msgstr "Tylko Shorts"
+
+#, python-format
+msgid "Show: %s"
+msgstr "Pokaż: %s"

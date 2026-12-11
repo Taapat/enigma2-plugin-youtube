@@ -515,3 +515,16 @@ msgstr "Lisatud lemmikutesse!"
 
 msgid "Removed from favorites!"
 msgstr "Eemaldatud lemmikutest!"
+
+msgid "Videos and Shorts"
+msgstr "Videod ja Shorts"
+
+msgid "Videos only"
+msgstr "Ainult videod"
+
+msgid "Shorts only"
+msgstr "Ainult Shorts"
+
+#, python-format
+msgid "Show: %s"
+msgstr "Näita: %s"

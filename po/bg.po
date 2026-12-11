@@ -507,3 +507,16 @@ msgstr "Добавено в любими!"
 
 msgid "Removed from favorites!"
 msgstr "Премахнато от любими!"
+
+msgid "Videos and Shorts"
+msgstr "Видеоклипове и Shorts"
+
+msgid "Videos only"
+msgstr "Само видеоклипове"
+
+msgid "Shorts only"
+msgstr "Само Shorts"
+
+#, python-format
+msgid "Show: %s"
+msgstr "Показване: %s"

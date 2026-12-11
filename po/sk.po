@@ -514,3 +514,16 @@ msgstr "Pridané do obľúbených!"
 
 msgid "Removed from favorites!"
 msgstr "Odstránené z obľúbených!"
+
+msgid "Videos and Shorts"
+msgstr "Videá a Shorts"
+
+msgid "Videos only"
+msgstr "Iba videá"
+
+msgid "Shorts only"
+msgstr "Iba Shorts"
+
+#, python-format
+msgid "Show: %s"
+msgstr "Zobraziť: %s"

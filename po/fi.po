@@ -512,3 +512,16 @@ msgstr "Lisätty suosikkeihin!"
 
 msgid "Removed from favorites!"
 msgstr "Poistettu suosikeista!"
+
+msgid "Videos and Shorts"
+msgstr "Videot ja Shorts"
+
+msgid "Videos only"
+msgstr "Vain videot"
+
+msgid "Shorts only"
+msgstr "Vain Shorts"
+
+#, python-format
+msgid "Show: %s"
+msgstr "Näytä: %s"

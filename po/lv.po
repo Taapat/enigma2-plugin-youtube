@@ -515,3 +515,16 @@ msgstr "Pievienots izlasei!"
 
 msgid "Removed from favorites!"
 msgstr "Noņemts no izlases!"
+
+msgid "Videos and Shorts"
+msgstr "Video un Shorts"
+
+msgid "Videos only"
+msgstr "Tikai video"
+
+msgid "Shorts only"
+msgstr "Tikai Shorts"
+
+#, python-format
+msgid "Show: %s"
+msgstr "Rādīt: %s"

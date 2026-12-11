@@ -514,3 +514,16 @@ msgstr "Přidáno do oblíbených!"
 
 msgid "Removed from favorites!"
 msgstr "Odebráno z oblíbených!"
+
+msgid "Videos and Shorts"
+msgstr "Videa a Shorts"
+
+msgid "Videos only"
+msgstr "Pouze videa"
+
+msgid "Shorts only"
+msgstr "Pouze Shorts"
+
+#, python-format
+msgid "Show: %s"
+msgstr "Zobrazit: %s"
