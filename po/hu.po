@@ -515,3 +515,9 @@ msgstr "Hozzáadva a kedvencekhez!"
 
 msgid "Removed from favorites!"
 msgstr "Eltávolítva a kedvencekből!"
+
+msgid "Search history size:"
+msgstr "Keresési előzmények mérete:"
+
+msgid "How many searches are kept in the history."
+msgstr "Hány keresést őrizzen meg az előzményekben."

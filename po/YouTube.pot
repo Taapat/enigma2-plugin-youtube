@@ -468,3 +468,9 @@ msgstr ""
 
 msgid "Removed from favorites!"
 msgstr ""
+
+msgid "Search history size:"
+msgstr ""
+
+msgid "How many searches are kept in the history."
+msgstr ""

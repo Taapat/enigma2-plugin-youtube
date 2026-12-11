@@ -492,3 +492,9 @@ msgstr "Προστέθηκε στα αγαπημένα!"
 
 msgid "Removed from favorites!"
 msgstr "Αφαιρέθηκε από τα αγαπημένα!"
+
+msgid "Search history size:"
+msgstr "Μέγεθος ιστορικού αναζήτησης:"
+
+msgid "How many searches are kept in the history."
+msgstr "Πόσες αναζητήσεις διατηρούνται στο ιστορικό."

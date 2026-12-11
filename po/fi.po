@@ -512,3 +512,9 @@ msgstr "Lisätty suosikkeihin!"
 
 msgid "Removed from favorites!"
 msgstr "Poistettu suosikeista!"
+
+msgid "Search history size:"
+msgstr "Hakuhistorian koko:"
+
+msgid "How many searches are kept in the history."
+msgstr "Kuinka monta hakua historiassa säilytetään."

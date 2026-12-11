@@ -515,3 +515,9 @@ msgstr "Lisatud lemmikutesse!"
 
 msgid "Removed from favorites!"
 msgstr "Eemaldatud lemmikutest!"
+
+msgid "Search history size:"
+msgstr "Otsinguajaloo suurus:"
+
+msgid "How many searches are kept in the history."
+msgstr "Mitu otsingut ajaloos hoitakse."

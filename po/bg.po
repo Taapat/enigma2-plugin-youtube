@@ -507,3 +507,9 @@ msgstr "Добавено в любими!"
 
 msgid "Removed from favorites!"
 msgstr "Премахнато от любими!"
+
+msgid "Search history size:"
+msgstr "Размер на историята на търсенето:"
+
+msgid "How many searches are kept in the history."
+msgstr "Колко търсения се пазят в историята."

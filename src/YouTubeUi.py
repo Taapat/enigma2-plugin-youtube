@@ -59,6 +59,8 @@ def default_language():
 
 config.plugins.YouTube = ConfigSubsection()
 config.plugins.YouTube.saveHistory = ConfigYesNo(default=True)
+config.plugins.YouTube.searchHistorySize = ConfigSelection(default='40', choices=[
+	('20', '20'), ('40', '40'), ('100', '100'), ('200', '200')])
 config.plugins.YouTube.searchResult = ConfigSelection(default='24',
 	choices=[('4', '4'),
 		('8', '8'),
@@ -1531,6 +1533,8 @@ class YouTubeSetup(ConfigListScreen, Screen):
 				_('Log in to your YouTube account when plugin starts.\nThis needs to approve in the Google home page!')),
 			(_('Save search result:'), config.plugins.YouTube.saveHistory,
 				_('Save your search result in the history, when search completed.')),
+			(_('Search history size:'), config.plugins.YouTube.searchHistorySize,
+				_('How many searches are kept in the history.')),
 			(_('Search results:'), config.plugins.YouTube.searchResult,
 				_('How many search results will be returned.\nIf greater value then longer time will be needed for thumbnail download.')),
 			(_('Search region:'), config.plugins.YouTube.searchRegion,

@@ -512,3 +512,9 @@ msgstr "Ajouté aux favoris!"
 
 msgid "Removed from favorites!"
 msgstr "Retiré des favoris!"
+
+msgid "Search history size:"
+msgstr "Taille de l’historique de recherche:"
+
+msgid "How many searches are kept in the history."
+msgstr "Nombre de recherches conservées dans l’historique."
