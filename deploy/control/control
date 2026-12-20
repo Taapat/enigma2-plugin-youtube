@@ -5,8 +5,8 @@ Description: Enigma2 plugin to manage your youtube account and watch videos
 Section: multimedia
 Priority: optional
 Maintainer: Taapat <taapat@gmail.com>
-License: PD
+License: GPLv2
 Architecture: all
 OE: enigma2-plugin-extensions-youtube
 Homepage: https://github.com/Taapat/enigma2-plugin-youtube
-Depends: python3-core, python3-datetime, python3-email, python3-io, python3-json
+Depends: python3-core, python3-datetime, python3-email, python3-io, python3-json, python3-netclient, python3-twisted-web

@@ -1885,12 +1885,10 @@ class YouTubeSetup(ConfigListScreen, Screen):
 			self.list.append((_('Merged file format:'),
 				config.plugins.YouTube.mergeFormat,
 				_('Container of the merged video file. MKV and MP4 can be played on PC, TV and phone, TS is the receiver recording format.')))
-		for p in plugins.getPlugins(where=PluginDescriptor.WHERE_MENU):
-			if 'ServiceApp' in p.path:
-				self.list.append((_('Media player:'),
-					config.plugins.YouTube.player,
-					_('Specify the player which will be used for YouTube media playback.')))
-				break
+		if has_serviceapp():
+			self.list.append((_('Media player:'),
+				config.plugins.YouTube.player,
+				_('Specify the player which will be used for YouTube media playback.')))
 		self['config'].list = self.list
 
 	def cancel(self):
