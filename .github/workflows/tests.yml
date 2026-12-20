@@ -1,0 +1,59 @@
+name: Tests
+
+# pytest on Python 3 and 2.7. test_offline.py needs no network; test_plugin.py
+# asks YouTube (search, stream urls, player JS for the n / signature code).
+# YOUTUBE_PLUGIN_TOKEN (optional secret): a refresh token for the signed-in
+# paths; without it the plugin's own API key is used.
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '0 6 * * 1'  # YouTube changes things: once a week also without a push
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python3:
+    name: Python 3.13
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Install dependencies
+        run: pip install pytest  # NOSONAR
+
+      - name: Prepare sources
+        run: sh .github/scripts/prepare-tests.sh
+
+      - name: Run tests
+        env:
+          YOUTUBE_PLUGIN_TOKEN: ${{ secrets.YOUTUBE_PLUGIN_TOKEN }}
+        run: pytest -rx -v test/test_offline.py test/test_favorites.py test/test_plugin.py
+
+  python2:
+    name: Python 2.7
+    runs-on: ubuntu-24.04
+    container: python:2.7.18-slim-buster
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install dependencies
+        run: pip install "pytest<5"  # NOSONAR
+
+      - name: Prepare sources
+        run: sh .github/scripts/prepare-tests.sh
+
+      - name: Run tests
+        env:
+          YOUTUBE_PLUGIN_TOKEN: ${{ secrets.YOUTUBE_PLUGIN_TOKEN }}
+          # YouTube's reasons have typographic quotes: the xfail summary of
+          # pytest 4 cannot write them to an ascii console
+          PYTHONIOENCODING: utf-8
+        run: pytest -rx -v test/test_offline.py test/test_favorites.py test/test_plugin.py

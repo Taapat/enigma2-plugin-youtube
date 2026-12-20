@@ -184,7 +184,7 @@ class eConsoleAppContainer(EnimaInstance):
 		self.appClosed = []
 
 	def execute(self, *cmd):
-		if cmd and 'ffmpeg -i' in cmd[0]:
+		if cmd and cmd[0].startswith('ffmpeg ') and ' -i ' in cmd[0]:
 			with open('test.mkv', 'w') as fp:  # noqa: F841
 				pass  # create empty mkv file
 			return True

@@ -1,0 +1,31 @@
+name: Ruff Linter
+
+# Rules and exceptions: [tool.ruff] in pyproject.toml
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Install Ruff
+        run: |
+          python -m pip install --upgrade pip  # NOSONAR
+          pip install ruff  # NOSONAR
+
+      - name: Run Ruff
+        run: ruff check --output-format=github .

@@ -7,14 +7,8 @@ PYTHONPATH=./test:./enigma2:./enigma2/lib/python python ./test/try_plugin.py
 from __future__ import print_function
 
 import os
-import sys
 
 import enigmahelper
-
-
-if sys.version_info[0] == 2:
-	reload(sys)  # noqa: F821
-	sys.setdefaultencoding('utf-8')
 
 
 class FailureInstance:
@@ -175,7 +169,7 @@ def try_plugin_screens_load():
 	# If open YouTubePlayer
 	if hasattr(session.current_dialog, 'leavePlayer'):
 		# Close YouTubePlayer
-		config.plugins.YouTube.onMovieStop.value = 'related'
+		config.plugins.YouTube.onMovieStop.value = 'ask'
 		session.current_dialog.leavePlayer()
 		session.current_dialog.close(('Quit', 'quit'))
 	elif session.current_dialog:
@@ -313,9 +307,12 @@ def try_plugin_screens_load():
 	session.current_dialog.close()
 	# Try DownloadTask methods
 	from Components.Task import job_manager
+	from Plugins.Extensions.YouTube.YouTubeDownload import DownloadJob
 	if job_manager.active_job:
 		task = job_manager.active_job.tasks[0]
 		task.downloadProgress(10, 100)
+	else:  # the download job failed already
+		task = DownloadJob('http://127.0.0.1/', 'test_suburi.mp4', 'test').tasks[0]
 	# Open YouTubeDownloadList
 	yt.menuCallback(('', 'download_list'))
 	# Try YouTubeDownloadList methods
@@ -330,6 +327,7 @@ def try_plugin_screens_load():
 	# Try merge video files
 	config.plugins.YouTube.mergeFiles.value = True
 	task.outputfile = 'test_suburi.mp4'
+	task.merge_format = 'mkv'
 	with open(task.outputfile, 'w') as fp:  # noqa: F841
 		pass  # create empty mp4 file
 	with open('test.m4a', 'w') as fp:  # noqa: F841
@@ -362,13 +360,14 @@ def try_plugin_screens_load():
 	if hasattr(session.current_dialog, 'config'):
 		# Choice YouTubeDirBrowser
 		config.plugins.YouTube.downloadDir.value = '/media/hdd/movie/'
-		session.current_dialog['config'].setCurrentIndex(11)
+		dir_index = [x[1] for x in session.current_dialog['config'].list].index(config.plugins.YouTube.downloadDir)
+		session.current_dialog['config'].setCurrentIndex(dir_index)
 		# Open YouTubeDirBrowser
 		session.current_dialog.ok()
 		# Close YouTubeDirBrowser
 		session.current_dialog.cancel()
 		# Open YouTubeDirBrowser again to test all other methods
-		session.current_dialog['config'].setCurrentIndex(11)
+		session.current_dialog['config'].setCurrentIndex(dir_index)
 		session.current_dialog.ok()
 		session.current_dialog.ok()
 		session.current_dialog.use()

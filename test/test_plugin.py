@@ -7,7 +7,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from src.compat import compat_urlopen  # noqa: E402
+from src.compat import compat_HTTPError, compat_urlopen  # noqa: E402
 from src.jsinterp import JSInterpreter  # noqa: E402
 from src.jsinterp import JSUndefined  # noqa: E402
 from src.YouTubeApi import YouTubeApi  # noqa: E402
@@ -64,7 +64,7 @@ def get_video_id(q, event_type, order, s_type):
 
 def get_url(videos):
 	ytdl = YouTubeVideoUrl()
-	ytapi = YouTubeApi(os.environ['YOUTUBE_PLUGIN_TOKEN'])
+	ytapi = YouTubeApi(os.environ.get('YOUTUBE_PLUGIN_TOKEN', ''))
 	video_url = ytdl.extract(videos, ytapi.get_yt_auth())
 	video_url = video_url.split('&suburi=', 1)[0]
 	print('Video Url', video_url)
@@ -82,19 +82,44 @@ def check_example(q, event_type='', order='relevance', s_type='video', descr='')
 	check_video_url(videos, descr=descr)
 
 
+def blocked(error):
+	""" YouTube answers the addresses of CI runners with these, they are no
+	plugin errors; locally they still fail """
+	if not os.environ.get('GITHUB_ACTIONS'):
+		return False
+	return error.startswith(u'This content isn') or u'not a bot' in error or \
+		'timed out' in error or error == 'Forbidden'
+
+
+def xfail(reason):
+	""" pytest 4 on python 2 calls str() on the reason: utf-8 bytes there """
+	if str is bytes and not isinstance(reason, bytes):
+		reason = reason.encode('utf-8')
+	pytest.xfail(reason)
+
+
 def check_video_url(videos, descr):
 	print('Test', descr)
 	try:
 		video_url = get_url(videos)
 	except Exception as ex:
-		if str(ex) == 'Too Many Requests':
-			pytest.xfail('Error in get_url, Too Many Requests')
-		elif str(ex) == 'No supported formats found in video info!':
-			pytest.xfail('Error in get_url, No supported formats found in video info!')
+		error = ex.args[0] if ex.args else ''
+		if isinstance(error, bytes) and str is bytes:
+			error = error.decode('utf-8')  # python 2
+		if error in ('Too Many Requests', 'No supported formats found in video info!'):
+			xfail(u'Error in get_url, %s' % error)
+		elif blocked(error):
+			xfail(u'Error in get_url, address blocked by YouTube: %s' % error)
 		else:
 			raise RuntimeError(ex)
 	else:
-		response = compat_urlopen(video_url)
+		try:
+			response = compat_urlopen(video_url)
+		except compat_HTTPError as ex:
+			# the stream address was found, the runner may not open it
+			if ex.code == 403 and blocked('Forbidden'):
+				xfail(u'Video url, address blocked by YouTube: Forbidden')
+			raise
 		info = response.info()
 		print('Video Url info:')
 		print(info, descr, 'Video Url exist')
