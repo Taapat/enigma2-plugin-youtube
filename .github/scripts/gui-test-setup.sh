@@ -17,7 +17,7 @@ case "$owner $branch" in
 	*) sed -i 's/, domStyle, /, domStyle.getroot(), /g' enigma2/lib/python/skin.py ;;
 esac
 
-if [ "$owner" = openatv ] || [ "$owner" = OpenViX ]; then
+if [[ "$owner" = openatv ]] || [[ "$owner" = OpenViX ]]; then
 	cp test/RcModel.py enigma2/lib/python/Components
 	cp test/skin_display.xml ./
 	$SUDO mkdir -p /var/lib/opkg/info
@@ -44,7 +44,7 @@ if [ "$owner" = openatv ] || [ "$owner" = OpenViX ]; then
 	EOF
 fi
 
-if [ "$owner" = OpenViX ]; then
+if [[ "$owner" = OpenViX ]]; then
 	cp test/skin_display.xml enigma2/data/skin_user.xml
 	sed -i 's/\/root/./g' enigma2/lib/python/Components/UsageConfig.py
 	sed -i 's/\/usr/./g' enigma2/lib/python/Components/UsageConfig.py

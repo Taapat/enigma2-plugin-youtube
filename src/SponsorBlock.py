@@ -10,11 +10,7 @@ from json import dumps
 from json import loads
 
 from .compat import compat_urlencode
-
-try:  # not compat_urlopen: it keeps its result on the function, this runs in a thread
-	from urllib.request import urlopen
-except ImportError:  # python 2
-	from urllib2 import urlopen
+from .compat import compat_urlopen
 
 
 API_URL = 'https://sponsor.ajay.app/api/skipSegments/%s?%s'
@@ -34,7 +30,13 @@ def parse_segments(data, video_id):
 				continue
 			if item.get('actionType', 'skip') == 'skip' and end - start >= 1:
 				segments.append((start, end))
-	return sorted(segments)
+	merged = []  # overlapping segments (sponsor and self promotion) as one
+	for start, end in sorted(segments):
+		if merged and start <= merged[-1][1]:
+			merged[-1] = (merged[-1][0], max(merged[-1][1], end))
+		else:
+			merged.append((start, end))
+	return merged
 
 
 def get_segments(video_id, timeout=5):
@@ -42,8 +44,11 @@ def get_segments(video_id, timeout=5):
 	prefix = sha256(video_id.encode('utf-8')).hexdigest()[:4]
 	query = compat_urlencode({'categories': dumps(CATEGORIES), 'actionTypes': dumps(['skip'])})
 	try:
-		response = urlopen(API_URL % (prefix, query), timeout=timeout)
-		data = loads(response.read().decode('utf-8'))
+		response = compat_urlopen(API_URL % (prefix, query), timeout=timeout)
+		try:
+			data = loads(response.read().decode('utf-8'))
+		finally:
+			response.close()
 	except Exception as e:  # 404 = no segments for any video with this prefix
 		print('[SponsorBlock] No segments:', e)
 		return []

@@ -14,7 +14,7 @@ rc=0
 range=${1:-}
 
 err() {
-	if [ -n "${GITHUB_ACTIONS:-}" ]; then echo "::error file=$1::$2"; else echo "ERROR $1: $2"; fi
+	if [[ -n "${GITHUB_ACTIONS:-}" ]]; then echo "::error file=$1::$2"; else echo "ERROR $1: $2"; fi
 	rc=1
 }
 
@@ -28,25 +28,25 @@ done < <(git ls-files --eol)
 # 2. file modes
 while read -r mode _ _ path; do
 	case "$path" in
-		*.sh) [ "$mode" = 100755 ] || err "$path" "shell script is not executable (git update-index --chmod=+x)" ;;
+		*.sh) [[ "$mode" = 100755 ]] || err "$path" "shell script is not executable (git update-index --chmod=+x)" ;;
 		*.py) ;;
-		*) [ "$mode" = 100755 ] && err "$path" "executable bit set (git update-index --chmod=-x)" ;;
+		*) [[ "$mode" = 100755 ]] && err "$path" "executable bit set (git update-index --chmod=-x)" ;;
 	esac
 done < <(git ls-files -s)
 
 # 3. whitespace errors in the changed lines (translations left out)
-if [ -n "$range" ]; then
+if [[ -n "$range" ]]; then
 	echo "git diff --check $range"
 	while IFS= read -r line; do
 		case "$line" in
 			+*) ;;  # the offending line itself, printed after its location
 			*:[0-9]*:*) f=${line%%:*}; rest=${line#*:}; n=${rest%%:*}; msg=${rest#*:}
-				if [ -n "${GITHUB_ACTIONS:-}" ]; then echo "::error file=$f,line=$n::${msg# }"; else echo "ERROR $f:$n:$msg"; fi
+				if [[ -n "${GITHUB_ACTIONS:-}" ]]; then echo "::error file=$f,line=$n::${msg# }"; else echo "ERROR $f:$n:$msg"; fi
 				rc=1 ;;
 		esac
 	done < <(git -c core.whitespace=trailing-space,space-before-tab,blank-at-eof diff --check "$range" -- . \
 		':(exclude)*.po' ':(exclude)*.pot')
 fi
 
-[ "$rc" = 0 ] && echo "hygiene OK"
+[[ "$rc" = 0 ]] && echo "hygiene OK"
 exit $rc

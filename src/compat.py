@@ -1,11 +1,16 @@
+from __future__ import print_function
+
 from sys import version_info
 from threading import Thread
 
-
-# Disable certificate verification on python 2.7.9
-if version_info >= (2, 7, 9):
+try:
 	import ssl
-	ssl._create_default_https_context = ssl._create_unverified_context
+	# Only a fallback after CERTIFICATE_VERIFY_FAILED (urlopen_checked): many
+	# receiver images have no CA bundle; every request first checks the certificate
+	_unverified_context = ssl._create_unverified_context()  # NOSONAR
+except (ImportError, AttributeError):  # python < 2.7.9
+	ssl = None
+	_unverified_context = None
 
 
 if version_info[0] == 2:
@@ -20,7 +25,6 @@ if version_info[0] == 2:
 	from itertools import izip_longest as compat_zip_longest
 	from urllib import urlencode as compat_urlencode
 	from urllib import quote as compat_quote
-	from urllib import urlretrieve as compat_urlretrieve
 	from urllib2 import urlopen
 	from urllib2 import Request as compat_Request
 	from urllib2 import HTTPError as compat_HTTPError
@@ -46,7 +50,6 @@ if version_info[0] == 2:
 
 	def _unquote(string):
 		if '%' not in string:
-			string.split
 			return string
 		bits = compile(r'([\x00-\x7f]+)').split(string)
 		res = [bits[0]]
@@ -92,7 +95,6 @@ else:
 	from urllib.parse import urlencode as compat_urlencode
 	from urllib.parse import quote as compat_quote
 	from urllib.parse import parse_qs as compat_parse_qs
-	from urllib.request import urlretrieve as compat_urlretrieve
 	from urllib.request import urlopen
 	from urllib.request import Request as compat_Request
 	from urllib.error import HTTPError as compat_HTTPError
@@ -149,26 +151,67 @@ compat_int = compat_integer_types[-1]
 SUBURI = '&suburi='
 
 
+# False after the first certificate error: the box has no (current) CA
+# certificates, the requests of this plugin go unchecked from then on
+_check_certificates = [True]
+
+
+def is_certificate_error(e):
+	reason = getattr(e, 'reason', e)
+	return ssl is not None and isinstance(reason, ssl.SSLError) and \
+		'CERTIFICATE_VERIFY_FAILED' in str(reason)
+
+
+def urlopen_checked(url, timeout=5):
+	"""
+	urlopen with certificate check. A box without CA certificates gets the
+	answer unchecked, for this plugin only: the check of other plugins and of
+	the image stays as it is.
+	"""
+	if _check_certificates[0] or _unverified_context is None:
+		try:
+			return urlopen(url, timeout=timeout)
+		except compat_URLError as e:
+			if _unverified_context is None or not is_certificate_error(e):
+				raise
+			print('[YouTube] Certificate check failed, no CA certificates on the box?', e)
+			_check_certificates[0] = False
+	return urlopen(url, timeout=timeout, context=_unverified_context)
+
+
 def compat_urlopen(url, timeout=5):
 	"""
 	Urlopen in thread to enforce a timeout on the function call.
 	Timeout in urlopen only affects how long Python waits before
 	an exception is raised if the server has not issued a response.
 	It does not enforce a time limit on the entire function call.
+	The result is kept per call: several threads can use it at once.
 	"""
-	compat_urlopen.response = None
-	compat_urlopen.error = None
+	result = {}
 
-	def open_url(url, timeout):
+	def open_url():
 		try:
-			compat_urlopen.response = urlopen(url, timeout=timeout)
+			result['response'] = urlopen_checked(url, timeout)
 		except Exception as e:
-			compat_urlopen.error = e
+			result['error'] = e
 
-	t = Thread(target=open_url, args=(url, timeout))
-	t.setDaemon(True)
+	t = Thread(target=open_url)
+	t.daemon = True
 	t.start()
 	t.join(timeout + 1)
-	if compat_urlopen.error:
-		raise compat_urlopen.error
-	return compat_urlopen.response
+	if 'error' in result:
+		raise result['error']
+	if 'response' not in result:
+		raise compat_URLError('timed out')
+	return result['response']
+
+
+def compat_urlretrieve(url, filename, timeout=5):
+	""" Save url to filename, with a time limit """
+	response = compat_urlopen(url, timeout)
+	try:
+		data = response.read()
+	finally:
+		response.close()
+	with open(filename, 'wb') as f:
+		f.write(data)

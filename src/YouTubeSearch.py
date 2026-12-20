@@ -6,6 +6,7 @@ from threading import Thread
 from json import loads
 
 from enigma import ePoint
+from twisted.internet import reactor
 from Screens.ChoiceBox import ChoiceBox
 from Screens.Screen import Screen
 from Screens.VirtualKeyBoard import VirtualKeyBoard
@@ -225,7 +226,6 @@ class YouTubeSearch(Screen, ConfigListScreen):
 
 	def __init__(self, session, cur_list):
 		Screen.__init__(self, session)
-		self.session = session
 		self.curList = cur_list
 		self.title = _('Search')
 		self['key_red'] = StaticText(_('Exit'))
@@ -245,10 +245,7 @@ class YouTubeSearch(Screen, ConfigListScreen):
 		self.setSearchEntry()
 		self['list'] = List([])
 		self.searchHistory = config.plugins.YouTube.searchHistoryDict[self.curList].value
-		search_list = [('', None)]
-		for entry in self.searchHistory:
-			search_list.append((entry, None))
-		self['list'].list = search_list
+		self['list'].list = self.historyList()
 		self.onLayoutFinish.append(self.moveHelpWindow)
 		self.onClose.append(self.searchValue.stopSuggestions)
 
@@ -256,6 +253,10 @@ class YouTubeSearch(Screen, ConfigListScreen):
 		helpwindowpos = self["HelpWindow"].getPosition()
 		self['config'].getCurrent()[1].help_window.instance.move(ePoint(helpwindowpos[0],
 				helpwindowpos[1]))
+
+	def historyList(self):
+		""" The empty first row searches the typed text, the history below """
+		return [('', None)] + [(entry, None) for entry in self.searchHistory]
 
 	def setSearchEntry(self):
 		self['config'].list = [(_('Search'), self.searchValue)]
@@ -319,7 +320,8 @@ class YouTubeSearch(Screen, ConfigListScreen):
 
 	def openMenu(self):  # pragma: no cover
 		self['config'].getCurrent()[1].help_window.instance.hide()
-		if self['list'].getCurrent()[0]:
+		# only a history entry can be deleted, not a suggestion
+		if self['list'].getCurrent()[0] in self.searchHistory:
 			title = _('What do you want to do?')
 			sellist = ((_('YouTube setup'), 'setup'),
 					(_('Delete this entry'), 'delete'),)
@@ -333,13 +335,10 @@ class YouTubeSearch(Screen, ConfigListScreen):
 			self['config'].getCurrent()[1].help_window.instance.show()
 		else:
 			if answer[1] == 'delete':
-				self.searchHistory.remove(self['list'].getCurrent()[0])
-				search_list = []
-				for entry in self.searchHistory:
-					search_list.append((entry, None))
-				if not search_list:
-					search_list = [('', None)]
-				self['list'].updateList(search_list)
+				current = self['list'].getCurrent()[0]
+				if current in self.searchHistory:
+					self.searchHistory.remove(current)
+				self['list'].updateList(self.historyList())
 				config.plugins.YouTube.searchHistoryDict[self.curList].value = self.searchHistory
 				config.plugins.YouTube.searchHistoryDict[self.curList].save()
 				self['config'].getCurrent()[1].help_window.instance.show()
@@ -356,11 +355,11 @@ class YouTubeSearch(Screen, ConfigListScreen):
 				text=self.searchValue.value)
 
 	def keyBoardCallback(self, name):
-		config = self['config'].getCurrent()[1]
-		config.help_window.instance.show()
+		search_entry = self['config'].getCurrent()[1]
+		search_entry.help_window.instance.show()
 		if name:
 			self.searchValue.value = name
-			config.getSuggestions()
+			search_entry.getSuggestions()
 
 
 class GoogleSuggestionsConfigText(ConfigText):
@@ -368,6 +367,7 @@ class GoogleSuggestionsConfigText(ConfigText):
 		ConfigText.__init__(self, default, fixed_size=False, visible_width=False)
 		self.updateSuggestions = update_suggestions
 		self.use_suggestions = False
+		self.closed = False
 
 		gl = config.plugins.YouTube.searchRegion.value
 		hl = config.plugins.YouTube.searchLanguage.value
@@ -375,37 +375,58 @@ class GoogleSuggestionsConfigText(ConfigText):
 				gl and '&gl=%s' % gl,
 				hl and '&hl=%s' % hl)
 
-	def getGoogleSuggestions(self):
-		suggestions_list = None
+	def fetchSuggestions(self, query_value):
+		""" List entries of the suggestions for query_value, runs in a thread """
 		suggestions = [('', None)]
-		query_value = self.value
 		try:
 			response = compat_urlopen(self.url + compat_quote(query_value), timeout=3)
-			content_type = response.headers.get('Content-Type', '')
+			try:
+				content_type = response.headers.get('Content-Type', '')
+				data = response.read()
+			finally:
+				response.close()
 			if 'charset=' in content_type:
 				charset = content_type.split('charset=', 1)[1]
 			else:
 				charset = 'ISO-8859-1'
-			suggestions_list = loads(response.read().decode(charset).encode('utf-8'))
-			response.close()
+			for s in loads(data.decode(charset))[1]:
+				if s:
+					if not isinstance(s, str):  # python 2: utf-8 str as the rest of the GUI
+						s = s.encode('utf-8')
+					suggestions.append((s, None))
 		except Exception as e:
 			print('[YouTubeSearch] Error in get suggestions from google', e)
-		if self.use_suggestions:
-			if suggestions_list:
-				suggestions.extend([(str(s), None) for s in suggestions_list[1] if s])
+		return suggestions
+
+	def getGoogleSuggestions(self):
+		try:
+			while self.use_suggestions:
+				query_value = self.value
+				suggestions = self.fetchSuggestions(query_value)
+				if not self.use_suggestions:
+					break
+				# enigma2 is not thread safe: the list is changed in the main thread
+				reactor.callFromThread(self.showSuggestions, suggestions)
+				if query_value == self.value:
+					break
+		finally:
+			self.use_suggestions = False
+
+	def showSuggestions(self, suggestions):
+		if not self.closed:
 			self.updateSuggestions(suggestions)
-			if query_value != self.value:
-				self.getGoogleSuggestions()
-			else:
-				self.use_suggestions = False
 
 	def getSuggestions(self):
 		if self.value and not self.use_suggestions:
 			self.use_suggestions = True
-			Thread(target=self.getGoogleSuggestions).start()
+			self.closed = False
+			t = Thread(target=self.getGoogleSuggestions)
+			t.daemon = True
+			t.start()
 
 	def stopSuggestions(self):
 		self.use_suggestions = False
+		self.closed = True
 
 	def handleKey(self, key, callback=None):
 		if callback:

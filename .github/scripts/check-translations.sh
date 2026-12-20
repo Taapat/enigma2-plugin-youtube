@@ -15,11 +15,11 @@ export LC_ALL=C
 rc=0
 
 err() {
-	if [ -n "${GITHUB_ACTIONS:-}" ]; then echo "::error file=$1::$2"; else echo "ERROR $1: $2"; fi
+	if [[ -n "${GITHUB_ACTIONS:-}" ]]; then echo "::error file=$1::$2"; else echo "ERROR $1: $2"; fi
 	rc=1
 }
 warn() {
-	if [ -n "${GITHUB_ACTIONS:-}" ]; then echo "::warning file=$1::$2"; else echo "WARNING $1: $2"; fi
+	if [[ -n "${GITHUB_ACTIONS:-}" ]]; then echo "::warning file=$1::$2"; else echo "WARNING $1: $2"; fi
 }
 
 tmp=$(mktemp -d)
@@ -50,10 +50,10 @@ for po in po/*.po; do
 	n=$(msgcomm --no-wrap --less-than=2 -u po/YouTube.pot "$po" 2>/dev/null | grep -c '^msgid "' || true)
 	# msgcomm prints nothing for equal sets, else the header (msgid "") plus
 	# the differing entries
-	if [ "$n" != 0 ]; then
+	if [[ "$n" != 0 ]]; then
 		warn "$po" "$((n - 1)) msgid(s) differ from YouTube.pot: run the translations workflow"
 	fi
 done
 
-[ "$rc" = 0 ] && echo "translations OK"
+[[ "$rc" = 0 ]] && echo "translations OK"
 exit $rc

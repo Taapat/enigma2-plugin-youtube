@@ -9,7 +9,10 @@ import pytest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from src import compat  # noqa: E402
 from src import YouTubeVideoUrl as video_url  # noqa: E402
+from src.jsinterp import JSInterpreter, JSUndefined  # noqa: E402
+from src.OAuth import read_key_file  # noqa: E402
 from src.SponsorBlock import parse_segments  # noqa: E402
 
 YouTubeVideoUrl = video_url.YouTubeVideoUrl
@@ -66,15 +69,15 @@ MULTI_TRACK = [
 
 def test_audio_no_drc(ytdl, audio_language):
 	audio_language('')
-	assert ytdl._extract_dash_audio_format(SINGLE_TRACK, None, 'en') == 'https://x/?itag=140&plain=1'
-	assert ytdl._extract_dash_audio_format(MULTI_TRACK, None, 'en') == 'https://x/?itag=140&xtags=acont%3Doriginal%3Alang%3Den'
+	assert ytdl._extract_dash_audio_format(SINGLE_TRACK, None) == 'https://x/?itag=140&plain=1'
+	assert ytdl._extract_dash_audio_format(MULTI_TRACK, None) == 'https://x/?itag=140&xtags=acont%3Doriginal%3Alang%3Den'
 
 
 def test_audio_search_language(ytdl, audio_language):
 	audio_language('de')
-	assert ytdl._extract_dash_audio_format(MULTI_TRACK, None, 'de') == 'https://x/?itag=140&xtags=acont%3Ddubbed-auto%3Alang%3Dde'
+	assert ytdl._extract_dash_audio_format(MULTI_TRACK, None) == 'https://x/?itag=140&xtags=acont%3Ddubbed-auto%3Alang%3Dde'
 	audio_language('fr')  # not there: the original
-	assert ytdl._extract_dash_audio_format(MULTI_TRACK, None, 'fr') == 'https://x/?itag=140&xtags=acont%3Doriginal%3Alang%3Den'
+	assert ytdl._extract_dash_audio_format(MULTI_TRACK, None) == 'https://x/?itag=140&xtags=acont%3Doriginal%3Alang%3Den'
 
 
 def test_hls_audio_group(ytdl, audio_language):
@@ -87,27 +90,102 @@ def test_hls_audio_group(ytdl, audio_language):
 	assert ytdl._get_m3u8_audio_urls(manifest) == {'a': 'https://x/de/acont=dubbed-auto/x'}
 
 
-DASH = ('136', '135')
-V136 = {'itag': 136, 'mimeType': 'video/mp4', 'url': 'https://x/?itag=136'}
+V136 = {'itag': 136, 'mimeType': 'video/mp4; codecs="avc1.4d401f"', 'url': 'https://x/?itag=136', 'height': 720}
 V135_CIPHER = {'itag': 135, 'mimeType': 'video/mp4', 'signatureCipher': 's=bad&url=https://x/'}
-P18 = {'itag': 18, 'mimeType': 'video/mp4', 'url': 'https://x/?itag=18'}
+P18 = {'itag': 18, 'mimeType': 'video/mp4; codecs="avc1.42001E, mp4a.40.2"', 'url': 'https://x/?itag=18',
+	'audioQuality': 'AUDIO_QUALITY_LOW', 'height': 360}
 A140 = audio('https://x/?itag=140')
 
 
-def test_dash_with_audio(ytdl):
-	assert ytdl._extract_fmt_video_format([V136, P18, A140], None, DASH) == \
-		('https://x/?itag=136&suburi=https://x/?itag=140', '136')
+@pytest.fixture
+def max_resolution(monkeypatch):
+	""" Priority list and maximum height for the maxResolution setting itag """
+	def set_resolution(itag, height):
+		groups = video_url.VIDEO_FORMAT_GROUPS
+		formats, heights = (), ()
+		for group_height, group in groups:
+			formats = group + formats
+			heights = (group_height,) * len(group) + heights
+			if group[0] == itag:
+				break
+		monkeypatch.setattr(video_url, 'PRIORITY_VIDEO_FORMAT', formats)
+		monkeypatch.setattr(video_url, 'PRIORITY_HEIGHTS', heights)
+		monkeypatch.setattr(YouTubeVideoUrl, '_max_height', staticmethod(lambda: height))
+	set_resolution('22', 720)
+	return set_resolution
 
 
-def test_dash_without_audio(ytdl):
-	assert ytdl._extract_fmt_video_format([V136, P18], None, DASH) == ('https://x/?itag=18', '18')
+def test_dash_with_audio(ytdl, max_resolution):
+	assert ytdl._extract_fmt_video_format([V136, P18, A140], None) == 'https://x/?itag=136&suburi=https://x/?itag=140'
 
 
-def test_failing_format_skipped(ytdl):
+def test_dash_without_audio(ytdl, max_resolution):
+	assert ytdl._extract_fmt_video_format([V136, P18], None) == 'https://x/?itag=18'
+
+
+def test_failing_format_skipped(ytdl, max_resolution):
 	def broken(*args):
 		raise ValueError('signature code changed')
 	ytdl._decrypt_signature_url = broken
-	assert ytdl._extract_fmt_video_format([V135_CIPHER, P18], None, DASH) == ('https://x/?itag=18', '18')
+	ytdl._extract_player_info = lambda: 'abcdef12'
+	assert ytdl._extract_fmt_video_format([V135_CIPHER, P18], None) == 'https://x/?itag=18'
+
+
+def test_unknown_itag_by_height(ytdl, max_resolution):
+	""" A new itag is ranked by its height and needs audio when it has none """
+	new_720 = {'itag': 777, 'mimeType': 'video/mp4; codecs="avc1.64001f"', 'url': 'https://x/?itag=777', 'height': 720, 'width': 1280}
+	new_1080 = {'itag': 778, 'mimeType': 'video/mp4; codecs="avc1.640028"', 'url': 'https://x/?itag=778', 'height': 1080, 'width': 1920}
+	av1 = {'itag': 779, 'mimeType': 'video/mp4; codecs="av01.0.05M.08"', 'url': 'https://x/?itag=779', 'height': 720}
+	assert ytdl._extract_fmt_video_format([new_1080, av1, P18, new_720, A140], None) == \
+		'https://x/?itag=777&suburi=https://x/?itag=140'
+	max_resolution('35', 480)  # above the maximum: the 360p format
+	assert ytdl._extract_fmt_video_format([new_1080, P18, new_720, A140], None) == 'https://x/?itag=18'
+
+
+def test_dash_off(ytdl, max_resolution):
+	""" With DASH off a video without sound is never chosen, also an unknown itag """
+	ytdl.use_dash_mp4 = ('136',)
+	new = {'itag': 777, 'mimeType': 'video/mp4', 'url': 'https://x/?itag=777', 'height': 720}
+	assert ytdl._extract_fmt_video_format([V136, new, P18, A140], None) == 'https://x/?itag=18'
+
+
+@pytest.mark.parametrize('url,expected', (
+	('https://x/videoplayback?a=1&n=abc&b=2', 'https://x/videoplayback?a=1&n=cba&b=2'),
+	('https://x/videoplayback?a=1&n=abc', 'https://x/videoplayback?a=1&n=cba'),
+	('https://x/videoplayback?n=abc&abc=abc', 'https://x/videoplayback?n=cba&abc=abc'),
+	('https://x/videoplayback?a=1', 'https://x/videoplayback?a=1'),
+))
+def test_unthrottle_url(ytdl, url, expected):
+	ytdl._extract_function = lambda player_id, n_id: lambda n: n[::-1]
+	assert ytdl._unthrottle_url(url, 'abcdef12') == expected
+
+
+def test_unthrottle_failure_kept(ytdl):
+	""" A failed n is not decrypted again for every format """
+	calls = []
+
+	def failing(player_id, n_id):
+		calls.append(n_id)
+		return lambda n: None  # not a string
+	ytdl._extract_function = failing
+	url = 'https://x/videoplayback?n=abc'
+	assert ytdl._unthrottle_url(url, 'abcdef12') == url
+	assert ytdl._unthrottle_url(url, 'abcdef12') == url
+	assert len(calls) == 1
+
+
+@pytest.mark.parametrize('jscode,expected', (
+	('a.D&&(b=a.get("n"))&&(b=nfunc(b),a.set("n",b))', 'nfunc'),
+	('var arr=[f1,f2];a.D&&(b=a.get("n"))&&(b=arr[1](b),a.set("n",b))', 'f2'),
+	(';gen=function(a){var b=a.split("");return"x_w8_"+a}', 'gen'),
+))
+def test_n_function_name(jscode, expected):
+	assert YouTubeVideoUrl._extract_n_function_name(jscode) == expected
+
+
+def test_n_function_name_missing():
+	with pytest.raises(RuntimeError):
+		YouTubeVideoUrl._extract_n_function_name('var a=1;')
 
 
 HLS_MANIFEST = '\n'.join((
@@ -134,6 +212,18 @@ def test_hls_variant(ytdl, monkeypatch, max_height, expected):
 	assert ytdl._extract_from_m3u8('manifest')[0]['url'].rsplit('/', 1)[1] == expected
 
 
+def test_m3u8_attributes():
+	assert YouTubeVideoUrl._parse_m3u8_attributes(
+		'BANDWIDTH=2500000,CODECS="mp4a.40.2,avc1.4d401f",RESOLUTION=1280x720,X-A=1') == {
+		'BANDWIDTH': '2500000', 'CODECS': 'mp4a.40.2,avc1.4d401f', 'RESOLUTION': '1280x720', 'X-A': '1'}
+
+
+def test_timezone_at_end_only():
+	from src.jsinterp import extract_timezone
+	assert extract_timezone('2020-01-01T10:00:00Z')[1] == '2020-01-01T10:00:00'
+	assert extract_timezone('2020-01-01 Zulu 10:00')[1] == '2020-01-01 Zulu 10:00'
+
+
 def test_sponsorblock_segments():
 	data = [{'videoID': 'x', 'segments': [
 		{'segment': [30, 40], 'actionType': 'mute'},
@@ -143,3 +233,91 @@ def test_sponsorblock_segments():
 	]}, {'videoID': 'y', 'segments': [{'segment': [0, 99]}]}]
 	assert parse_segments(data, 'x') == [(10.0, 20.5)]
 	assert parse_segments({'error': 1}, 'x') == []
+
+
+def test_sponsorblock_overlapping_segments():
+	data = [{'videoID': 'x', 'segments': [
+		{'segment': [10, 20]}, {'segment': [15, 30]}, {'segment': [30, 35]}, {'segment': [50, 60]}]}]
+	assert parse_segments(data, 'x') == [(10.0, 35.0), (50.0, 60.0)]
+
+
+def test_certificate_error():
+	if compat.ssl is None:
+		pytest.skip('no ssl')
+	verify_failed = compat.ssl.SSLError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed')
+	assert compat.is_certificate_error(compat.compat_URLError(verify_failed))
+	assert not compat.is_certificate_error(compat.compat_URLError(compat.ssl.SSLError(1, 'handshake failure')))
+	assert not compat.is_certificate_error(compat.compat_URLError('timed out'))
+
+
+def test_urlopen_result_per_call(monkeypatch):
+	""" Answers of calls in several threads do not mix, a timeout raises """
+	import threading
+	import time
+
+	def fake_urlopen(url, timeout=5, context=None):
+		time.sleep(0.2 if url == 'slow' else 0.05)
+		if url == 'hang':
+			time.sleep(3)
+		return 'answer of %s' % url
+
+	monkeypatch.setattr(compat, 'urlopen', fake_urlopen)
+	results = {}
+
+	def run(url):
+		results[url] = compat.compat_urlopen(url, timeout=1)
+
+	threads = [threading.Thread(target=run, args=(u,)) for u in ('slow', 'fast')]
+	for t in threads:
+		t.start()
+	for t in threads:
+		t.join()
+	assert results == {'slow': 'answer of slow', 'fast': 'answer of fast'}
+	with pytest.raises(compat.compat_URLError):
+		compat.compat_urlopen('hang', timeout=0.5)
+
+
+def test_urlopen_without_ca_certificates(monkeypatch):
+	if compat.ssl is None:
+		pytest.skip('no ssl')
+	calls = []
+
+	def fake_urlopen(url, timeout=5, context=None):
+		calls.append(context)
+		if context is None:
+			raise compat.compat_URLError(compat.ssl.SSLError(1, '[SSL: CERTIFICATE_VERIFY_FAILED]'))
+		return 'answer'
+
+	monkeypatch.setattr(compat, 'urlopen', fake_urlopen)
+	monkeypatch.setattr(compat, '_check_certificates', [True])
+	assert compat.urlopen_checked('x') == 'answer'
+	assert compat.urlopen_checked('x') == 'answer'  # no second checked try
+	assert calls == [None, compat._unverified_context, compat._unverified_context]
+
+
+JS_CASES = (
+	('return "x"+10', 'x10'), ('return "x"+0', 'x0'), ('return ""+1.5', '1.5'),
+	('return [10,100,0].join(",")', '10,100,0'),
+	('switch(a){case 1: return 5;default: return 7}', 5),
+	('try{throw 1}catch(e){return typeof e}', 'object'),
+	('var c=0;for(var i=0;i<5;i++){try{c++;break}catch(e){}}return c', 1),
+	('return "abc".charCodeAt(4/2)', 99),
+	('return typeof 1', 'number'), ('return typeof true', 'boolean'),
+	('return -8>>1', -4), ('return 4294967295|0', -1), ('return 1<<31', -2147483648),
+	('return -1%3', -1), ('return (-7%3+3)%3', 2),
+	('return -1/0', float('-inf')), ('return "10"<9', False), ('return "a"<"b"', True),
+	('var b=[1,2];return b[5]', JSUndefined), ('return "abc".split()', ['abc']),
+	('var i=1,j=2;var x=i++ + j++;return x*100+i*10+j', 323),
+)
+
+
+@pytest.mark.parametrize('body,expected', JS_CASES)
+def test_jsinterp_semantics(body, expected):
+	jsi = JSInterpreter('function f(a){%s}' % body)
+	assert jsi.extract_function_from_code(*jsi.extract_function_code('f'))([1]) == expected
+
+
+def test_key_file():
+	keys = read_key_file(['# comment', 'API_KEY = "abc" # own key', "YOUTUBE_API_CLIENT_ID='id1'",
+		'MY_API_KEY_OLD=x', 'CLIENT_SECRET=', 'no line'])
+	assert keys == {'API_KEY': 'abc', 'CLIENT_ID': 'id1'}
