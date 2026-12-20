@@ -256,6 +256,7 @@ class YouTubeVideoUrl():
 	def _get_m3u8_audio_urls(self, manifest):
 		audio_urls = {}
 		audio_rank = {}
+		prefer_lang = self._audio_language()
 		if '#EXT-X-MEDIA:' in manifest:
 			for line in manifest.splitlines():
 				if line.startswith('#EXT-X-MEDIA:'):
@@ -266,7 +267,9 @@ class YouTubeVideoUrl():
 						continue
 					# one group can hold several languages (original + auto-dubbed), keep the original one
 					text = (line + ' ' + uri).lower()
-					if search(r'acont(?:=|%3d|%253d|/)original', text) or 'original' in (audio_info.get('NAME') or '').lower():
+					if prefer_lang and (audio_info.get('LANGUAGE') or '').split('-')[0].lower() == prefer_lang:
+						rank = -1
+					elif search(r'acont(?:=|%3d|%253d|/)original', text) or 'original' in (audio_info.get('NAME') or '').lower():
 						rank = 0
 					elif search(r'acont(?:=|%3d|%253d|/)dubbed', text):
 						rank = 3
@@ -287,23 +290,51 @@ class YouTubeVideoUrl():
 				'preference': PRIORITY_VIDEO_FORMAT.index(itag) if itag in PRIORITY_VIDEO_FORMAT else 100
 			})
 
+	@staticmethod
+	def _max_height():
+		""" Height of the maximum video resolution setting """
+		return {'38': 9999, '37': 1080, '22': 720, '35': 480, '18': 360, '5': 240, '17': 144}.get(
+			config.plugins.YouTube.maxResolution.value, 720)
+
 	def _extract_from_m3u8(self, manifest_url):
 		url_map = []
+		variants = []
 		audio_url = ''
+		info = {}
 
 		manifest = self._download_webpage(manifest_url)
 		audio_urls = self._get_m3u8_audio_urls(manifest)
 
 		for line in manifest.splitlines():
-			if audio_urls and line.startswith('#EXT-X-STREAM-INF:'):
-				audio_id = self._parse_m3u8_attributes(line).get('AUDIO')
-				if audio_id and audio_id in audio_urls:
+			if line.startswith('#EXT-X-STREAM-INF:'):
+				info = self._parse_m3u8_attributes(line)
+				audio_id = info.get('AUDIO')
+				if audio_urls and audio_id and audio_id in audio_urls:
 					audio_url = SUBURI + audio_urls.get(audio_id)
 			elif line.startswith('https'):
 				itag = search(r'/sgovp/[^/]+itag%3D(\d+?)/', line) or search(r'/itag/(\d+?)/', line)
 				if itag:
 					self._url_map_append(url_map, itag.group(1), line + audio_url)
-					audio_url = ''
+				resolution = search(r'(\d+)x(\d+)', info.get('RESOLUTION', ''))
+				codecs = info.get('CODECS', '').lower()
+				if resolution and 'av01' not in codecs and 'vp09' not in codecs and 'vp9' not in codecs:
+					try:
+						fps = float(info.get('FRAME-RATE') or 0)
+						bandwidth = int(info.get('BANDWIDTH') or 0)
+					except ValueError:  # pragma: no cover
+						fps = bandwidth = 0
+					# portrait streams: the smaller side is what the resolution setting means
+					height = min(int(resolution.group(1)), int(resolution.group(2)))
+					variants.append({'url': line + audio_url, 'height': height, 'fps': fps, 'bandwidth': bandwidth})
+				audio_url = ''
+				info = {}
+		if variants:
+			# By resolution, not by the itag list: live 60 fps and higher than 1080p
+			# streams come with itags the list does not know or ranks low
+			max_height = self._max_height()
+			fitting = [v for v in variants if v['height'] <= max_height] or \
+				sorted(variants, key=lambda v: v['height'])[:1]
+			return sorted(fitting, key=lambda v: (v['height'], v['fps'], v['bandwidth']), reverse=True)
 		return sorted(url_map, key=lambda k: k['preference'])
 
 	def _skip_fmt(self, fmt, itag):
@@ -337,24 +368,41 @@ class YouTubeVideoUrl():
 		return prefer
 
 	@staticmethod
-	def _audio_track_rank(fmt):
-		""" Lower is better. Prefer the original (non-dubbed) audio track.
+	def _audio_language():
+		""" Language of the audio track to prefer, '' for the original track """
+		try:
+			if config.plugins.YouTube.audioLanguage.value == 'search':
+				return (config.plugins.YouTube.searchLanguage.value or '').lower()
+		except Exception:  # pragma: no cover
+			pass  # no enigma2 config (tests)
+		return ''
+
+	@staticmethod
+	def _audio_track_rank(fmt, prefer_lang=''):
+		""" Lower is better. Prefer the original (non-dubbed) audio track, or
+		the one in prefer_lang when the user wants that.
 		YouTube adds auto-dubbed tracks (de, hi, es, ...) with the same itag as
 		the original one, so the itag alone can't tell them apart. """
+		raw_url = (fmt.get('url') or fmt.get('signatureCipher') or '').lower()
+		# The volume levelled (DRC) copy comes with the same itag, also on videos
+		# with a single audio track: only take it when nothing else is there
+		drc = 5 if fmt.get('isDrc') or search(r'drc(?:=|%3d|%253d)1', raw_url) else 0
 		audio_track = fmt.get('audioTrack') or {}
 		if not audio_track:
-			return 1  # video has a single audio track
+			return 1 + drc  # video has a single audio track
 		name = (audio_track.get('displayName') or '').lower()
-		raw_url = (fmt.get('url') or fmt.get('signatureCipher') or '').lower()
+		track_lang = (audio_track.get('id') or '').split('.')[0].split('-')[0].lower()
+		if prefer_lang and track_lang == prefer_lang and 'descriptive' not in name:
+			return -1 + drc
 		if search(r'acont(?:=|%3d|%253d)original', raw_url) or 'original' in name:
-			return 0
+			return 0 + drc
 		if 'descriptive' in name or search(r'acont(?:=|%3d|%253d)descriptive', raw_url):
-			return 4
+			return 4 + drc
 		if search(r'acont(?:=|%3d|%253d)dubbed', raw_url):
-			return 3
+			return 3 + drc
 		if audio_track.get('audioIsDefault'):
-			return 1
-		return 2
+			return 1 + drc
+		return 2 + drc
 
 	def _sort_formats(self, priority_formats, streaming_formats, get_audio=None):
 		sorted_fmt = []
@@ -367,26 +415,47 @@ class YouTubeVideoUrl():
 			if prefer < 200:
 				if get_audio is not None:
 					# track kind (original/dubbed) is more important than audio bitrate
-					prefer += self._audio_track_rank(fmt) * 1000
+					prefer += self._audio_track_rank(fmt, get_audio) * 1000
 				fmt['preference'] = prefer
 				sorted_fmt.append(fmt)
 		return sorted(sorted_fmt, key=lambda k: k['preference'])
 
-	def _extract_fmt_video_format(self, streaming_formats, player_id):
+	def _extract_fmt_video_format(self, streaming_formats, player_id, dash_formats=(), lang=None):
+		""" Best video format url; a DASH video comes with its audio after SUBURI.
+		A DASH video without audio is skipped (it would play silent), and a format
+		which fails to decrypt does not hide the lower ones. """
 		print('[YouTubeVideoUrl] Try fmt url')
+		audio_url = None
 		for fmt in self._sort_formats(PRIORITY_VIDEO_FORMAT, streaming_formats):
-			url = self._extract_url(fmt, player_id)
-			if url:
-				print('[YouTubeVideoUrl] Found fmt url')
-				return url, str(fmt.get('itag'))
+			itag = str(fmt.get('itag'))
+			try:
+				url = self._extract_url(fmt, player_id)
+			except Exception as ex:
+				print('[YouTubeVideoUrl] Format %s failed: %s' % (itag, ex))
+				continue
+			if not url:
+				continue
+			if itag in dash_formats:
+				if audio_url is None:
+					audio_url = self._extract_dash_audio_format(streaming_formats, player_id, lang)
+				if not audio_url:
+					print('[YouTubeVideoUrl] No audio for DASH format %s, skip it' % itag)
+					continue
+				url += SUBURI + audio_url
+			print('[YouTubeVideoUrl] Found fmt url')
+			return url, itag
 		return '', ''
 
 	def _extract_dash_audio_format(self, streaming_formats, player_id, lang):
 		""" If DASH MP4 video add also DASH MP4 audio track"""
 		print('[YouTubeVideoUrl] Try fmt audio url')
 		DASH_AUDIO_FORMATS = ('141', '140', '139', '258', '265', '325', '328', '233', '234')
-		for fmt in self._sort_formats(DASH_AUDIO_FORMATS, streaming_formats, lang or ''):
-			url = self._extract_url(fmt, player_id)
+		for fmt in self._sort_formats(DASH_AUDIO_FORMATS, streaming_formats, self._audio_language()):
+			try:
+				url = self._extract_url(fmt, player_id)
+			except Exception as ex:
+				print('[YouTubeVideoUrl] Audio format %s failed: %s' % (fmt.get('itag'), ex))
+				continue
 			if url:
 				print('[YouTubeVideoUrl] Found fmt audio url')
 				return url
@@ -447,13 +516,15 @@ class YouTubeVideoUrl():
 		if yt_auth:
 			headers['Authorization'] = yt_auth
 		if client == 3:
-			VERSION = '21.08.266'
-			USER_AGENT = 'com.google.android.youtube/%s (Linux; U; Android 11) gzip' % VERSION
+			# Not the yt-dlp fingerprint (21.x, SDK 30, Android 11): YouTube shows
+			# "Sign in to confirm you're not a bot" to that exact combination much sooner
+			VERSION = '20.32.35'
+			USER_AGENT = 'com.google.android.youtube/%s (Linux; U; Android 15) gzip' % VERSION
 			CLIENT_CONTEXT = {
 				'clientName': 'ANDROID',
-				'androidSdkVersion': 30,
+				'androidSdkVersion': 35,
 				'osName': 'Android',
-				'osVersion': '11'
+				'osVersion': '15'
 			}
 			data['params'] = '2AMB'
 		elif client == 5:
@@ -497,6 +568,17 @@ class YouTubeVideoUrl():
 			print('[YouTubeVideoUrl] Failed to parse JSON')
 			return None, None
 
+	@staticmethod
+	def _is_bot_check(player_response):
+		""" "Sign in to confirm you're not a bot": LOGIN_REQUIRED like the age gate,
+		but without its desktopLegacyAgeGateReason. The reason is in the search
+		language, the word bot is in it in nearly all of them. """
+		status = player_response.get('playabilityStatus') or {}
+		if status.get('status') != 'LOGIN_REQUIRED' or 'desktopLegacyAgeGateReason' in status:
+			return False
+		reason = (status.get('reason') or '').lower()
+		return 'bot' in reason or u'\u0431\u043e\u0442' in reason
+
 	def _real_extract(self, video_id, yt_auth):
 		DASHMP4_FORMAT = (
 			'133', '134', '135', '136', '137', '138', '160',
@@ -516,6 +598,11 @@ class YouTubeVideoUrl():
 		player_response, player_id = self._extract_player_response(video_id, None, 3, lang)
 		if not player_response:
 			raise RuntimeError('Player response not found!')
+		if self._is_bot_check(player_response):
+			# Every other client and the watch page get the same answer from this IP,
+			# more requests only make the block last longer
+			print('[YouTubeVideoUrl] YouTube asks to confirm this is not a bot')
+			raise RuntimeError(player_response['playabilityStatus'].get('reason'))
 
 		is_live = self.try_get(player_response, ('videoDetails', 'isLive'))
 
@@ -553,11 +640,7 @@ class YouTubeVideoUrl():
 
 		if not is_live:
 			streaming_formats.extend(streaming_data.get('adaptiveFormats', []))
-			url, our_format = self._extract_fmt_video_format(streaming_formats, player_id)
-			if url and our_format in DASHMP4_FORMAT:
-				audio_url = self._extract_dash_audio_format(streaming_formats, player_id, lang)
-				if audio_url:
-					url += SUBURI + audio_url
+			url = self._extract_fmt_video_format(streaming_formats, player_id, DASHMP4_FORMAT, lang)[0]
 
 		if not url:
 			print('[YouTubeVideoUrl] Try manifest url')
@@ -577,21 +660,20 @@ class YouTubeVideoUrl():
 					if isinstance(subreason, list):
 						subreason = subreason[0]
 					reason += '\n%s' % subreason
-			raise RuntimeError(reason)
+			raise RuntimeError(reason or 'No supported formats found in video info!')
 
 		return str(url)
 
 	def extract(self, video_id, yt_auth=None):
-		error_message = None
-		for _ in range(3):
+		try:
+			return self._real_extract(video_id, yt_auth)
+		except Exception as ex:
+			error_message = ex.args[0] if ex.args and ex.args[0] else 'No supported formats found in video info!'
+		if not isinstance(error_message, str):
 			try:
-				return self._real_extract(video_id, yt_auth)
-			except Exception as ex:
-				if ex is None:
-					print('No supported formats found, trying again!')
-				else:
-					error_message = str(ex)
-					break
-		if not error_message:
-			error_message = 'No supported formats found in video info!'
+				# python 2: the reason comes as unicode in the search language,
+				# the GUI puts it into its utf-8 texts
+				error_message = error_message.encode('utf-8')
+			except AttributeError:
+				error_message = str(error_message)
 		raise RuntimeError(error_message)

@@ -2,6 +2,7 @@
 
 from __future__ import print_function
 
+import io
 import os
 from copy import copy
 
@@ -38,6 +39,8 @@ from . import ngettext
 
 
 ERROR_WARNING = _('There was an error!')
+STREAMLINKSRV = '/usr/sbin/streamlinksrv'
+BOUQUET_FILE = 'userbouquet.youtube.tv'
 YT_TITLE = _('What do you want to do?')
 
 
@@ -88,12 +91,15 @@ config.plugins.YouTube.safeSearch = ConfigSelection(default='moderate', choices=
 config.plugins.YouTube.maxResolution = ConfigSelection(default='22', choices=[
 	('38', '4096x3072'), ('37', '1920x1080'), ('22', '1280x720'), ('35', '854x480'),
 	('18', '640x360'), ('5', '400x240'), ('17', '176x144')])
+config.plugins.YouTube.audioLanguage = ConfigSelection(default='original', choices=[
+	('original', _('Original')), ('search', _('Search language'))])
 config.plugins.YouTube.onMovieEof = ConfigSelection(default='quit', choices=[
 	('quit', _('Return to list')), ('ask', _('Ask user')),
 	('playnext', _('Play next')), ('repeat', _('Repeat')),
 	('playprev', _('Play previous'))])
 config.plugins.YouTube.onMovieStop = ConfigSelection(default='ask', choices=[
 	('ask', _('Ask user')), ('quit', _('Return to list'))])
+config.plugins.YouTube.sponsorBlock = ConfigYesNo(default=False)
 config.plugins.YouTube.login = ConfigYesNo(default=False)
 config.plugins.YouTube.downloadDir = ConfigDirectory(default=resolveFilename(SCOPE_HDD))
 config.plugins.YouTube.useDashMP4 = ConfigYesNo(default=True)
@@ -102,8 +108,8 @@ config.plugins.YouTube.channelVideos = ConfigSelection(default='all', choices=[
 config.plugins.YouTube.mergeFiles = ConfigYesNo(default=False)
 config.plugins.YouTube.mergeFormat = ConfigSelection(default='mkv', choices=[
 	('mkv', 'MKV'), ('mp4', 'MP4'), ('ts', 'TS')])
-config.plugins.YouTube.player = ConfigSelection(default='4097', choices=[
-	('4097', _('Default')), ('5002', _('Exteplayer')), ('5001', _('Gstplayer'))])
+config.plugins.YouTube.player = ConfigSelection(default='auto', choices=[
+	('auto', _('Automatic')), ('4097', _('Default')), ('5002', _('Exteplayer')), ('5001', _('Gstplayer'))])
 
 # Dublicate entry list in createSearchList
 config.plugins.YouTube.searchHistoryDict = ConfigSubDict()
@@ -114,6 +120,19 @@ config.plugins.YouTube.searchHistoryDict['Searchbroadcasts'] = ConfigSet(choices
 
 config.plugins.YouTube.refreshToken = ConfigText()
 config.plugins.YouTube.lastPosition = ConfigText(default='[]')
+
+
+def service_type(video_url):
+	""" Player for a video url. Automatic: DASH (video and audio from two urls)
+	on exteplayer3, which can seek in it, everything else on the default player """
+	player = config.plugins.YouTube.player.value
+	if player != 'auto':
+		return int(player)
+	if SUBURI in video_url and os.path.exists('/usr/bin/exteplayer3'):
+		for p in plugins.getPlugins(where=PluginDescriptor.WHERE_MENU):
+			if 'ServiceApp' in p.path:
+				return 5002
+	return 4097
 
 
 FLAGS = ', flags=BT_SCALE'
@@ -132,12 +151,18 @@ class YouTubePlayer(MoviePlayer):
 		MoviePlayer.__init__(self, session, service)
 		self.skinName = ['YouTubeMoviePlayer', 'MoviePlayer']
 		self.current = current
+		self.service_type = service.type
 		ServiceEventTracker(screen=self, eventmap={
 				iPlayableService.evStart: self.__serviceStart,
 				iPlayableService.evVideoSizeChanged: self.__serviceStart})  # On exteplayer evStart not working
 		self.servicelist = InfoBar.instance and InfoBar.instance.servicelist
 		self.started = False
 		self.lastPosition = []
+		self.skip_segments = []
+		self.skipped_segments = []
+		self.skipTimer = eTimer()
+		self.skipTimer.timeout.callback.append(self.skipTimerCheck)
+		self.onClose.append(self.skipTimer.stop)
 
 	def __serviceStart(self):
 		if not self.started:
@@ -157,10 +182,37 @@ class YouTubePlayer(MoviePlayer):
 					self.lastPosition.pop(idx)
 					config.plugins.YouTube.lastPosition.value = str(self.lastPosition)
 					config.plugins.YouTube.lastPosition.save()
-					if SUBURI not in self.current[6] or \
-							config.plugins.YouTube.player.value == '5002':
+					if SUBURI not in self.current[6] or self.service_type == 5002:
 						self.session.openWithCallback(self.messageBoxCallback, MessageBox,
 								text=_('Resume playback from the previous position?'), timeout=5)
+			if config.plugins.YouTube.sponsorBlock.value and self.current[5] != _('Live broadcast'):
+				from threading import Thread
+				thread = Thread(target=self.loadSkipSegments)
+				thread.daemon = True
+				thread.start()
+				self.skipTimer.start(1000, False)
+
+	def loadSkipSegments(self):
+		from .SponsorBlock import get_segments
+		self.skip_segments = get_segments(self.current[0])
+		print('[YouTubePlayer] SponsorBlock segments', self.skip_segments)
+
+	def skipTimerCheck(self):
+		""" Jump over a SponsorBlock segment once; seeking back into it later plays it """
+		if not self.skip_segments:
+			return
+		service = self.session.nav.getCurrentService()
+		seek = service and service.seek()
+		position = seek and seek.getPlayPosition()
+		if not position or position[0]:
+			return
+		now = position[1] / 90000.0
+		for segment in self.skip_segments:
+			if segment[0] <= now < segment[1] - 1 and segment not in self.skipped_segments:
+				self.skipped_segments.append(segment)
+				print('[YouTubePlayer] Skip segment %.1f - %.1f' % segment)
+				seek.seekTo(int(segment[1] * 90000))
+				break
 
 	def messageBoxCallback(self, answer):
 		if answer:
@@ -871,7 +923,7 @@ class YouTubeMain(Screen):
 			)
 			current = self.yts[1]['entry_list'][self.yts[1]['index']]
 			if self.yts[0]['list'] == 'playVideo':
-				service = eServiceReference(int(config.plugins.YouTube.player.value), 0, video_url)
+				service = eServiceReference(service_type(video_url), 0, video_url)
 				service.setName(current[3])
 				print('[YouTube] Play:', video_url)
 				self.session.openWithCallback(self.playCallback,
@@ -1307,6 +1359,9 @@ class YouTubeMain(Screen):
 			if self.yts[0]['list'] == 'videolist':
 				clist += ((_('Search'), 'search'),
 						(_('Download video'), 'download'),)
+				current = self['list'].getCurrent()
+				if current and current[5] == _('Live broadcast') and os.path.exists(STREAMLINKSRV):
+					clist += ((_('Add live stream to bouquet'), 'bouquet'),)
 			if self.active_downloads > 0:
 				clist += ((_('Active video downloads'), 'download_list'),)
 			clist += ((_('Close YouTube'), 'close'),)
@@ -1371,6 +1426,8 @@ class YouTubeMain(Screen):
 			elif answer == 'download_list':
 				from .YouTubeDownload import YouTubeDownloadList
 				self.session.open(YouTubeDownloadList)
+			elif answer == 'bouquet':
+				msg = self.addToBouquet(self['list'].getCurrent())
 			elif answer == 'close':
 				self.close()
 			else:
@@ -1389,6 +1446,52 @@ class YouTubeMain(Screen):
 			self.createAuth()
 			if self.yts[0]['list'] == 'main':
 				self.createMainList()
+
+	@staticmethod
+	def addToBouquet(current):
+		""" Live stream as a channel of the YouTube bouquet, played through
+		streamlinksrv. A channel's /live address stays valid when the channel
+		starts its next live stream, a video address only for this one. """
+		def text(value):  # python 2 keeps titles as utf-8 str
+			return value.decode('utf-8', 'replace') if isinstance(value, bytes) else value or u''
+
+		if current[10]:
+			url = u'https://www.youtube.com/channel/%s/live' % text(current[10])
+		else:
+			url = u'https://www.youtube.com/watch?v=%s' % text(current[0])
+		ref = (u'http://127.0.0.1:8088/' + url).replace(u':', u'%3a')
+		name = (text(current[3]) or url).replace(u'\n', u' ')
+		bouquet = resolveFilename(SCOPE_CONFIG, BOUQUET_FILE)
+		try:
+			lines = []
+			if os.path.exists(bouquet):
+				with io.open(bouquet, encoding='utf-8', errors='replace') as f:
+					lines = f.read().splitlines()
+			if any(ref in line for line in lines):
+				return _('This live stream is already in the bouquet.')
+			if not lines:
+				lines = [u'#NAME YouTube']
+			lines += [u'#SERVICE 4097:0:1:0:0:0:0:0:0:0:%s:%s' % (ref, name), u'#DESCRIPTION %s' % name]
+			with io.open(bouquet, 'w', encoding='utf-8') as f:
+				f.write(u'\n'.join(lines) + u'\n')
+			bouquets = resolveFilename(SCOPE_CONFIG, 'bouquets.tv')
+			content = u''
+			if os.path.exists(bouquets):
+				with io.open(bouquets, encoding='utf-8', errors='replace') as f:
+					content = f.read()
+			if BOUQUET_FILE not in content:
+				with io.open(bouquets, 'a', encoding='utf-8') as f:
+					f.write(u'%s#SERVICE 1:7:1:0:0:0:0:0:0:0:FROM BOUQUET "%s" ORDER BY bouquet\n' % (
+						u'\n' if content and not content.endswith(u'\n') else u'', BOUQUET_FILE))
+		except (IOError, OSError) as e:
+			print('[YouTube] Error in add to bouquet:', e)
+			return ERROR_WARNING
+		try:
+			from enigma import eDVBDB
+			eDVBDB.getInstance().reloadBouquets()
+		except Exception as e:  # pragma: no cover
+			print('[YouTube] Error in reload bouquets:', e)
+		return _('Added to the YouTube bouquet!')
 
 	def subscribeChannel(self, channel_id):
 		if self.ytapi.subscriptions_insert(channel_id=channel_id):
@@ -1648,10 +1751,14 @@ class YouTubeSetup(ConfigListScreen, Screen):
 				_('Try to exclude all restricted content from the search result.')),
 			(_('Maximum video resolution:'), config.plugins.YouTube.maxResolution,
 				_('What maximum resolution used when playing video, if available.\nIf you have a slow Internet connection, you can use a lower resolution.')),
+			(_('Audio track:'), config.plugins.YouTube.audioLanguage,
+				_('Which audio track to play when a video has several.\nOriginal is the language the video was made in, search language also takes a dubbed track in that language.')),
 			(_('When video ends:'), config.plugins.YouTube.onMovieEof,
 				_('What to do when the video ends.')),
 			(_('When playback stop:'), config.plugins.YouTube.onMovieStop,
 				_('What to do when stop playback in videoplayer.')),
+			(_('Skip sponsor segments:'), config.plugins.YouTube.sponsorBlock,
+				_('Jump over sponsor, self promotion and subscribe reminder parts of a video, as marked by the SponsorBlock community (sponsor.ajay.app).\nOnly the first characters of a hash of the video id are sent there.')),
 			(_('Download directory:'), config.plugins.YouTube.downloadDir,
 				_('Specify the directory where save downloaded video files.')),
 			(_('Use DASH MP4 format:'), config.plugins.YouTube.useDashMP4,

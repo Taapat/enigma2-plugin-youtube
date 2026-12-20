@@ -136,6 +136,7 @@ modules['enigma'].pNavigation = pNavigation
 class eServiceReference(EnimaInstance, object):
 	def __init__(self, ref_type=0, flags=0, data='', *args):
 		eServiceReference.instance = self
+		self.type = ref_type
 		self._data = data
 		self._name = ''
 

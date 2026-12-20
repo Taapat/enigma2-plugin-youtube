@@ -496,3 +496,37 @@ msgstr ""
 #, python-format
 msgid "Show: %s"
 msgstr ""
+
+msgid "Original"
+msgstr ""
+
+msgid "Search language"
+msgstr ""
+
+msgid "Audio track:"
+msgstr ""
+
+msgid ""
+"Which audio track to play when a video has several.\n"
+"Original is the language the video was made in, search language also takes a dubbed track in that language."
+msgstr ""
+
+msgid "Automatic"
+msgstr ""
+
+msgid "Add live stream to bouquet"
+msgstr ""
+
+msgid "This live stream is already in the bouquet."
+msgstr ""
+
+msgid "Added to the YouTube bouquet!"
+msgstr ""
+
+msgid "Skip sponsor segments:"
+msgstr ""
+
+msgid ""
+"Jump over sponsor, self promotion and subscribe reminder parts of a video, as marked by the SponsorBlock community (sponsor.ajay.app).\n"
+"Only the first characters of a hash of the video id are sent there."
+msgstr ""
