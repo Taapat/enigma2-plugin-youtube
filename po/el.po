@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Youtube plugin greek translation\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-03-13 20:19+0200\n"
+"POT-Creation-Date: 2026-12-20 14:12+0100\n"
 "PO-Revision-Date: 2019-11-19 01:16+0200\n"
 "Last-Translator: MCelliot_g <mcelliot_g@hotmail.com>\n"
 "Language-Team: MCelliot_g <mcelliot_g@hotmail.com>\n"
@@ -28,8 +28,27 @@ msgstr " προβολές"
 msgid "%.1fMB"
 msgstr ""
 
+#, python-format
+msgid "%s audio"
+msgstr ""
+
 msgid "Active video downloads"
 msgstr "Ενεργές μεταφορτώσεις βίντεο"
+
+msgid "Add channel to favorites"
+msgstr "Προσθήκη καναλιού στα αγαπημένα"
+
+msgid "Add live stream to bouquet"
+msgstr ""
+
+msgid "Added to favorites!"
+msgstr "Προστέθηκε στα αγαπημένα!"
+
+msgid "Added to the YouTube bouquet!"
+msgstr ""
+
+msgid "Age gate content player response not found!"
+msgstr ""
 
 msgid "All"
 msgstr "Όλες"
@@ -39,6 +58,12 @@ msgstr ""
 
 msgid "Ask user"
 msgstr "Ερώτηση χρήστη"
+
+msgid "Audio track:"
+msgstr ""
+
+msgid "Automatic"
+msgstr ""
 
 msgid "By activity"
 msgstr ""
@@ -59,6 +84,9 @@ msgstr "Επιλέξτε τι θέλετε να κάνετε..."
 msgid "Close YouTube"
 msgstr "Κλείσιμο YouTube"
 
+msgid "Container of the merged video file. MKV and MP4 can be played on PC, TV and phone, TS is the receiver recording format."
+msgstr "Μορφή του συγχωνευμένου αρχείου βίντεο. Τα MKV και MP4 αναπαράγονται σε υπολογιστή, τηλεόραση και κινητό, το TS είναι η μορφή εγγραφής του δέκτη."
+
 msgid "Created date"
 msgstr "Ημερομηνία δημιουργίας"
 
@@ -74,17 +102,19 @@ msgstr "Δεν μου αρέσει!"
 msgid "Download directory:"
 msgstr "Φάκελος λήψεων"
 
-msgid "Download feed entries. Please wait..."
-msgstr "Λήψη πηγών. Παρακαλώ περιμένετε..."
-
-msgid "Download search results. Please wait..."
-msgstr "Λήψη αποτελεσμάτων αναζήτησης. Παρακαλώ περιμένετε..."
-
 msgid "Download video"
 msgstr "Λήψη βίντεο"
 
 msgid "Downloading"
 msgstr "Γίνεται λήψη..."
+
+#, fuzzy
+msgid "Downloading feed entries. Please wait..."
+msgstr "Λήψη πηγών. Παρακαλώ περιμένετε..."
+
+#, fuzzy
+msgid "Downloading search results. Please wait..."
+msgstr "Λήψη αποτελεσμάτων αναζήτησης. Παρακαλώ περιμένετε..."
 
 msgid "Duration: "
 msgstr "Διάρκεια: "
@@ -101,7 +131,8 @@ msgstr "Έξοδος"
 msgid "Exteplayer"
 msgstr ""
 
-msgid "Extract video url. Please wait..."
+#, fuzzy
+msgid "Extracting video url. Please wait..."
 msgstr "Εξαγωγή διεύθυνσης βίντεο. Παρακαλώ περιμένετε..."
 
 msgid ""
@@ -109,10 +140,13 @@ msgid ""
 "FFmpeg will be installed if necessary."
 msgstr "Το FFmpeg χρησιμοποιείται για τη συγχώνευση των αρχείων βίντεο και ήχου DASH. Θα γίνει εγκατάσταση του FFmpeg όταν κριθεί απαραίτητο."
 
-#, python-format
+msgid "Favorite channels"
+msgstr "Αγαπημένα κανάλια"
+
+#, fuzzy, python-format
 msgid ""
 "Go to %s\n"
-"And enter the code %s"
+"and enter the code %s"
 msgstr "Μεταβείτε στη διεύθυνση %s και εισάγετε τον κωδικό %s"
 
 msgid "Gstplayer"
@@ -121,10 +155,14 @@ msgstr ""
 msgid "HD videos"
 msgstr "HD βίντεο"
 
+#, fuzzy
 msgid ""
 "How many search results will be returned.\n"
-"If greater value then longer time will be needed for thumbnail download."
+"A higher value needs more time to download the thumbnails."
 msgstr "Επιλέξτε τον αριθμό των αποτελεσμάτων αναζήτησης που θα προβάλλονται. Περισσότερα αποτελέσματα απαιτούν επιπλέον χρόνο για τη λήψη των μικρογραφιών."
+
+msgid "How many searches are kept in the history."
+msgstr "Πόσες αναζητήσεις διατηρούνται στο ιστορικό."
 
 msgid "I dislike this"
 msgstr "Δεν μου αρέσει"
@@ -134,6 +172,11 @@ msgstr "Μου αρέσει"
 
 msgid "Info"
 msgstr "Πληροφορίες"
+
+msgid ""
+"Jump over sponsor, self promotion and subscribe reminder parts of a video, as marked by the SponsorBlock community (sponsor.ajay.app).\n"
+"Only the first characters of a hash of the video id are sent there."
+msgstr ""
 
 msgid "Keyboard"
 msgstr "Πληκτρολόγιο"
@@ -148,9 +191,10 @@ msgstr "Σας αρέσει!"
 msgid "Live broadcast"
 msgstr "Αναζήτηση ζωντανών εκπομπών"
 
+#, fuzzy
 msgid ""
-"Log in to your YouTube account when plugin starts.\n"
-"This needs to approve in the Google home page!"
+"Log in to your YouTube account when the plugin starts.\n"
+"This needs to be approved on the Google home page!"
 msgstr "Σύνδεση στον λογαριασμό σας στο YouTube όταν το πρόσθετο ξεκινά. Απαιτεί πιστοποίηση μέσω του λογαριασμού Google που διαθέτετε!"
 
 msgid "Login on startup:"
@@ -165,6 +209,9 @@ msgstr ""
 msgid "Merge downloaded files:"
 msgstr "Συγχώνευση ληφθέντων αρχείων"
 
+msgid "Merged file format:"
+msgstr "Μορφή συγχωνευμένου αρχείου:"
+
 msgid "Moderate"
 msgstr "Μέτριο"
 
@@ -174,11 +221,12 @@ msgstr "Με τις περισσότερες προβολές"
 msgid "Movies"
 msgstr "Ταινίες"
 
-msgid "My Subscriptions"
-msgstr "Οι συνδρομές μου"
-
 msgid "My feeds"
 msgstr "Οι πηγές μου"
+
+#, fuzzy
+msgid "My subscriptions"
+msgstr "Οι συνδρομές μου"
 
 #, fuzzy, python-format
 msgid "Next %s entry"
@@ -188,6 +236,9 @@ msgstr[1] "Επόμενα %s στοιχεία"
 
 msgid "No"
 msgstr "Όχι"
+
+msgid "No supported formats found in video info!"
+msgstr ""
 
 msgid "No, but play video again"
 msgstr "Όχι, αλλά αναπαραγωγή του βίντεο ξανά"
@@ -202,8 +253,11 @@ msgid "Order in which search results will be displayed."
 msgstr "Επιλέξτε τη σειρά εμφάνισης των αποτελεσμάτων αναζήτησης."
 
 #, fuzzy
-msgid "Order in which subscriptions results will be displayed."
+msgid "Order in which subscriptions will be displayed."
 msgstr "Επιλέξτε τη σειρά εμφάνισης των αποτελεσμάτων αναζήτησης."
+
+msgid "Original"
+msgstr ""
 
 msgid "Play next"
 msgstr "Αναπαραγωγή επόμενου"
@@ -219,6 +273,9 @@ msgstr "Αναπαραγωγή του προηγούμενου βίντεο"
 
 msgid "Play video again"
 msgstr "Αναπαραγωγή βίντεο ξανά"
+
+msgid "Player response not found!"
+msgstr ""
 
 msgid "Playlists"
 msgstr "Λίστες αναπαραγωγής"
@@ -256,8 +313,14 @@ msgstr "Πρόσφατα"
 msgid "Relevance"
 msgstr "Συνάφεια"
 
+msgid "Remove channel from favorites"
+msgstr "Αφαίρεση καναλιού από τα αγαπημένα"
+
 msgid "Remove my rating"
 msgstr "Αφαίρεση της αξιολόγησής μου"
+
+msgid "Removed from favorites!"
+msgstr "Αφαιρέθηκε από τα αγαπημένα!"
 
 msgid "Repeat"
 msgstr "Επανάληψη"
@@ -277,7 +340,8 @@ msgstr "Επιστροφή στη λίστα"
 msgid "Save search result:"
 msgstr "Αποθήκευση αποτελεσμάτων αναζήτησης"
 
-msgid "Save your search result in the history, when search completed."
+#, fuzzy
+msgid "Save your search in the history when the search is completed."
 msgstr "Αποθήκευση των αποτελεσμάτων αναζήτητησης στο ιστορικό μετά το πέρας της αναζήτησης."
 
 msgid "Search"
@@ -288,6 +352,13 @@ msgstr "Αναζήτηση καναλιών"
 
 msgid "Search for similar"
 msgstr "Αναζήτηση παρόμοιων"
+
+msgid "Search history size:"
+msgstr "Μέγεθος ιστορικού αναζήτησης:"
+
+#, fuzzy
+msgid "Search language"
+msgstr "Γλώσσα αναζήτησης"
 
 msgid "Search language:"
 msgstr "Γλώσσα αναζήτησης"
@@ -307,12 +378,23 @@ msgstr "Αποτελέσματα αναζήτησης"
 msgid "Search videos"
 msgstr "Αναζήτηση βίντεο"
 
+msgid "Shorts only"
+msgstr "Μόνο Shorts"
+
+#, python-format
+msgid "Show: %s"
+msgstr "Εμφάνιση: %s"
+
 msgid "Shows"
 msgstr "Σόου"
 
+msgid "Skip sponsor segments:"
+msgstr ""
+
+#, fuzzy
 msgid ""
-"Sorry, download directory not exist!\n"
-"Please specify in the settings existing directory."
+"Sorry, the download directory does not exist!\n"
+"Please specify an existing directory in the settings."
 msgstr "Ο φάκελος λήψεων δεν βρέθηκε! Ορίστε έναν υπάρχοντα φάκελο στις ρυθμίσεις."
 
 #, python-format
@@ -330,15 +412,16 @@ msgstr "Εμφάνιση αποτελεσμάτων αναζήτησης κατ�
 msgid "Sort subscriptions:"
 msgstr "Οι συνδρομές μου"
 
-msgid ""
-"Specify or you want to use DASH MP4 format streams if available.\n"
-"This requires playing two streams together and may cause problems for some receivers."
-msgstr ""
-
-msgid "Specify the directory where save downloaded video files."
+#, fuzzy
+msgid "Specify the directory where downloaded video files are saved."
 msgstr "Ορίστε τον φάκελο στον οποίο θα αποθηκεύονται τα ληφθέντα αρχεία βίντεο."
 
 msgid "Specify the player which will be used for YouTube media playback."
+msgstr ""
+
+msgid ""
+"Specify whether you want to use DASH MP4 format streams if available.\n"
+"This requires playing two streams together and may cause problems for some receivers."
 msgstr ""
 
 msgid "Stop playing this movie?"
@@ -347,20 +430,29 @@ msgstr "Διακοπή αναπαραγωγής;"
 msgid "Subscribe"
 msgstr "Εγγραφή"
 
-msgid "Subscribe this video channel"
+#, fuzzy
+msgid "Subscribe to this video channel"
 msgstr "Εγγραφή σε αυτό το κανάλι"
 
 msgid "Subscribed!"
 msgstr "Εγγεγραμένος!"
 
 msgid ""
-"There was an error in creating entry list!\n"
+"There are no favorite channels yet.\n"
+"Use the menu button in a video or channel list to add a channel."
+msgstr ""
+"Δεν υπάρχουν ακόμη αγαπημένα κανάλια.\n"
+"Χρησιμοποιήστε το κουμπί Μενού σε μια λίστα βίντεο ή καναλιών για να προσθέσετε ένα κανάλι."
+
+#, fuzzy
+msgid ""
+"There was an error in creating the entry list!\n"
 "Maybe try other feeds..."
 msgstr "Υπήρξε σφάλμα κατά τη δημιουργία της λίστας! Ίσως να δοκιμάζατε κάποια άλλη πηγή..."
 
-#, python-format
+#, fuzzy, python-format
 msgid ""
-"There was an error in extract video url:\n"
+"There was an error in extracting the video url:\n"
 "%s\n"
 "Video Id %s"
 msgstr ""
@@ -371,8 +463,17 @@ msgstr ""
 msgid "There was an error!"
 msgstr "Υπήρξε κάποιο σφάλμα!"
 
+msgid "This live stream is already in the bouquet."
+msgstr ""
+
 msgid "Title"
 msgstr "Τίτλος"
+
+#, fuzzy
+msgid ""
+"To log in, open the Google home page in a web browser and enter the code!\n"
+"Do you have Internet access on another device now, so that we can continue?"
+msgstr "Για την πιστοποίηση θα χρειαστεί να μεταβείτε στον λογαριασμό Google που διαθέτετε και να εισάγετε τον κωδικό που θα σας δοθεί. Έχετε πρόσβαση στο διαδίκτυο μέσω κάποιας άλλης συσκευής για να συνεχίσετε;"
 
 msgid ""
 "To merge downloaded files FFmpeg will be installed.\n"
@@ -380,15 +481,11 @@ msgid ""
 "Do you want to continue?"
 msgstr "Για τη συγχώνευση των ληφθέντων αρχείων πρέπει να γίνει εγκατάσταση του FFmpeg, το οποίο καταλαμβάνει πολύ αποθηκευτικό χώρο. Θέλετε να προχωρήσετε στην εγκατάσταση του FFmpeg;"
 
-msgid ""
-"To perform authentication will need in a web browser open Google home page, and enter the code!\n"
-"Do you currently have Internet access on the other device and we can continue?"
-msgstr "Για την πιστοποίηση θα χρειαστεί να μεταβείτε στον λογαριασμό Google που διαθέτετε και να εισάγετε τον κωδικό που θα σας δοθεί. Έχετε πρόσβαση στο διαδίκτυο μέσω κάποιας άλλης συσκευής για να συνεχίσετε;"
-
 msgid "Top rated"
 msgstr "Κορυφαίας βαθμολογίας"
 
-msgid "Try to exclude all restricted content from the search result."
+#, fuzzy
+msgid "Try to exclude all restricted content from the search results."
 msgstr "Προσπάθεια εξαίρεσης του περιορισμένου περιεχομένου από τα αποτελέσματα αναζήτησης."
 
 msgid "Unsubscribe"
@@ -396,6 +493,9 @@ msgstr "Κατάργηση εγγραφής"
 
 msgid "Unsubscribed!"
 msgstr "Καταργήθηκε!"
+
+msgid "Upcoming live broadcast"
+msgstr "Προγραμματισμένη ζωντανή μετάδοση"
 
 msgid "Uploads"
 msgstr "Μεταφορτώσεις"
@@ -409,8 +509,17 @@ msgstr ""
 msgid "Video download started!"
 msgstr "Η λήψη του βίντεο ξεκίνησε!"
 
+msgid "Video url not found!"
+msgstr ""
+
+msgid "Videos and Shorts"
+msgstr "Βίντεο και Shorts"
+
 msgid "Videos from this video channel"
 msgstr "Βίντεο από αυτό το κανάλι"
+
+msgid "Videos only"
+msgstr "Μόνο βίντεο"
 
 msgid "View count"
 msgstr "Πλήθος προβολών"
@@ -418,25 +527,36 @@ msgstr "Πλήθος προβολών"
 msgid "Watch YouTube videos"
 msgstr "Παρακολούθηση βίντεο YouTube"
 
+msgid "Webpage not found!"
+msgstr ""
+
 msgid "What do you want to do?"
 msgstr "Τι θέλετε να κάνετε;"
 
-msgid ""
-"What maximum resolution used when playing video, if available.\n"
-"If you have a slow Internet connection, you can use a lower resolution."
-msgstr "Επιλέξτε τη μέγιστη ανάλυση αναπαραγωγής βίντεο, εάν διατίθεται. Αν η σύνδεσή σας στο διαδίκτυο είναι αργή, χρησιμοποιήστε μια χαμηλότερη ανάλυση."
-
-msgid "What to do when stop playback in videoplayer."
+#, fuzzy
+msgid "What to do when playback is stopped in the video player."
 msgstr "Επιλέξτε τι θα γίνεται όταν σταματά η αναπαραγωγή."
 
 msgid "What to do when the video ends."
 msgstr "Επιλέξτε τι θα γίνεται όταν ένα βίντεο ολοκληρώνεται."
 
-msgid "When playback stop:"
+#, fuzzy
+msgid "When playback stops:"
 msgstr "Όταν η αναπαραγωγή σταματήσει"
 
 msgid "When video ends:"
 msgstr "Όταν το βίντεο τελειώσει"
+
+msgid ""
+"Which audio track to play when a video has several.\n"
+"Original is the language the video was made in, search language also takes a dubbed track in that language."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"Which maximum resolution is used when playing a video, if available.\n"
+"If you have a slow Internet connection, you can use a lower resolution."
+msgstr "Επιλέξτε τη μέγιστη ανάλυση αναπαραγωγής βίντεο, εάν διατίθεται. Αν η σύνδεσή σας στο διαδίκτυο είναι αργή, χρησιμοποιήστε μια χαμηλότερη ανάλυση."
 
 msgid "Yes"
 msgstr "Ναι"
@@ -456,8 +576,9 @@ msgid ""
 "Do you want to do it again to update access data?"
 msgstr "Έχετε ήδη εξουσιοδοτήσει αυτό το πρόσθετο με πρόσβαση στον λογαριασμό σας στο YouTube. Θέλετε να επαναλάβετε τη διαδικασία εξουσιοδότησης ώστε να ανανεωθούν οι πληροφορίες πρόσβασης;"
 
+#, fuzzy
 msgid ""
-"You have disabled downloaded file merge.\n"
+"You have disabled the merge of downloaded files.\n"
 "Installed FFmpeg is no longer necessary.\n"
 "Do you want to remove FFmpeg?"
 msgstr "Έχετε απενεργοποιήσει την συγχώνευση των ληφθέντων αρχείων βίντεο. Το FFmpeg δεν είναι πλέον απαραίτητο. Θέλετε να το απεγκαταστήσετε;"
@@ -470,53 +591,3 @@ msgstr "Ρυθμίσεις YouTube"
 
 msgid "YouTube starting. Please wait..."
 msgstr "Το YouTube ξεκινά. Παρακαλώ περιμένετε..."
-
-msgid "Favorite channels"
-msgstr "Αγαπημένα κανάλια"
-
-msgid ""
-"There are no favorite channels yet.\n"
-"Use the menu button in a video or channel list to add a channel."
-msgstr ""
-"Δεν υπάρχουν ακόμη αγαπημένα κανάλια.\n"
-"Χρησιμοποιήστε το κουμπί Μενού σε μια λίστα βίντεο ή καναλιών για να προσθέσετε ένα κανάλι."
-
-msgid "Add channel to favorites"
-msgstr "Προσθήκη καναλιού στα αγαπημένα"
-
-msgid "Remove channel from favorites"
-msgstr "Αφαίρεση καναλιού από τα αγαπημένα"
-
-msgid "Added to favorites!"
-msgstr "Προστέθηκε στα αγαπημένα!"
-
-msgid "Removed from favorites!"
-msgstr "Αφαιρέθηκε από τα αγαπημένα!"
-
-msgid "Upcoming live broadcast"
-msgstr "Προγραμματισμένη ζωντανή μετάδοση"
-
-msgid "Merged file format:"
-msgstr "Μορφή συγχωνευμένου αρχείου:"
-
-msgid "Container of the merged video file. MKV and MP4 can be played on PC, TV and phone, TS is the receiver recording format."
-msgstr "Μορφή του συγχωνευμένου αρχείου βίντεο. Τα MKV και MP4 αναπαράγονται σε υπολογιστή, τηλεόραση και κινητό, το TS είναι η μορφή εγγραφής του δέκτη."
-
-msgid "Search history size:"
-msgstr "Μέγεθος ιστορικού αναζήτησης:"
-
-msgid "How many searches are kept in the history."
-msgstr "Πόσες αναζητήσεις διατηρούνται στο ιστορικό."
-
-msgid "Videos and Shorts"
-msgstr "Βίντεο και Shorts"
-
-msgid "Videos only"
-msgstr "Μόνο βίντεο"
-
-msgid "Shorts only"
-msgstr "Μόνο Shorts"
-
-#, python-format
-msgid "Show: %s"
-msgstr "Εμφάνιση: %s"

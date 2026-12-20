@@ -683,7 +683,7 @@ class YouTubeMain(Screen):
 		self.yts[0]['list'] = 'myfeeds'
 		self.yts[0]['title'] = _('My feeds')
 		self.createDefEntryList((
-			('my_subscriptions', _('My Subscriptions')),
+			('my_subscriptions', _('My subscriptions')),
 			('my_liked_videos', _('Liked videos')),
 			('my_uploads', _('Uploads')),
 			('my_playlists', _('Playlists'))
@@ -785,11 +785,11 @@ class YouTubeMain(Screen):
 		self.yts[0]['list'] = action
 		self.yts[0]['action'] = action  # 'list' changes to the kind of the loaded list
 		if action == 'search':
-			self.title = _('Download search results. Please wait...')
+			self.title = _('Downloading search results. Please wait...')
 		elif action in ('playVideo', 'downloadVideo'):
-			self.title = _('Extract video url. Please wait...')
+			self.title = _('Extracting video url. Please wait...')
 		else:
-			self.title = _('Download feed entries. Please wait...')
+			self.title = _('Downloading feed entries. Please wait...')
 		self['list'].list = []
 		self['key_red'].text = ''
 		self['key_green'].text = ''
@@ -818,7 +818,7 @@ class YouTubeMain(Screen):
 			entry_list = None
 		if not entry_list:
 			self.session.open(MessageBox,
-					_('There was an error in creating entry list!\nMaybe try other feeds...'),
+					_('There was an error in creating the entry list!\nMaybe try other feeds...'),
 					MessageBox.TYPE_INFO, timeout=8)
 			self.yts.pop(0)
 		else:
@@ -1022,7 +1022,7 @@ class YouTubeMain(Screen):
 			# the plugin's own errors are translated, the reasons of YouTube
 			# come in the search language
 			self.session.open(MessageBox,
-				_('There was an error in extract video url:\n%s\nVideo Id %s') % (_(error), str(video_id)),
+				_('There was an error in extracting the video url:\n%s\nVideo Id %s') % (_(error), str(video_id)),
 				MessageBox.TYPE_INFO, timeout=8)
 			self.yts.pop(0)
 			self.setEntryList()
@@ -1432,7 +1432,7 @@ class YouTubeMain(Screen):
 			if self.is_auth:
 				if self.yts[0]['list'] == 'videolist':
 					clist += ((_('Rate video'), 'rate'),
-							(_('Subscribe this video channel'), 'subscribe_video'),)
+							(_('Subscribe to this video channel'), 'subscribe_video'),)
 				elif self.yts[0]['list'] == 'channel' and self.yts[1]['list'] != 'myfeeds':
 					clist += ((_('Subscribe'), 'subscribe'),)
 				elif self.yts[0]['list'] == 'playlist' and self.yts[1]['list'] == 'myfeeds' and \
@@ -1624,7 +1624,7 @@ class YouTubeMain(Screen):
 		title = current[3]
 		directory = download_dir()
 		if not os.path.exists(directory):
-			msg = _('Sorry, download directory not exist!\nPlease specify in the settings existing directory.')
+			msg = _('Sorry, the download directory does not exist!\nPlease specify an existing directory in the settings.')
 		else:
 			from .YouTubeDownload import DownloadJob, safe_filename
 			if hasattr(title, 'decode'):  # python2
@@ -1845,13 +1845,13 @@ class YouTubeSetup(ConfigListScreen, Screen):
 		if 'config' not in self:
 			return
 		self.list = [(_('Login on startup:'), config.plugins.YouTube.login,
-				_('Log in to your YouTube account when plugin starts.\nThis needs to approve in the Google home page!')),
+				_('Log in to your YouTube account when the plugin starts.\nThis needs to be approved on the Google home page!')),
 			(_('Save search result:'), config.plugins.YouTube.saveHistory,
-				_('Save your search result in the history, when search completed.')),
+				_('Save your search in the history when the search is completed.')),
 			(_('Search history size:'), config.plugins.YouTube.searchHistorySize,
 				_('How many searches are kept in the history.')),
 			(_('Search results:'), config.plugins.YouTube.searchResult,
-				_('How many search results will be returned.\nIf greater value then longer time will be needed for thumbnail download.')),
+				_('How many search results will be returned.\nA higher value needs more time to download the thumbnails.')),
 			(_('Search region:'), config.plugins.YouTube.searchRegion,
 				_('Return search results for the specified country.')),
 			(_('Search language:'), config.plugins.YouTube.searchLanguage,
@@ -1861,23 +1861,23 @@ class YouTubeSetup(ConfigListScreen, Screen):
 		if config.plugins.YouTube.login.value:
 			self.list.append((_('Sort subscriptions:'),
 				config.plugins.YouTube.subscriptOrder,
-				_('Order in which subscriptions results will be displayed.')))
+				_('Order in which subscriptions will be displayed.')))
 		self.list.extend(((_('Exclude restricted content:'), config.plugins.YouTube.safeSearch,
-				_('Try to exclude all restricted content from the search result.')),
+				_('Try to exclude all restricted content from the search results.')),
 			(_('Maximum video resolution:'), config.plugins.YouTube.maxResolution,
-				_('What maximum resolution used when playing video, if available.\nIf you have a slow Internet connection, you can use a lower resolution.')),
+				_('Which maximum resolution is used when playing a video, if available.\nIf you have a slow Internet connection, you can use a lower resolution.')),
 			(_('Audio track:'), config.plugins.YouTube.audioLanguage,
 				_('Which audio track to play when a video has several.\nOriginal is the language the video was made in, search language also takes a dubbed track in that language.')),
 			(_('When video ends:'), config.plugins.YouTube.onMovieEof,
 				_('What to do when the video ends.')),
-			(_('When playback stop:'), config.plugins.YouTube.onMovieStop,
-				_('What to do when stop playback in videoplayer.')),
+			(_('When playback stops:'), config.plugins.YouTube.onMovieStop,
+				_('What to do when playback is stopped in the video player.')),
 			(_('Skip sponsor segments:'), config.plugins.YouTube.sponsorBlock,
 				_('Jump over sponsor, self promotion and subscribe reminder parts of a video, as marked by the SponsorBlock community (sponsor.ajay.app).\nOnly the first characters of a hash of the video id are sent there.')),
 			(_('Download directory:'), config.plugins.YouTube.downloadDir,
-				_('Specify the directory where save downloaded video files.')),
+				_('Specify the directory where downloaded video files are saved.')),
 			(_('Use DASH MP4 format:'), config.plugins.YouTube.useDashMP4,
-				_('Specify or you want to use DASH MP4 format streams if available.\nThis requires playing two streams together and may cause problems for some receivers.'))))
+				_('Specify whether you want to use DASH MP4 format streams if available.\nThis requires playing two streams together and may cause problems for some receivers.'))))
 		if config.plugins.YouTube.useDashMP4.value:
 			self.list.append((_('Merge downloaded files:'),
 				config.plugins.YouTube.mergeFiles,
@@ -1903,7 +1903,7 @@ class YouTubeSetup(ConfigListScreen, Screen):
 		elif self.mergeFiles != config.plugins.YouTube.mergeFiles.value:
 			if self.mergeFiles:
 				self.session.openWithCallback(self.removeCallback,
-					MessageBox, _('You have disabled downloaded file merge.\nInstalled FFmpeg is no longer necessary.\nDo you want to remove FFmpeg?'))
+					MessageBox, _('You have disabled the merge of downloaded files.\nInstalled FFmpeg is no longer necessary.\nDo you want to remove FFmpeg?'))
 			elif has_ffmpeg():  # e.g. part of the image: nothing to install
 				self.keySave()
 			else:
@@ -1945,7 +1945,7 @@ class YouTubeSetup(ConfigListScreen, Screen):
 	def startupCallback(self, answer):
 		if answer:
 			self.session.openWithCallback(self.warningCallback,
-				MessageBox, _('To perform authentication will need in a web browser open Google home page, and enter the code!\nDo you currently have Internet access on the other device and we can continue?'))
+				MessageBox, _('To log in, open the Google home page in a web browser and enter the code!\nDo you have Internet access on another device now, so that we can continue?'))
 
 	def warningCallback(self, answer):  # pragma: no cover
 		if not answer:
@@ -1957,7 +1957,7 @@ class YouTubeSetup(ConfigListScreen, Screen):
 			self.oauth = OAuth()
 			url, user_code = self.oauth.get_user_code()
 			if user_code:
-				msg = _('Go to %s\nAnd enter the code %s') % (url, user_code)
+				msg = _('Go to %s\nand enter the code %s') % (url, user_code)
 				print('[YouTube] ', msg)
 				self.mbox = self.session.openWithCallback(self.mboxClosed,
 						MessageBox, msg, MessageBox.TYPE_INFO)

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-03-13 20:19+0200\n"
+"POT-Creation-Date: 2026-12-20 14:12+0100\n"
 "PO-Revision-Date: 2020-11-03 23:02+0300\n"
 "Last-Translator: PrinceNorris\n"
 "Language-Team: \n"
@@ -26,8 +26,27 @@ msgstr " wyświetleń"
 msgid "%.1fMB"
 msgstr "%.1fMB"
 
+#, python-format
+msgid "%s audio"
+msgstr ""
+
 msgid "Active video downloads"
 msgstr "Aktualnie pobierane filmy"
+
+msgid "Add channel to favorites"
+msgstr "Dodaj kanał do ulubionych"
+
+msgid "Add live stream to bouquet"
+msgstr ""
+
+msgid "Added to favorites!"
+msgstr "Dodano do ulubionych!"
+
+msgid "Added to the YouTube bouquet!"
+msgstr ""
+
+msgid "Age gate content player response not found!"
+msgstr ""
 
 msgid "All"
 msgstr "Wszystko"
@@ -37,6 +56,12 @@ msgstr "Alfabetycznie"
 
 msgid "Ask user"
 msgstr "Zapytaj użytkownika"
+
+msgid "Audio track:"
+msgstr ""
+
+msgid "Automatic"
+msgstr ""
 
 msgid "By activity"
 msgstr "Według aktywności"
@@ -56,6 +81,9 @@ msgstr "Wybierz, co chcesz zrobić"
 msgid "Close YouTube"
 msgstr "Zamknij YouTube"
 
+msgid "Container of the merged video file. MKV and MP4 can be played on PC, TV and phone, TS is the receiver recording format."
+msgstr "Kontener scalonego pliku wideo. MKV i MP4 można odtworzyć na komputerze, telewizorze i telefonie, TS to format nagrań odbiornika."
+
 msgid "Created date"
 msgstr "Data utworzenia"
 
@@ -71,17 +99,19 @@ msgstr "Oceniono negatywnie!"
 msgid "Download directory:"
 msgstr "Katalog pobierania:"
 
-msgid "Download feed entries. Please wait..."
-msgstr "Pobieranie wpisów kanałów. Proszę czekać..."
-
-msgid "Download search results. Please wait..."
-msgstr "Pobieranie wyników wyszukiwania. Proszę czekać..."
-
 msgid "Download video"
 msgstr "Pobierz film"
 
 msgid "Downloading"
 msgstr "Pobieranie"
+
+#, fuzzy
+msgid "Downloading feed entries. Please wait..."
+msgstr "Pobieranie wpisów kanałów. Proszę czekać..."
+
+#, fuzzy
+msgid "Downloading search results. Please wait..."
+msgstr "Pobieranie wyników wyszukiwania. Proszę czekać..."
 
 msgid "Duration: "
 msgstr "Czas trwania: "
@@ -98,7 +128,8 @@ msgstr "Wyjdź"
 msgid "Exteplayer"
 msgstr "Exteplayer"
 
-msgid "Extract video url. Please wait..."
+#, fuzzy
+msgid "Extracting video url. Please wait..."
 msgstr "Wyodrębnianie adresu URL filmu. Proszę czekać..."
 
 msgid ""
@@ -108,10 +139,13 @@ msgstr ""
 "FFmpeg zostanie użyty do scalenia pobranych plików wideo i audio DASH.\n"
 "W razie potrzeby FFmpeg zostanie zainstalowany."
 
-#, python-format
+msgid "Favorite channels"
+msgstr "Ulubione kanały"
+
+#, fuzzy, python-format
 msgid ""
 "Go to %s\n"
-"And enter the code %s"
+"and enter the code %s"
 msgstr ""
 "Przejdź do %s\n"
 "I wprowadź kod %s"
@@ -122,12 +156,16 @@ msgstr "Gstplayer"
 msgid "HD videos"
 msgstr "Filmy HD"
 
+#, fuzzy
 msgid ""
 "How many search results will be returned.\n"
-"If greater value then longer time will be needed for thumbnail download."
+"A higher value needs more time to download the thumbnails."
 msgstr ""
 "Ilość wyświetlanych wyników wyszukiwania.\n"
 "Im większa wartość, tym więcej czasu zajmie pobranie miniaturek."
+
+msgid "How many searches are kept in the history."
+msgstr "Ile wyszukiwań jest przechowywanych w historii."
 
 msgid "I dislike this"
 msgstr "Nie podoba mi się"
@@ -137,6 +175,11 @@ msgstr "Podoba mi się"
 
 msgid "Info"
 msgstr "Informacje"
+
+msgid ""
+"Jump over sponsor, self promotion and subscribe reminder parts of a video, as marked by the SponsorBlock community (sponsor.ajay.app).\n"
+"Only the first characters of a hash of the video id are sent there."
+msgstr ""
 
 msgid "Keyboard"
 msgstr "Klawiatura"
@@ -150,9 +193,10 @@ msgstr "Polubiono!"
 msgid "Live broadcast"
 msgstr "Na żywo"
 
+#, fuzzy
 msgid ""
-"Log in to your YouTube account when plugin starts.\n"
-"This needs to approve in the Google home page!"
+"Log in to your YouTube account when the plugin starts.\n"
+"This needs to be approved on the Google home page!"
 msgstr ""
 "Zaloguj się na swoje konto YouTube po uruchomieniu wtyczki.\n"
 "To musi zostać zatwierdzone na stronie głównej Google!"
@@ -169,6 +213,9 @@ msgstr "Odtwarzacz multimedialny:"
 msgid "Merge downloaded files:"
 msgstr "Scal pobrane pliki:"
 
+msgid "Merged file format:"
+msgstr "Format scalonego pliku:"
+
 msgid "Moderate"
 msgstr "Filtruj częściowo"
 
@@ -178,11 +225,12 @@ msgstr "Najpopularniejsze"
 msgid "Movies"
 msgstr "Kino"
 
-msgid "My Subscriptions"
-msgstr "Moje subskrypcje"
-
 msgid "My feeds"
 msgstr "Moje kanały"
+
+#, fuzzy
+msgid "My subscriptions"
+msgstr "Moje subskrypcje"
 
 #, python-format
 msgid "Next %s entry"
@@ -193,6 +241,9 @@ msgstr[2] "Następnych %s wpisów"
 
 msgid "No"
 msgstr "Nie"
+
+msgid "No supported formats found in video info!"
+msgstr ""
 
 msgid "No, but play video again"
 msgstr "Nie, ale ponownie odtwórz wideo"
@@ -206,8 +257,12 @@ msgstr "Otwórz"
 msgid "Order in which search results will be displayed."
 msgstr "Kolejność, w jakiej będą wyświetlane wyniki wyszukiwania."
 
-msgid "Order in which subscriptions results will be displayed."
+#, fuzzy
+msgid "Order in which subscriptions will be displayed."
 msgstr "Kolejność, w jakiej będą wyświetlane wyniki wyszukiwania."
+
+msgid "Original"
+msgstr ""
 
 msgid "Play next"
 msgstr "Odtwórz kolejny"
@@ -223,6 +278,9 @@ msgstr "Odtwórz poprzedni film"
 
 msgid "Play video again"
 msgstr "Odtwórz ponownie film"
+
+msgid "Player response not found!"
+msgstr ""
 
 msgid "Playlists"
 msgstr "Listy odtwarzania"
@@ -261,8 +319,14 @@ msgstr "Na czasie"
 msgid "Relevance"
 msgstr "Trafność"
 
+msgid "Remove channel from favorites"
+msgstr "Usuń kanał z ulubionych"
+
 msgid "Remove my rating"
 msgstr "Usuń moją ocenę"
+
+msgid "Removed from favorites!"
+msgstr "Usunięto z ulubionych!"
 
 msgid "Repeat"
 msgstr "Powtórz"
@@ -282,7 +346,8 @@ msgstr "Wróć do listy"
 msgid "Save search result:"
 msgstr "Zapisz wynik wyszukiwania:"
 
-msgid "Save your search result in the history, when search completed."
+#, fuzzy
+msgid "Save your search in the history when the search is completed."
 msgstr "Zapisz wynik wyszukiwania w historii po zakończeniu wyszukiwania."
 
 msgid "Search"
@@ -293,6 +358,13 @@ msgstr "Wyszukaj kanał"
 
 msgid "Search for similar"
 msgstr "Wyszukaj podobne"
+
+msgid "Search history size:"
+msgstr "Rozmiar historii wyszukiwania:"
+
+#, fuzzy
+msgid "Search language"
+msgstr "Język wyszukiwania:"
 
 msgid "Search language:"
 msgstr "Język wyszukiwania:"
@@ -312,12 +384,23 @@ msgstr "Wyniki wyszukiwania:"
 msgid "Search videos"
 msgstr "Wyszukaj filmy"
 
+msgid "Shorts only"
+msgstr "Tylko Shorts"
+
+#, python-format
+msgid "Show: %s"
+msgstr "Pokaż: %s"
+
 msgid "Shows"
 msgstr "Programy telewizyjne"
 
+msgid "Skip sponsor segments:"
+msgstr ""
+
+#, fuzzy
 msgid ""
-"Sorry, download directory not exist!\n"
-"Please specify in the settings existing directory."
+"Sorry, the download directory does not exist!\n"
+"Please specify an existing directory in the settings."
 msgstr ""
 "Niestety, ale katalog pobierania nie istnieje!\n"
 "Wybierz istniejący katalog w ustawieniach."
@@ -336,18 +419,20 @@ msgstr "Sortuj wyniki wyszukiwania według:"
 msgid "Sort subscriptions:"
 msgstr "Moje subskrypcje:"
 
-msgid ""
-"Specify or you want to use DASH MP4 format streams if available.\n"
-"This requires playing two streams together and may cause problems for some receivers."
-msgstr ""
-"Określ, czy chcesz używać transmisji w formacie DASH MP4, gdy będzie dostępny.\n"
-"Ta opcja wymaga odtwarzania dwóch transmisji jednocześnie i może powodować problemy na niektórych odbiornikach."
-
-msgid "Specify the directory where save downloaded video files."
+#, fuzzy
+msgid "Specify the directory where downloaded video files are saved."
 msgstr "Określ katalog do zapisywania pobranych filmów."
 
 msgid "Specify the player which will be used for YouTube media playback."
 msgstr "Określ odtwarzacz używany dla multimediów z YouTube."
+
+#, fuzzy
+msgid ""
+"Specify whether you want to use DASH MP4 format streams if available.\n"
+"This requires playing two streams together and may cause problems for some receivers."
+msgstr ""
+"Określ, czy chcesz używać transmisji w formacie DASH MP4, gdy będzie dostępny.\n"
+"Ta opcja wymaga odtwarzania dwóch transmisji jednocześnie i może powodować problemy na niektórych odbiornikach."
 
 msgid "Stop playing this movie?"
 msgstr "Przerwać odtwarzanie filmu?"
@@ -355,22 +440,31 @@ msgstr "Przerwać odtwarzanie filmu?"
 msgid "Subscribe"
 msgstr "Subskrybuj"
 
-msgid "Subscribe this video channel"
+#, fuzzy
+msgid "Subscribe to this video channel"
 msgstr "Subskrybuj ten kanał"
 
 msgid "Subscribed!"
 msgstr "Subskrybujesz!"
 
 msgid ""
-"There was an error in creating entry list!\n"
+"There are no favorite channels yet.\n"
+"Use the menu button in a video or channel list to add a channel."
+msgstr ""
+"Nie ma jeszcze ulubionych kanałów.\n"
+"Użyj przycisku Menu na liście filmów lub kanałów, aby dodać kanał."
+
+#, fuzzy
+msgid ""
+"There was an error in creating the entry list!\n"
 "Maybe try other feeds..."
 msgstr ""
 "Wystąpił błąd podczas tworzenia listy wpisów!\n"
 "Możesz spróbować inny kanał..."
 
-#, python-format
+#, fuzzy, python-format
 msgid ""
-"There was an error in extract video url:\n"
+"There was an error in extracting the video url:\n"
 "%s\n"
 "Video Id %s"
 msgstr ""
@@ -381,8 +475,19 @@ msgstr ""
 msgid "There was an error!"
 msgstr "Wystąpił błąd!"
 
+msgid "This live stream is already in the bouquet."
+msgstr ""
+
 msgid "Title"
 msgstr "Tytuł"
+
+#, fuzzy
+msgid ""
+"To log in, open the Google home page in a web browser and enter the code!\n"
+"Do you have Internet access on another device now, so that we can continue?"
+msgstr ""
+"Aby przeprowadzić uwierzytelnianie, należy otworzyć stronę główną Google w przeglądarce internetowej i wprowadzić kod!\n"
+"Czy masz obecnie dostęp do Internetu na innym urządzeniu aby kontynuować?"
 
 msgid ""
 "To merge downloaded files FFmpeg will be installed.\n"
@@ -393,17 +498,11 @@ msgstr ""
 "FFmpeg może zająć dużo miejsca!\n"
 "Czy chcesz kontynuować?"
 
-msgid ""
-"To perform authentication will need in a web browser open Google home page, and enter the code!\n"
-"Do you currently have Internet access on the other device and we can continue?"
-msgstr ""
-"Aby przeprowadzić uwierzytelnianie, należy otworzyć stronę główną Google w przeglądarce internetowej i wprowadzić kod!\n"
-"Czy masz obecnie dostęp do Internetu na innym urządzeniu aby kontynuować?"
-
 msgid "Top rated"
 msgstr "Najwyżej oceniane"
 
-msgid "Try to exclude all restricted content from the search result."
+#, fuzzy
+msgid "Try to exclude all restricted content from the search results."
 msgstr "Spróbuj wykluczyć z wyników wyszukiwania wszystkie treści z ograniczeniami."
 
 msgid "Unsubscribe"
@@ -411,6 +510,9 @@ msgstr "Anuluj subskrypcję"
 
 msgid "Unsubscribed!"
 msgstr "Anulowano subskrypcję!"
+
+msgid "Upcoming live broadcast"
+msgstr "Zaplanowana transmisja na żywo"
 
 msgid "Uploads"
 msgstr "Przesłane"
@@ -424,8 +526,17 @@ msgstr "Użyj formatu DASH MP4:"
 msgid "Video download started!"
 msgstr "Rozpoczęto pobieranie filmu!"
 
+msgid "Video url not found!"
+msgstr ""
+
+msgid "Videos and Shorts"
+msgstr "Filmy i Shorts"
+
 msgid "Videos from this video channel"
 msgstr "Filmy z tego kanału"
+
+msgid "Videos only"
+msgstr "Tylko filmy"
 
 msgid "View count"
 msgstr "Ilość wyświetleń"
@@ -433,27 +544,38 @@ msgstr "Ilość wyświetleń"
 msgid "Watch YouTube videos"
 msgstr "Oglądaj filmy z YouTube"
 
+msgid "Webpage not found!"
+msgstr ""
+
 msgid "What do you want to do?"
 msgstr "Co chcesz zrobić?"
 
-msgid ""
-"What maximum resolution used when playing video, if available.\n"
-"If you have a slow Internet connection, you can use a lower resolution."
-msgstr ""
-"Maksymalna rozdzielczość odtwarzania filmu, jeśli jest dostępna.\n"
-"Użyj niższej rozdzielczości, jeśli Twoje połączenie z Internetem nie jest szybkie."
-
-msgid "What to do when stop playback in videoplayer."
+#, fuzzy
+msgid "What to do when playback is stopped in the video player."
 msgstr "Co zrobić, gdy zatrzymasz odtwarzanie filmu."
 
 msgid "What to do when the video ends."
 msgstr "Co zrobić, kiedy film się skończy."
 
-msgid "When playback stop:"
+#, fuzzy
+msgid "When playback stops:"
 msgstr "Po zatrzymaniu odtwarzania:"
 
 msgid "When video ends:"
 msgstr "Kiedy film się skończy:"
+
+msgid ""
+"Which audio track to play when a video has several.\n"
+"Original is the language the video was made in, search language also takes a dubbed track in that language."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"Which maximum resolution is used when playing a video, if available.\n"
+"If you have a slow Internet connection, you can use a lower resolution."
+msgstr ""
+"Maksymalna rozdzielczość odtwarzania filmu, jeśli jest dostępna.\n"
+"Użyj niższej rozdzielczości, jeśli Twoje połączenie z Internetem nie jest szybkie."
 
 msgid "Yes"
 msgstr "Tak"
@@ -474,8 +596,9 @@ msgstr ""
 "Dostęp do Twojego konta został już uwierzytlniony dla tej wtyczki.\n"
 "Czy chcesz to zrobić ponownie, aby zaktualizować dane dostępowe?"
 
+#, fuzzy
 msgid ""
-"You have disabled downloaded file merge.\n"
+"You have disabled the merge of downloaded files.\n"
 "Installed FFmpeg is no longer necessary.\n"
 "Do you want to remove FFmpeg?"
 msgstr ""
@@ -491,53 +614,3 @@ msgstr "Konfiguracja YouTube"
 
 msgid "YouTube starting. Please wait..."
 msgstr "Uruchamianie YouTube. Proszę czekać..."
-
-msgid "Favorite channels"
-msgstr "Ulubione kanały"
-
-msgid ""
-"There are no favorite channels yet.\n"
-"Use the menu button in a video or channel list to add a channel."
-msgstr ""
-"Nie ma jeszcze ulubionych kanałów.\n"
-"Użyj przycisku Menu na liście filmów lub kanałów, aby dodać kanał."
-
-msgid "Add channel to favorites"
-msgstr "Dodaj kanał do ulubionych"
-
-msgid "Remove channel from favorites"
-msgstr "Usuń kanał z ulubionych"
-
-msgid "Added to favorites!"
-msgstr "Dodano do ulubionych!"
-
-msgid "Removed from favorites!"
-msgstr "Usunięto z ulubionych!"
-
-msgid "Upcoming live broadcast"
-msgstr "Zaplanowana transmisja na żywo"
-
-msgid "Merged file format:"
-msgstr "Format scalonego pliku:"
-
-msgid "Container of the merged video file. MKV and MP4 can be played on PC, TV and phone, TS is the receiver recording format."
-msgstr "Kontener scalonego pliku wideo. MKV i MP4 można odtworzyć na komputerze, telewizorze i telefonie, TS to format nagrań odbiornika."
-
-msgid "Search history size:"
-msgstr "Rozmiar historii wyszukiwania:"
-
-msgid "How many searches are kept in the history."
-msgstr "Ile wyszukiwań jest przechowywanych w historii."
-
-msgid "Videos and Shorts"
-msgstr "Filmy i Shorts"
-
-msgid "Videos only"
-msgstr "Tylko filmy"
-
-msgid "Shorts only"
-msgstr "Tylko Shorts"
-
-#, python-format
-msgid "Show: %s"
-msgstr "Pokaż: %s"

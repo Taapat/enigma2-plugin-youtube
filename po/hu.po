@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Youtube plugin magyar fordítás\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-03-13 20:19+0200\n"
+"POT-Creation-Date: 2026-12-20 14:12+0100\n"
 "PO-Revision-Date: 2019-02-19 12:57+0100\n"
 "Last-Translator: cp-teamhun\n"
 "Language-Team: cp-teamhun\n"
@@ -27,8 +27,27 @@ msgstr " megtekintés"
 msgid "%.1fMB"
 msgstr ""
 
+#, python-format
+msgid "%s audio"
+msgstr ""
+
 msgid "Active video downloads"
 msgstr "Aktív videó letöltések"
+
+msgid "Add channel to favorites"
+msgstr "Csatorna hozzáadása a kedvencekhez"
+
+msgid "Add live stream to bouquet"
+msgstr ""
+
+msgid "Added to favorites!"
+msgstr "Hozzáadva a kedvencekhez!"
+
+msgid "Added to the YouTube bouquet!"
+msgstr ""
+
+msgid "Age gate content player response not found!"
+msgstr ""
 
 msgid "All"
 msgstr "Összes"
@@ -38,6 +57,12 @@ msgstr ""
 
 msgid "Ask user"
 msgstr "Kérdezze a felhasználót"
+
+msgid "Audio track:"
+msgstr ""
+
+msgid "Automatic"
+msgstr ""
 
 msgid "By activity"
 msgstr ""
@@ -58,6 +83,9 @@ msgstr "Válassza ki, mit szeretne"
 msgid "Close YouTube"
 msgstr "YouTube bezárása"
 
+msgid "Container of the merged video file. MKV and MP4 can be played on PC, TV and phone, TS is the receiver recording format."
+msgstr "Az egyesített videofájl konténere. Az MKV és az MP4 lejátszható számítógépen, tévén és telefonon, a TS a vevő felvételi formátuma."
+
 msgid "Created date"
 msgstr "Létrehozás dátuma"
 
@@ -73,17 +101,19 @@ msgstr "Nem tetszett!"
 msgid "Download directory:"
 msgstr "Letöltési könyvtár:"
 
-msgid "Download feed entries. Please wait..."
-msgstr "Feed bejegyzések letöltése. Kérem, várjon..."
-
-msgid "Download search results. Please wait..."
-msgstr "A keresési eredmények letöltése. Kérem, várjon..."
-
 msgid "Download video"
 msgstr "Videó letöltése"
 
 msgid "Downloading"
 msgstr "Letöltés"
+
+#, fuzzy
+msgid "Downloading feed entries. Please wait..."
+msgstr "Feed bejegyzések letöltése. Kérem, várjon..."
+
+#, fuzzy
+msgid "Downloading search results. Please wait..."
+msgstr "A keresési eredmények letöltése. Kérem, várjon..."
 
 msgid "Duration: "
 msgstr "Időtartam: "
@@ -100,7 +130,8 @@ msgstr "Kilépés"
 msgid "Exteplayer"
 msgstr ""
 
-msgid "Extract video url. Please wait..."
+#, fuzzy
+msgid "Extracting video url. Please wait..."
 msgstr "Videó url kibontása. Kérem, várjon..."
 
 msgid ""
@@ -110,10 +141,13 @@ msgstr ""
 "A letöltött DASH videó- és hangfájlok összefűzése FFmpeg-el történik.\n"
 "Ha szükséges, az FFmpeg fel lesz telepítve."
 
-#, python-format
+msgid "Favorite channels"
+msgstr "Kedvenc csatornák"
+
+#, fuzzy, python-format
 msgid ""
 "Go to %s\n"
-"And enter the code %s"
+"and enter the code %s"
 msgstr ""
 "Lépjen ide %s\n"
 "És írja be a kódot %s"
@@ -124,12 +158,16 @@ msgstr ""
 msgid "HD videos"
 msgstr "HD videók"
 
+#, fuzzy
 msgid ""
 "How many search results will be returned.\n"
-"If greater value then longer time will be needed for thumbnail download."
+"A higher value needs more time to download the thumbnails."
 msgstr ""
 "Hány keresési eredmény jelenjen meg.\n"
 "Ha nagyobbra állítja, akkor hosszabb időre van szükség a miniatűrök letöltéséhez."
+
+msgid "How many searches are kept in the history."
+msgstr "Hány keresést őrizzen meg az előzményekben."
 
 msgid "I dislike this"
 msgstr "Nem tetszett"
@@ -139,6 +177,11 @@ msgstr "Tetszett"
 
 msgid "Info"
 msgstr "Info"
+
+msgid ""
+"Jump over sponsor, self promotion and subscribe reminder parts of a video, as marked by the SponsorBlock community (sponsor.ajay.app).\n"
+"Only the first characters of a hash of the video id are sent there."
+msgstr ""
 
 msgid "Keyboard"
 msgstr "Billentyűzet"
@@ -153,9 +196,10 @@ msgstr "Tetszett!"
 msgid "Live broadcast"
 msgstr "Élő közvetítések keresése"
 
+#, fuzzy
 msgid ""
-"Log in to your YouTube account when plugin starts.\n"
-"This needs to approve in the Google home page!"
+"Log in to your YouTube account when the plugin starts.\n"
+"This needs to be approved on the Google home page!"
 msgstr ""
 "Jelentkezzen be a YouTube fiókjába, amikor az alkalmazás elindul.\n"
 "Ezt szükséges a Google honlapon jóváhagyni!"
@@ -172,6 +216,9 @@ msgstr "Médialejátszó"
 msgid "Merge downloaded files:"
 msgstr "Letöltött fájlok összefűzése:"
 
+msgid "Merged file format:"
+msgstr "Egyesített fájl formátuma:"
+
 msgid "Moderate"
 msgstr "Mérsékelt"
 
@@ -181,11 +228,12 @@ msgstr "Legnézettebb"
 msgid "Movies"
 msgstr "Filmek"
 
-msgid "My Subscriptions"
-msgstr "Saját feliratkozások"
-
 msgid "My feeds"
 msgstr "Saját feedek"
+
+#, fuzzy
+msgid "My subscriptions"
+msgstr "Saját feliratkozások"
 
 #, fuzzy, python-format
 msgid "Next %s entry"
@@ -195,6 +243,9 @@ msgstr[1] "Következő %s bejegyzés"
 
 msgid "No"
 msgstr "Nem"
+
+msgid "No supported formats found in video info!"
+msgstr ""
 
 msgid "No, but play video again"
 msgstr "Nem, de újra játssza le a videót"
@@ -209,8 +260,11 @@ msgid "Order in which search results will be displayed."
 msgstr "A keresési eredmények megjelenítésének sorrendje."
 
 #, fuzzy
-msgid "Order in which subscriptions results will be displayed."
+msgid "Order in which subscriptions will be displayed."
 msgstr "A keresési eredmények megjelenítésének sorrendje."
+
+msgid "Original"
+msgstr ""
 
 msgid "Play next"
 msgstr "Következő lejátszása"
@@ -226,6 +280,9 @@ msgstr "Az előző videó lejátszása"
 
 msgid "Play video again"
 msgstr "Videó ismételt lejátszása"
+
+msgid "Player response not found!"
+msgstr ""
 
 msgid "Playlists"
 msgstr "Lejátszási listák"
@@ -263,8 +320,14 @@ msgstr "Friss"
 msgid "Relevance"
 msgstr "Fontosság"
 
+msgid "Remove channel from favorites"
+msgstr "Csatorna eltávolítása a kedvencekből"
+
 msgid "Remove my rating"
 msgstr "Távolítsa el a minősítésemet"
+
+msgid "Removed from favorites!"
+msgstr "Eltávolítva a kedvencekből!"
 
 msgid "Repeat"
 msgstr "Ismétlés"
@@ -284,7 +347,8 @@ msgstr "Visszatérés a listához"
 msgid "Save search result:"
 msgstr "Keresés mentése:"
 
-msgid "Save your search result in the history, when search completed."
+#, fuzzy
+msgid "Save your search in the history when the search is completed."
 msgstr "Amikor a keresés befejeződött, mentse a keresési eredményt a ez előzményekbe."
 
 msgid "Search"
@@ -295,6 +359,13 @@ msgstr "Csatornák keresése"
 
 msgid "Search for similar"
 msgstr "Hasonló keresése"
+
+msgid "Search history size:"
+msgstr "Keresési előzmények mérete:"
+
+#, fuzzy
+msgid "Search language"
+msgstr "Keresés nyelve:"
 
 msgid "Search language:"
 msgstr "Keresés nyelve:"
@@ -314,12 +385,23 @@ msgstr "Keresési eredmények:"
 msgid "Search videos"
 msgstr "Videók keresése"
 
+msgid "Shorts only"
+msgstr "Csak Shorts"
+
+#, python-format
+msgid "Show: %s"
+msgstr "Megjelenítés: %s"
+
 msgid "Shows"
 msgstr "Műsorok"
 
+msgid "Skip sponsor segments:"
+msgstr ""
+
+#, fuzzy
 msgid ""
-"Sorry, download directory not exist!\n"
-"Please specify in the settings existing directory."
+"Sorry, the download directory does not exist!\n"
+"Please specify an existing directory in the settings."
 msgstr ""
 "Sajnálom, a letöltési könyvtár nem létezik!\n"
 "Kérjük, adjon meg a beállításokban egy létező könyvtárat."
@@ -339,16 +421,17 @@ msgstr "A keresési eredmények rendezése:"
 msgid "Sort subscriptions:"
 msgstr "Saját feliratkozások"
 
-msgid ""
-"Specify or you want to use DASH MP4 format streams if available.\n"
-"This requires playing two streams together and may cause problems for some receivers."
-msgstr ""
-
-msgid "Specify the directory where save downloaded video files."
+#, fuzzy
+msgid "Specify the directory where downloaded video files are saved."
 msgstr "Adja meg a könyvtárat, ahova a letöltött videofájlokat elmenthetjük."
 
 msgid "Specify the player which will be used for YouTube media playback."
 msgstr "Adja meg azt a lejátszót, amelyet a YouTube-médialejátszáshoz használni fog."
+
+msgid ""
+"Specify whether you want to use DASH MP4 format streams if available.\n"
+"This requires playing two streams together and may cause problems for some receivers."
+msgstr ""
 
 msgid "Stop playing this movie?"
 msgstr "Leállítja ezt a filmet?"
@@ -356,22 +439,31 @@ msgstr "Leállítja ezt a filmet?"
 msgid "Subscribe"
 msgstr "Feliratkozás"
 
-msgid "Subscribe this video channel"
+#, fuzzy
+msgid "Subscribe to this video channel"
 msgstr "Feliratkozás erre a videócsatornára"
 
 msgid "Subscribed!"
 msgstr "Feliratkozva!"
 
 msgid ""
-"There was an error in creating entry list!\n"
+"There are no favorite channels yet.\n"
+"Use the menu button in a video or channel list to add a channel."
+msgstr ""
+"Még nincsenek kedvenc csatornák.\n"
+"Csatorna hozzáadásához használja a Menü gombot egy videó- vagy csatornalistában."
+
+#, fuzzy
+msgid ""
+"There was an error in creating the entry list!\n"
 "Maybe try other feeds..."
 msgstr ""
 "Hiba történt a belépési lista létrehozásakor!\n"
 "Próbáljon meg másik feedeket ..."
 
-#, python-format
+#, fuzzy, python-format
 msgid ""
-"There was an error in extract video url:\n"
+"There was an error in extracting the video url:\n"
 "%s\n"
 "Video Id %s"
 msgstr ""
@@ -382,8 +474,19 @@ msgstr ""
 msgid "There was an error!"
 msgstr "Hiba történt!"
 
+msgid "This live stream is already in the bouquet."
+msgstr ""
+
 msgid "Title"
 msgstr "Cím"
+
+#, fuzzy
+msgid ""
+"To log in, open the Google home page in a web browser and enter the code!\n"
+"Do you have Internet access on another device now, so that we can continue?"
+msgstr ""
+"A hitelesítés elvégzéséhez egy webböngészőben meg kell nyitni a Google kezdőlapját, és be kell írni a kódot!\n"
+"Van internetelérés a másik eszközön, folytathatjuk?"
 
 msgid ""
 "To merge downloaded files FFmpeg will be installed.\n"
@@ -394,17 +497,11 @@ msgstr ""
 "Az FFmpeg sok helyet foglalhat!\n"
 "Biztosan szeretné folytatni?"
 
-msgid ""
-"To perform authentication will need in a web browser open Google home page, and enter the code!\n"
-"Do you currently have Internet access on the other device and we can continue?"
-msgstr ""
-"A hitelesítés elvégzéséhez egy webböngészőben meg kell nyitni a Google kezdőlapját, és be kell írni a kódot!\n"
-"Van internetelérés a másik eszközön, folytathatjuk?"
-
 msgid "Top rated"
 msgstr "Legjobbra értékelt"
 
-msgid "Try to exclude all restricted content from the search result."
+#, fuzzy
+msgid "Try to exclude all restricted content from the search results."
 msgstr "Megpróbál kizárni minden korlátozott tartalmat a keresési eredményekből."
 
 msgid "Unsubscribe"
@@ -412,6 +509,9 @@ msgstr "Leiratkozás"
 
 msgid "Unsubscribed!"
 msgstr "Leiratkozva!"
+
+msgid "Upcoming live broadcast"
+msgstr "Ütemezett élő közvetítés"
 
 msgid "Uploads"
 msgstr "Feltöltések"
@@ -425,8 +525,17 @@ msgstr ""
 msgid "Video download started!"
 msgstr "A videó letöltése elindult!"
 
+msgid "Video url not found!"
+msgstr ""
+
+msgid "Videos and Shorts"
+msgstr "Videók és Shorts"
+
 msgid "Videos from this video channel"
 msgstr "Videók ebből a videócsatornából"
+
+msgid "Videos only"
+msgstr "Csak videók"
 
 msgid "View count"
 msgstr "Megtekintések száma"
@@ -434,27 +543,38 @@ msgstr "Megtekintések száma"
 msgid "Watch YouTube videos"
 msgstr "YouTube videók megtekintése"
 
+msgid "Webpage not found!"
+msgstr ""
+
 msgid "What do you want to do?"
 msgstr "Mit szeretne csinálni?"
 
-msgid ""
-"What maximum resolution used when playing video, if available.\n"
-"If you have a slow Internet connection, you can use a lower resolution."
-msgstr ""
-"Milyen maximális felbontást használjon a videó lejátszásakor, ha rendelkezésre áll.\n"
-"Ha lassú az internet kapcsolata, kisebb felbontás javasolt."
-
-msgid "What to do when stop playback in videoplayer."
+#, fuzzy
+msgid "What to do when playback is stopped in the video player."
 msgstr "Mi a teendő, ha leállítja a lejátszást a videolejátszóban."
 
 msgid "What to do when the video ends."
 msgstr "Mi a teendő, ha a videó véget ér."
 
-msgid "When playback stop:"
+#, fuzzy
+msgid "When playback stops:"
 msgstr "Amikor a lejátszás leáll:"
 
 msgid "When video ends:"
 msgstr "Amikor a videó befejeződik:"
+
+msgid ""
+"Which audio track to play when a video has several.\n"
+"Original is the language the video was made in, search language also takes a dubbed track in that language."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"Which maximum resolution is used when playing a video, if available.\n"
+"If you have a slow Internet connection, you can use a lower resolution."
+msgstr ""
+"Milyen maximális felbontást használjon a videó lejátszásakor, ha rendelkezésre áll.\n"
+"Ha lassú az internet kapcsolata, kisebb felbontás javasolt."
 
 msgid "Yes"
 msgstr "Igen"
@@ -476,8 +596,9 @@ msgstr ""
 "Már engedélyezte a plugin hozzáférését YouTube-fiókjához.\n"
 "Szeretné újra elvégezni, hogy frissüljenek a hozzáférési adatok?"
 
+#, fuzzy
 msgid ""
-"You have disabled downloaded file merge.\n"
+"You have disabled the merge of downloaded files.\n"
 "Installed FFmpeg is no longer necessary.\n"
 "Do you want to remove FFmpeg?"
 msgstr ""
@@ -493,53 +614,3 @@ msgstr "YouTube beállítás"
 
 msgid "YouTube starting. Please wait..."
 msgstr "A YouTube elindult. Kérem, várjon..."
-
-msgid "Favorite channels"
-msgstr "Kedvenc csatornák"
-
-msgid ""
-"There are no favorite channels yet.\n"
-"Use the menu button in a video or channel list to add a channel."
-msgstr ""
-"Még nincsenek kedvenc csatornák.\n"
-"Csatorna hozzáadásához használja a Menü gombot egy videó- vagy csatornalistában."
-
-msgid "Add channel to favorites"
-msgstr "Csatorna hozzáadása a kedvencekhez"
-
-msgid "Remove channel from favorites"
-msgstr "Csatorna eltávolítása a kedvencekből"
-
-msgid "Added to favorites!"
-msgstr "Hozzáadva a kedvencekhez!"
-
-msgid "Removed from favorites!"
-msgstr "Eltávolítva a kedvencekből!"
-
-msgid "Upcoming live broadcast"
-msgstr "Ütemezett élő közvetítés"
-
-msgid "Merged file format:"
-msgstr "Egyesített fájl formátuma:"
-
-msgid "Container of the merged video file. MKV and MP4 can be played on PC, TV and phone, TS is the receiver recording format."
-msgstr "Az egyesített videofájl konténere. Az MKV és az MP4 lejátszható számítógépen, tévén és telefonon, a TS a vevő felvételi formátuma."
-
-msgid "Search history size:"
-msgstr "Keresési előzmények mérete:"
-
-msgid "How many searches are kept in the history."
-msgstr "Hány keresést őrizzen meg az előzményekben."
-
-msgid "Videos and Shorts"
-msgstr "Videók és Shorts"
-
-msgid "Videos only"
-msgstr "Csak videók"
-
-msgid "Shorts only"
-msgstr "Csak Shorts"
-
-#, python-format
-msgid "Show: %s"
-msgstr "Megjelenítés: %s"
