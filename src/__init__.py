@@ -1,6 +1,7 @@
 import gettext
+import re
 
-from os import environ
+from os import environ, path
 
 from Components.Language import language
 from Tools.Directories import resolveFilename, SCOPE_PLUGINS
@@ -45,3 +46,19 @@ except ImportError:
 	screenwidth = getDesktop(0).size().width()
 	if not screenwidth:
 		screenwidth = 720
+	elif screenwidth > 1920:
+		# There is no fixed WQHD/UHD skin, the FHD one is the closest
+		screenwidth = 1920
+	elif 1280 < screenwidth < 1920:
+		screenwidth = 1280
+
+
+def svg_skin(skin):
+	""" The svg skin for this image: openATV reads no skin factor in
+	itemHeight and has the key graphics as png only, these scale as well """
+	from skin import applySkinFactor
+	skin = re.sub(r'itemHeight="(\d+)\*f"',
+		lambda m: 'itemHeight="%d"' % applySkinFactor(int(m.group(1))), skin)
+	if path.isfile('/usr/share/enigma2/skin_default/buttons/red.svg'):
+		return skin
+	return re.sub(r'(skin_default/buttons/\w+)\.svg', r'\1.png', skin)

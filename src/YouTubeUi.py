@@ -39,7 +39,7 @@ from .compat import compat_urlretrieve
 from .compat import SUBURI
 from .YouTubeFavorites import YouTubeFavorites, channel_id, uploads_id
 
-from . import _, screenwidth
+from . import _, screenwidth, svg_skin
 from . import ngettext
 
 
@@ -369,9 +369,9 @@ class YouTubePlayer(MoviePlayer):
 
 class YouTubeMain(Screen):
 	if screenwidth == 'svg':
-		skin = """<screen position="center,center" size="730*f,524*f">
+		skin = svg_skin("""<screen position="center,center" size="730*f,524*f">
 				<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/YouTube/YouTube.svg" \
-					position="15*f,0" zPosition="2" size="100*f,40*f" alphatest="blend" />
+					position="15*f,0" zPosition="2" size="100*f,40*f" alphatest="blend" scale="1" />
 				<widget source="list" render="Listbox" position="15*f,42*f" size="700*f,432*f" \
 					scrollbarMode="showOnDemand" >
 					<convert type="TemplatedMultiContent" >
@@ -390,23 +390,23 @@ class YouTubeMain(Screen):
 					</convert>
 				</widget>
 				<widget name="info" position="50*f,489*f" size="35*f,25*f" pixmap="skin_default/buttons/key_info.svg" \
-					transparent="1" alphatest="blend" />
+					transparent="1" alphatest="blend" scale="1" />
 				<widget name="red" position="105*f,477*f" size="140*f,40*f" pixmap="skin_default/buttons/red.svg" \
-					transparent="1" alphatest="blend" />
+					transparent="1" alphatest="blend" scale="1" />
 				<widget name="green" position="265*f,477*f" size="140*f,40*f" pixmap="skin_default/buttons/green.svg" \
-					transparent="1" alphatest="blend" />
+					transparent="1" alphatest="blend" scale="1" />
 				<widget name="yellow" position="425*f,477*f" size="140*f,40*f" pixmap="skin_default/buttons/yellow.svg" \
-					transparent="1" alphatest="blend" />
+					transparent="1" alphatest="blend" scale="1" />
 				<widget source="key_red" render="Label" position="105*f,482*f" zPosition="2" size="140*f,30*f" \
 					valign="center" halign="center" font="Regular;22*f" transparent="1" />
 				<widget source="key_green" render="Label" position="265*f,482*f" zPosition="2" size="140*f,30*f" \
 					valign="center" halign="center" font="Regular;22*f" transparent="1" />
 				<widget source="key_yellow" render="Label" position="425*f,482*f" zPosition="2" size="140*f,30*f" \
-					valign="center" halign="center" font="Regular;18*f" transparent="1" />
+					valign="center" halign="center" font="Regular;16*f" transparent="1" />
 				<widget name="menu" position="645*f,489*f" size="35*f,25*f" pixmap="skin_default/buttons/key_menu.svg" \
-					transparent="1" alphatest="blend" />
+					transparent="1" alphatest="blend" scale="1" />
 				<widget name="thumbnail" position="0,0" size="100*f,72*f" /> # Thumbnail size in list
-			</screen>"""
+			</screen>""")
 	elif screenwidth == 1280:
 		skin = """<screen position="center,center" size="730,524">
 				<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/YouTube/YouTube_HD.png" \
@@ -441,7 +441,7 @@ class YouTubeMain(Screen):
 				<widget source="key_green" render="Label" position="265,482" zPosition="2" size="140,30" \
 					valign="center" halign="center" font="Regular;22" transparent="1" />
 				<widget source="key_yellow" render="Label" position="425,482" zPosition="2" size="140,30" \
-					valign="center" halign="center" font="Regular;18" transparent="1" />
+					valign="center" halign="center" font="Regular;16" transparent="1" />
 				<widget name="menu" position="645,489" size="35,25" pixmap="skin_default/buttons/key_menu.png" \
 					transparent="1" alphatest="on" />
 				<widget name="thumbnail" position="0,0" size="100,72" /> # Thumbnail size in list
@@ -470,17 +470,17 @@ class YouTubeMain(Screen):
 				<widget name="info" position="157,740" size="35,25" pixmap="skin_default/buttons/key_info.png" \
 					transparent="1" alphatest="on" />
 				<widget name="red" position="322,722" size="210,60" pixmap="skin_default/buttons/red.png" \
-					transparent="1" alphatest="on" />
+					transparent="1" alphatest="on" scale="1" />
 				<widget name="green" position="563,722" size="210,60" pixmap="skin_default/buttons/green.png" \
-					transparent="1" alphatest="on" />
+					transparent="1" alphatest="on" scale="1" />
 				<widget name="yellow" position="804,722" size="210,60" pixmap="skin_default/buttons/yellow.png" \
-					transparent="1" alphatest="on" />
+					transparent="1" alphatest="on" scale="1" />
 				<widget source="key_red" render="Label" position="322,729" zPosition="2" size="210,45" \
 					valign="center" halign="center" font="Regular;33" transparent="1" />
 				<widget source="key_green" render="Label" position="563,729" zPosition="2" size="210,45" \
 					valign="center" halign="center" font="Regular;33" transparent="1" />
 				<widget source="key_yellow" render="Label" position="804,729" zPosition="2" size="210,45" \
-					valign="center" halign="center" font="Regular;27" transparent="1" />
+					valign="center" halign="center" font="Regular;24" transparent="1" />
 				<widget name="menu" position="1045,740" size="35,25" pixmap="skin_default/buttons/key_menu.png" \
 					transparent="1" alphatest="on" />
 				<widget name="thumbnail" position="0,0" size="150,108" /> # Thumbnail size in list
@@ -519,7 +519,7 @@ class YouTubeMain(Screen):
 				<widget source="key_green" render="Label" position="225,338" zPosition="2" size="140,30" \
 					valign="center" halign="center" font="Regular;22" transparent="1" />
 				<widget source="key_yellow" render="Label" position="375,338" zPosition="2" size="140,30" \
-					valign="center" halign="center" font="Regular;18" transparent="1" />
+					valign="center" halign="center" font="Regular;16" transparent="1" />
 				<widget name="menu" position="565,345" size="35,25" pixmap="skin_default/buttons/key_menu.png" \
 					transparent="1" alphatest="on" />
 				<widget name="thumbnail" position="0,0" size="100,72" /> # Thumbnail size in list
@@ -1687,9 +1687,9 @@ class YouTubeMain(Screen):
 
 class YouTubeInfo(Screen):
 	if screenwidth == 'svg':
-		skin = """<screen position="center,center" size="730*f,424*f">
+		skin = svg_skin("""<screen position="center,center" size="730*f,424*f">
 				<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/YouTube/YouTube.svg" \
-					position="15*f,0" size="100*f,40*f" transparent="1" alphatest="blend" />
+					position="15*f,0" size="100*f,40*f" transparent="1" alphatest="blend" scale="1" />
 				<widget name="title" position="115*f,0" size="600*f,60*f" halign="center" font="Regular;24*f" />
 				<widget name="pic" position="20*f,70*f" size="320*f,180*f" transparent="1" alphatest="on" />
 				<widget name="description" position="360*f,70*f" size="360*f,300*f" font="Regular;16*f" />
@@ -1698,10 +1698,10 @@ class YouTubeInfo(Screen):
 				<widget name="likes" position="30*f,300*f" size="150*f,20*f" font="Regular;16*f" />
 				<widget name="published" position="30*f,330*f" size="300*f,20*f" font="Regular;16*f" />
 				<ePixmap position="295*f,377*f" size="140*f,40*f" pixmap="skin_default/buttons/red.svg" \
-					transparent="1" alphatest="blend" />
+					transparent="1" alphatest="blend" scale="1" />
 				<widget source="key_red" render="Label" position="center,382*f" zPosition="2" size="140*f,30*f" \
 					valign="center" halign="center" font="Regular;22*f" transparent="1" />
-			</screen>"""
+			</screen>""")
 	elif screenwidth == 1280:
 		skin = """<screen position="center,center" size="730,424">
 				<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/YouTube/YouTube_HD.png" \
@@ -1730,7 +1730,7 @@ class YouTubeInfo(Screen):
 				<widget name="likes" position="45,405" size="225,30" font="Regular;24" />
 				<widget name="published" position="45,505" size="335,30" font="Regular;24" />
 				<ePixmap position="442,565" size="210,60" pixmap="skin_default/buttons/red.png" \
-					transparent="1" alphatest="on" />
+					transparent="1" alphatest="on" scale="1" />
 				<widget source="key_red" render="Label" position="442,563" zPosition="2" size="210,60" \
 					valign="center" halign="center" font="Regular;33" transparent="1" />
 			</screen>"""

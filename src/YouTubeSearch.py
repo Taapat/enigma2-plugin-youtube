@@ -19,7 +19,7 @@ from Components.Sources.Boolean import Boolean
 from Components.Sources.List import List
 from Components.Sources.StaticText import StaticText
 
-from . import _, screenwidth
+from . import _, screenwidth, svg_skin
 from .compat import compat_quote
 from .compat import compat_urlopen
 
@@ -88,9 +88,9 @@ class YouTubeVirtualKeyBoard(VirtualKeyBoard):
 
 class YouTubeSearch(Screen, ConfigListScreen):
 	if screenwidth == 'svg':
-		skin = """<screen position="center,150*f" size="630*f,370*f">
+		skin = svg_skin("""<screen position="center,150*f" size="630*f,370*f">
 				<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/YouTube/YouTube.svg" \
-					position="15*f,6*f" size="100*f,40*f" transparent="1" alphatest="blend" />
+					position="15*f,6*f" size="100*f,40*f" transparent="1" alphatest="blend" scale="1" />
 				<widget name="config" position="130*f,15*f" size="485*f,30*f" zPosition="2" \
 					scrollbarMode="showNever" itemHeight="25*f" font="Regular;20*f" />
 				<widget source="list" render="Listbox" position="15*f,48*f" size="600*f,273*f" \
@@ -103,13 +103,13 @@ class YouTubeSearch(Screen, ConfigListScreen):
 					</convert>
 				</widget>
 				<ePixmap position="30*f,335*f" size="35*f,25*f" pixmap="skin_default/buttons/key_text.svg" \
-					transparent="1" alphatest="blend" />
+					transparent="1" alphatest="blend" scale="1" />
 				<ePixmap position="85*f,323*f" size="140*f,40*f" pixmap="skin_default/buttons/red.svg" \
-					transparent="1" alphatest="blend" />
+					transparent="1" alphatest="blend" scale="1" />
 				<ePixmap position="245*f,323*f" size="140*f,40*f" pixmap="skin_default/buttons/green.svg" \
-					transparent="1" alphatest="blend" />
+					transparent="1" alphatest="blend" scale="1" />
 				<ePixmap position="405*f,323*f" size="140*f,40*f" pixmap="skin_default/buttons/yellow.svg" \
-					transparent="1" alphatest="blend" />
+					transparent="1" alphatest="blend" scale="1" />
 				<widget source="key_red" render="Label" position="85*f,328*f" zPosition="2" size="140*f,30*f" \
 					valign="center" halign="center" font="Regular;22*f" transparent="1" />
 				<widget source="key_green" render="Label" position="245*f,328*f" zPosition="2" size="140*f,30*f" \
@@ -117,10 +117,10 @@ class YouTubeSearch(Screen, ConfigListScreen):
 				<widget source="key_yellow" render="Label" position="405*f,328*f" zPosition="2" size="140*f,30*f" \
 					valign="center" halign="center" font="Regular;22*f" transparent="1" />
 				<ePixmap position="565*f,335*f" size="35*f,25*f" pixmap="skin_default/buttons/key_menu.svg" \
-					transparent="1" alphatest="blend" />
+					transparent="1" alphatest="blend" scale="1" />
 				<widget name="HelpWindow" position="400*f,540*f" size="1,1" zPosition="5" \
 					pixmap="skin_default/buttons/vkey_icon.svg" transparent="1" alphatest="blend" />
-			</screen>"""
+			</screen>""")
 	elif screenwidth == 1280:
 		skin = """<screen position="center,150" size="630,370">
 				<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/YouTube/YouTube_HD.png" \
@@ -171,13 +171,13 @@ class YouTubeSearch(Screen, ConfigListScreen):
 					</convert>
 				</widget>
 				<ePixmap position="43,507" size="53,38" pixmap="skin_default/buttons/key_text.png" \
-					transparent="1" alphatest="on" />
+					transparent="1" alphatest="on" scale="1" />
 				<ePixmap position="127,484" size="210,60" pixmap="skin_default/buttons/red.png" \
-					transparent="1" alphatest="on" />
+					transparent="1" alphatest="on" scale="1" />
 				<ePixmap position="367,484" size="210,60" pixmap="skin_default/buttons/green.png" \
-					transparent="1" alphatest="on" />
+					transparent="1" alphatest="on" scale="1" />
 				<ePixmap position="608,484" size="210,60" pixmap="skin_default/buttons/yellow.png" \
-					transparent="1" alphatest="on" />
+					transparent="1" alphatest="on" scale="1" />
 				<widget source="key_red" render="Label" position="127,485" zPosition="2" size="210,60" \
 					valign="center" halign="center" font="Regular;33" transparent="1" />
 				<widget source="key_green" render="Label" position="367,485" zPosition="2" size="210,60" \
@@ -185,7 +185,7 @@ class YouTubeSearch(Screen, ConfigListScreen):
 				<widget source="key_yellow" render="Label" position="608,485" zPosition="2" size="210,60" \
 					valign="center" halign="center" font="Regular;33" transparent="1" />
 				<ePixmap position="849,507" size="53,38" pixmap="skin_default/buttons/key_menu.png" \
-					transparent="1" alphatest="on" />
+					transparent="1" alphatest="on" scale="1" />
 				<widget name="HelpWindow" position="600,810" size="1,1" zPosition="5" \
 					pixmap="%s/vkey_icon.png" transparent="1" alphatest="on" />
 			</screen>""" % DEFAULT_BUTTONS

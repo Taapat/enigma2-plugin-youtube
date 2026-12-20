@@ -12,7 +12,7 @@ from Components.Task import Task, Job, job_manager
 from Screens.Screen import Screen
 from Tools.Downloader import downloadWithProgress
 
-from . import _, screenwidth
+from . import _, screenwidth, svg_skin
 
 
 # not allowed in file names on FAT and NTFS
@@ -199,7 +199,7 @@ DOWNLOAD_LIST_SKIN = """<screen position="center,center" size="720*f,370*f">
 			</convert>
 		</widget>
 		<ePixmap position="center,323*f" size="140*f,40*f" pixmap="skin_default/buttons/red.svg" \
-			transparent="1" alphatest="blend" />
+			transparent="1" alphatest="blend" scale="1" />
 		<widget source="key_red" render="Label" position="center,328*f" zPosition="2" \
 			size="140*f,30*f" valign="center" halign="center" font="Regular;22*f" transparent="1" />
 		</screen>"""
@@ -207,7 +207,7 @@ DOWNLOAD_LIST_SKIN = """<screen position="center,center" size="720*f,370*f">
 
 class YouTubeDownloadList(Screen):
 	if screenwidth == 'svg':
-		skin = DOWNLOAD_LIST_SKIN
+		skin = svg_skin(DOWNLOAD_LIST_SKIN)
 	elif screenwidth == 1920:
 		skin = """<screen position="center,center" size="945,555">
 				<widget source="list" render="Listbox" position="center,45" size="900,405" \
@@ -228,7 +228,7 @@ class YouTubeDownloadList(Screen):
 					</convert>
 				</widget>
 				<ePixmap position="center,484" size="210,60" pixmap="skin_default/buttons/red.png" \
-					transparent="1" alphatest="on" />
+					transparent="1" alphatest="on" scale="1" />
 				<widget source="key_red" render="Label" position="center,485" zPosition="2" \
 					size="210,60" valign="center" halign="center" font="Regular;33" transparent="1" />
 				</screen>"""
