@@ -2,6 +2,7 @@
 Run after .github/scripts/prepare-tests.sh (src without enigma2)."""
 from __future__ import print_function
 
+import json
 import os
 import sys
 
@@ -45,6 +46,77 @@ def status(**kwargs):
 ))
 def test_bot_check(response, expected):
 	assert YouTubeVideoUrl._is_bot_check(response) == expected
+
+
+VIDEO = 'jNQXAC9IVRw'
+WATCH_PAGE = 'ytcfg.set({"INNERTUBE_CONTEXT": {"client": {"visitorData": "VISITOR"}}});'
+PLAYS = {
+	'playabilityStatus': {'status': 'OK'},
+	'videoDetails': {'videoId': VIDEO},
+	'streamingData': {'formats': [{'itag': 18, 'mimeType': 'video/mp4; codecs="avc1, mp4a"', 'url': 'https://x/18'}]}
+}
+BOT = status(status='LOGIN_REQUIRED', reason=u'Sign in to confirm you\u2019re not a bot')
+GONE = status(status='ERROR', reason='Video unavailable')
+RELOAD = status(status='UNPLAYABLE', reason='The page needs to be reloaded.')
+AGE = status(status='LOGIN_REQUIRED', reason='Sign in to confirm your age', desktopLegacyAgeGateReason=1)
+OFFLINE = dict(status(status='LIVE_STREAM_OFFLINE', reason='Live in 2 hours'), videoDetails={'videoId': VIDEO})
+
+
+@pytest.mark.parametrize('answers,expected,asked', (
+	# a normal video is one request
+	({3: PLAYS}, 'https://x/18', [3]),
+	# the second client when the first is refused, or does not answer at all
+	({3: BOT, 101: PLAYS}, 'https://x/18', [3, 'watch', 101]),
+	({3: GONE, 101: PLAYS}, 'https://x/18', [3, 'watch', 101]),
+	({3: dict(RELOAD, videoDetails={'videoId': VIDEO}), 101: PLAYS}, 'https://x/18', [3, 'watch', 101]),
+	({101: PLAYS}, 'https://x/18', [3, 'watch', 101]),
+	# the bot check stops there
+	({3: BOT, 101: BOT}, 'not a bot', [3, 'watch', 101]),
+	({3: BOT}, 'not a bot', [3, 'watch', 101]),
+	# else the fallbacks go on, the first reason is shown
+	({3: GONE, 101: BOT, 7: RELOAD}, 'Video unavailable', [3, 'watch', 101, 'watch', 7]),
+	({3: GONE, 101: GONE, 7: BOT}, 'Video unavailable', [3, 'watch', 101, 'watch', 7]),
+	({3: GONE, 101: GONE, 7: PLAYS}, 'https://x/18', [3, 'watch', 101, 'watch', 7]),
+	# not refused: the age gate has its own clients, a broadcast starts later
+	({3: dict(AGE, videoDetails={'videoId': VIDEO}), 56: PLAYS}, 'https://x/18', [3, 56]),
+	({3: OFFLINE}, 'Live in 2 hours', [3]),
+))
+def test_player_clients(ytdl, monkeypatch, max_resolution, answers, expected, asked):
+	requests = []
+
+	def download(url, data=None, headers=None):
+		if '/watch?' in url:
+			requests.append('watch')
+			return WATCH_PAGE
+		client = headers['X-YouTube-Client-Name']
+		requests.append(client)
+		if client == 101:
+			assert headers['X-Goog-Visitor-Id'] == 'VISITOR'
+			assert data['context']['client']['visitorData'] == 'VISITOR'
+		if client not in answers:
+			raise RuntimeError('Forbidden')
+		return json.dumps(answers[client])
+
+	monkeypatch.setattr(ytdl, '_download_webpage', download)
+	monkeypatch.setattr(ytdl, '_extract_signature_timestamp', lambda: (None, None))
+	try:
+		result = ytdl.extract(VIDEO)
+	except RuntimeError as ex:
+		result = ex.args[0]
+	assert expected in result
+	assert requests == asked
+
+
+def test_visitor_id_is_kept(ytdl, monkeypatch):
+	pages = []
+	answers = [PLAYS, PLAYS, BOT]
+	monkeypatch.setattr(ytdl, '_download_webpage', lambda url: pages.append(url) or WATCH_PAGE)
+	monkeypatch.setattr(ytdl, '_extract_player_response', lambda *args: (answers.pop(0), None))
+	assert ytdl._extract_visionos_response(VIDEO, 'en') == PLAYS
+	assert ytdl._extract_visionos_response(VIDEO, 'en') == PLAYS
+	assert len(pages) == 1
+	assert ytdl._extract_visionos_response(VIDEO, 'en') is None
+	assert ytdl._visitor_id is None
 
 
 def audio(url, **kwargs):

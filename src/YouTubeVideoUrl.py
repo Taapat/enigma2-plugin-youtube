@@ -47,6 +47,7 @@ PRIORITY_VIDEO_FORMAT = ()
 PRIORITY_HEIGHTS = ()
 
 USER_AGENT_WEB = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+USER_AGENT_VISIONOS = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 15_7_3) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15'
 PLAYER_ID_TTL = 1800  # seconds a player id of iframe_api is used
 
 
@@ -73,6 +74,7 @@ class YouTubeVideoUrl():
 		self._player_cache = {}
 		self._jsi_cache = {}
 		self._player_id = (None, 0)  # (id, time it was read)
+		self._visitor_id = None
 		# (n parameter, decrypted n or None): a failure is kept too, all
 		# formats of a video have the same n
 		self.nsig_cache = (None, None)
@@ -559,7 +561,7 @@ class YouTubeVideoUrl():
 		print('[YouTubeVideoUrl] Failed to extract web response')
 		return None, None
 
-	def _extract_player_response(self, video_id, yt_auth, client, lang, webpage=None):
+	def _extract_player_response(self, video_id, yt_auth, client, lang, visitor_id=None):
 		player_id = None
 		url = 'https://www.youtube.com/youtubei/v1/player?prettyPrint=false'
 		data = {
@@ -608,6 +610,19 @@ class YouTubeVideoUrl():
 			VERSION = '7.20250129.15.00'
 			USER_AGENT = 'Mozilla/5.0 (ChromiumStylePlatform) Cobalt/Version,gzip(gfe)'
 			CLIENT_CONTEXT = {'clientName': 'TVHTML5'}
+		elif client == 101:
+			# plain addresses without signature and the HLS manifest, like ANDROID
+			VERSION = '1.02'
+			USER_AGENT = USER_AGENT_VISIONOS
+			CLIENT_CONTEXT = {
+				'clientName': 'VISIONOS',
+				'deviceMake': 'Apple',
+				'deviceModel': 'RealityDevice17,1',
+				'osName': 'visionOS',
+				'osVersion': '26.5.23O471'
+			}
+			if visitor_id:
+				CLIENT_CONTEXT['visitorData'] = visitor_id
 		elif client == 56:
 			VERSION = '1.20241201.00.00'
 			USER_AGENT = USER_AGENT_WEB
@@ -626,8 +641,8 @@ class YouTubeVideoUrl():
 			sts, player_id = self._extract_signature_timestamp()
 			if sts:
 				data['playbackContext']['contentPlaybackContext']['signatureTimestamp'] = sts
-		if client in (5, 7):
-			headers['X-Goog-Visitor-Id'] = self._extract_visitor_id(webpage) or ''
+		if client in (5, 7, 101):
+			headers['X-Goog-Visitor-Id'] = visitor_id or ''
 		headers['X-YouTube-Client-Version'] = VERSION
 		try:
 			return loads(self._download_webpage(url, data, headers)), player_id
@@ -646,12 +661,41 @@ class YouTubeVideoUrl():
 		reason = (status.get('reason') or '').lower()
 		return 'bot' in reason or u'\u0431\u043e\u0442' in reason
 
-	def _check_bot(self, player_response):
+	def _check_bot(self, player_response, refusal=None):
 		if player_response and self._is_bot_check(player_response):
-			# Every other client and the watch page get the same answer from this IP,
+			# The remaining clients and the watch page get the same answer from this IP,
 			# more requests only make the block last longer
 			print('[YouTubeVideoUrl] YouTube asks to confirm this is not a bot')
-			raise RuntimeError(player_response['playabilityStatus'].get('reason'))
+			raise RuntimeError((refusal or player_response['playabilityStatus']).get('reason'))
+
+	def _is_refused(self, player_response, video_id):
+		""" No usable answer. Not the age gate, it has its own clients, and not a
+		live broadcast which has not started. """
+		status = player_response.get('playabilityStatus') or {}
+		if 'desktopLegacyAgeGateReason' in status:
+			return False
+		return (
+			status.get('status') not in ('OK', 'LIVE_STREAM_OFFLINE') or
+			video_id != self.try_get(player_response, ('videoDetails', 'videoId'))
+		)
+
+	def _extract_visionos_response(self, video_id, lang):
+		""" The second try when ANDROID is refused, None when it fails too. Without
+		the visitor id of a YouTube page this client mostly gets the bot check. """
+		print('[YouTubeVideoUrl] Try visionos client')
+		try:
+			if not self._visitor_id:
+				self._visitor_id = self._extract_visitor_id(self._download_webpage(
+					'https://www.youtube.com/watch?v=%s&bpctr=9999999999&has_verified=1' % video_id))
+			player_response = self._extract_player_response(video_id, None, 101, lang, self._visitor_id)[0] or {}
+		except Exception as ex:
+			# the error of the first client is the one to show
+			print('[YouTubeVideoUrl] VISIONOS client failed: %r' % ex)
+			player_response = {}
+		if player_response.get('streamingData') and not self._is_refused(player_response, video_id):
+			return player_response
+		print('[YouTubeVideoUrl] VISIONOS client refused: %r' % self.try_get(player_response, ('playabilityStatus', 'reason')))
+		self._visitor_id = None  # the next video reads a new one
 
 	def _real_extract(self, video_id, yt_auth):
 		DASHMP4_FORMAT = (
@@ -676,6 +720,14 @@ class YouTubeVideoUrl():
 			print('[YouTubeVideoUrl] ANDROID client failed:', ex)
 			player_response, player_id = None, None
 		player_response = player_response or {}  # no answer: the fallbacks below
+		refusal = None
+		if self._is_refused(player_response, video_id):
+			# The first reason is the real one, the later clients also
+			# answer "The page needs to be reloaded" whatever the cause is
+			if self.try_get(player_response, ('playabilityStatus', 'reason')):
+				refusal = player_response['playabilityStatus']
+			print('[YouTubeVideoUrl] ANDROID client refused: %r' % (refusal or {}).get('reason'))
+			player_response = self._extract_visionos_response(video_id, lang) or player_response
 		self._check_bot(player_response)
 
 		is_live = self.try_get(player_response, ('videoDetails', 'isLive'))
@@ -684,20 +736,21 @@ class YouTubeVideoUrl():
 			webpage = self._download_webpage('https://www.youtube.com/watch?v=%s&bpctr=9999999999&has_verified=1' % video_id)
 			if not webpage:
 				raise RuntimeError('Webpage not found!')
+			visitor_id = self._extract_visitor_id(webpage)
 
 			if not is_live:
 				print('[YouTubeVideoUrl] Got wrong player response, try mweb response')
-				player_response, player_id = self._extract_player_response(video_id, None, 7, lang, webpage)
+				player_response, player_id = self._extract_player_response(video_id, None, 7, lang, visitor_id)
 			else:
 				if self.use_dash_mp4:
 					print('[YouTubeVideoUrl] Got wrong player response, try for live web response')
 					player_response, player_id = self._extract_web_response(webpage)
 				else:
 					print('[YouTubeVideoUrl] Got wrong player response, try for live ios client')
-					player_response, player_id = self._extract_player_response(video_id, None, 5, lang, webpage)
+					player_response, player_id = self._extract_player_response(video_id, None, 5, lang, visitor_id)
 			if not player_response:
 				raise RuntimeError('Player response not found!')
-			self._check_bot(player_response)
+			self._check_bot(player_response, refusal)
 
 		if self.try_get(player_response, ('playabilityStatus', 'status')) == 'LOGIN_REQUIRED':
 			print('[YouTubeVideoUrl] Age gate content, try web embedded client')
@@ -730,7 +783,7 @@ class YouTubeVideoUrl():
 					print('[YouTubeVideoUrl] Found manifest url')
 
 		if not url:
-			playability_status = player_response.get('playabilityStatus', {})
+			playability_status = refusal or player_response.get('playabilityStatus', {})
 			reason = playability_status.get('reason')
 			if reason:
 				subreason = playability_status.get('messages')
