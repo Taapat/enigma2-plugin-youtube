@@ -1,7 +1,3 @@
-#
-msgid ""
-msgstr ""
-
 #, python-format
 msgid "  (%d-%d of %d)"
 msgstr ""
@@ -16,7 +12,26 @@ msgstr ""
 msgid "%.1fMB"
 msgstr ""
 
+#, python-format
+msgid "%s audio"
+msgstr ""
+
 msgid "Active video downloads"
+msgstr ""
+
+msgid "Add channel to favorites"
+msgstr ""
+
+msgid "Add live stream to bouquet"
+msgstr ""
+
+msgid "Added to favorites!"
+msgstr ""
+
+msgid "Added to the YouTube bouquet!"
+msgstr ""
+
+msgid "Age gate content player response not found!"
 msgstr ""
 
 msgid "All"
@@ -26,6 +41,12 @@ msgid "Alphabetically"
 msgstr ""
 
 msgid "Ask user"
+msgstr ""
+
+msgid "Audio track:"
+msgstr ""
+
+msgid "Automatic"
 msgstr ""
 
 msgid "By activity"
@@ -46,6 +67,9 @@ msgstr ""
 msgid "Close YouTube"
 msgstr ""
 
+msgid "Container of the merged video file. MKV and MP4 can be played on PC, TV and phone, TS is the receiver recording format."
+msgstr ""
+
 msgid "Created date"
 msgstr ""
 
@@ -61,16 +85,16 @@ msgstr ""
 msgid "Download directory:"
 msgstr ""
 
-msgid "Download feed entries. Please wait..."
-msgstr ""
-
-msgid "Download search results. Please wait..."
-msgstr ""
-
 msgid "Download video"
 msgstr ""
 
 msgid "Downloading"
+msgstr ""
+
+msgid "Downloading feed entries. Please wait..."
+msgstr ""
+
+msgid "Downloading search results. Please wait..."
 msgstr ""
 
 msgid "Duration: "
@@ -88,7 +112,7 @@ msgstr ""
 msgid "Exteplayer"
 msgstr ""
 
-msgid "Extract video url. Please wait..."
+msgid "Extracting video url. Please wait..."
 msgstr ""
 
 msgid ""
@@ -96,10 +120,13 @@ msgid ""
 "FFmpeg will be installed if necessary."
 msgstr ""
 
+msgid "Favorite channels"
+msgstr ""
+
 #, python-format
 msgid ""
 "Go to %s\n"
-"And enter the code %s"
+"and enter the code %s"
 msgstr ""
 
 msgid "Gstplayer"
@@ -110,7 +137,10 @@ msgstr ""
 
 msgid ""
 "How many search results will be returned.\n"
-"If greater value then longer time will be needed for thumbnail download."
+"A higher value needs more time to download the thumbnails."
+msgstr ""
+
+msgid "How many searches are kept in the history."
 msgstr ""
 
 msgid "I dislike this"
@@ -120,6 +150,11 @@ msgid "I like this"
 msgstr ""
 
 msgid "Info"
+msgstr ""
+
+msgid ""
+"Jump over sponsor, self promotion and subscribe reminder parts of a video, as marked by the SponsorBlock community (sponsor.ajay.app).\n"
+"Only the first characters of a hash of the video id are sent there."
 msgstr ""
 
 msgid "Keyboard"
@@ -135,8 +170,8 @@ msgid "Live broadcast"
 msgstr ""
 
 msgid ""
-"Log in to your YouTube account when plugin starts.\n"
-"This needs to approve in the Google home page!"
+"Log in to your YouTube account when the plugin starts.\n"
+"This needs to be approved on the Google home page!"
 msgstr ""
 
 msgid "Login on startup:"
@@ -151,6 +186,9 @@ msgstr ""
 msgid "Merge downloaded files:"
 msgstr ""
 
+msgid "Merged file format:"
+msgstr ""
+
 msgid "Moderate"
 msgstr ""
 
@@ -160,10 +198,10 @@ msgstr ""
 msgid "Movies"
 msgstr ""
 
-msgid "My Subscriptions"
+msgid "My feeds"
 msgstr ""
 
-msgid "My feeds"
+msgid "My subscriptions"
 msgstr ""
 
 #, python-format
@@ -173,6 +211,9 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "No"
+msgstr ""
+
+msgid "No supported formats found in video info!"
 msgstr ""
 
 msgid "No, but play video again"
@@ -187,7 +228,10 @@ msgstr ""
 msgid "Order in which search results will be displayed."
 msgstr ""
 
-msgid "Order in which subscriptions results will be displayed."
+msgid "Order in which subscriptions will be displayed."
+msgstr ""
+
+msgid "Original"
 msgstr ""
 
 msgid "Play next"
@@ -203,6 +247,9 @@ msgid "Play previous video"
 msgstr ""
 
 msgid "Play video again"
+msgstr ""
+
+msgid "Player response not found!"
 msgstr ""
 
 msgid "Playlists"
@@ -241,7 +288,13 @@ msgstr ""
 msgid "Relevance"
 msgstr ""
 
+msgid "Remove channel from favorites"
+msgstr ""
+
 msgid "Remove my rating"
+msgstr ""
+
+msgid "Removed from favorites!"
 msgstr ""
 
 msgid "Repeat"
@@ -262,7 +315,7 @@ msgstr ""
 msgid "Save search result:"
 msgstr ""
 
-msgid "Save your search result in the history, when search completed."
+msgid "Save your search in the history when the search is completed."
 msgstr ""
 
 msgid "Search"
@@ -272,6 +325,12 @@ msgid "Search channels"
 msgstr ""
 
 msgid "Search for similar"
+msgstr ""
+
+msgid "Search history size:"
+msgstr ""
+
+msgid "Search language"
 msgstr ""
 
 msgid "Search language:"
@@ -292,12 +351,22 @@ msgstr ""
 msgid "Search videos"
 msgstr ""
 
+msgid "Shorts only"
+msgstr ""
+
+#, python-format
+msgid "Show: %s"
+msgstr ""
+
 msgid "Shows"
 msgstr ""
 
+msgid "Skip sponsor segments:"
+msgstr ""
+
 msgid ""
-"Sorry, download directory not exist!\n"
-"Please specify in the settings existing directory."
+"Sorry, the download directory does not exist!\n"
+"Please specify an existing directory in the settings."
 msgstr ""
 
 #, python-format
@@ -312,15 +381,15 @@ msgstr ""
 msgid "Sort subscriptions:"
 msgstr ""
 
-msgid ""
-"Specify or you want to use DASH MP4 format streams if available.\n"
-"This requires playing two streams together and may cause problems for some receivers."
-msgstr ""
-
-msgid "Specify the directory where save downloaded video files."
+msgid "Specify the directory where downloaded video files are saved."
 msgstr ""
 
 msgid "Specify the player which will be used for YouTube media playback."
+msgstr ""
+
+msgid ""
+"Specify whether you want to use DASH MP4 format streams if available.\n"
+"This requires playing two streams together and may cause problems for some receivers."
 msgstr ""
 
 msgid "Stop playing this movie?"
@@ -329,20 +398,25 @@ msgstr ""
 msgid "Subscribe"
 msgstr ""
 
-msgid "Subscribe this video channel"
+msgid "Subscribe to this video channel"
 msgstr ""
 
 msgid "Subscribed!"
 msgstr ""
 
 msgid ""
-"There was an error in creating entry list!\n"
+"There are no favorite channels yet.\n"
+"Use the menu button in a video or channel list to add a channel."
+msgstr ""
+
+msgid ""
+"There was an error in creating the entry list!\n"
 "Maybe try other feeds..."
 msgstr ""
 
 #, python-format
 msgid ""
-"There was an error in extract video url:\n"
+"There was an error in extracting the video url:\n"
 "%s\n"
 "Video Id %s"
 msgstr ""
@@ -350,7 +424,15 @@ msgstr ""
 msgid "There was an error!"
 msgstr ""
 
+msgid "This live stream is already in the bouquet."
+msgstr ""
+
 msgid "Title"
+msgstr ""
+
+msgid ""
+"To log in, open the Google home page in a web browser and enter the code!\n"
+"Do you have Internet access on another device now, so that we can continue?"
 msgstr ""
 
 msgid ""
@@ -359,21 +441,19 @@ msgid ""
 "Do you want to continue?"
 msgstr ""
 
-msgid ""
-"To perform authentication will need in a web browser open Google home page, and enter the code!\n"
-"Do you currently have Internet access on the other device and we can continue?"
-msgstr ""
-
 msgid "Top rated"
 msgstr ""
 
-msgid "Try to exclude all restricted content from the search result."
+msgid "Try to exclude all restricted content from the search results."
 msgstr ""
 
 msgid "Unsubscribe"
 msgstr ""
 
 msgid "Unsubscribed!"
+msgstr ""
+
+msgid "Upcoming live broadcast"
 msgstr ""
 
 msgid "Uploads"
@@ -388,7 +468,16 @@ msgstr ""
 msgid "Video download started!"
 msgstr ""
 
+msgid "Video url not found!"
+msgstr ""
+
+msgid "Videos and Shorts"
+msgstr ""
+
 msgid "Videos from this video channel"
+msgstr ""
+
+msgid "Videos only"
 msgstr ""
 
 msgid "View count"
@@ -397,24 +486,32 @@ msgstr ""
 msgid "Watch YouTube videos"
 msgstr ""
 
+msgid "Webpage not found!"
+msgstr ""
+
 msgid "What do you want to do?"
 msgstr ""
 
-msgid ""
-"What maximum resolution used when playing video, if available.\n"
-"If you have a slow Internet connection, you can use a lower resolution."
-msgstr ""
-
-msgid "What to do when stop playback in videoplayer."
+msgid "What to do when playback is stopped in the video player."
 msgstr ""
 
 msgid "What to do when the video ends."
 msgstr ""
 
-msgid "When playback stop:"
+msgid "When playback stops:"
 msgstr ""
 
 msgid "When video ends:"
+msgstr ""
+
+msgid ""
+"Which audio track to play when a video has several.\n"
+"Original is the language the video was made in, search language also takes a dubbed track in that language."
+msgstr ""
+
+msgid ""
+"Which maximum resolution is used when playing a video, if available.\n"
+"If you have a slow Internet connection, you can use a lower resolution."
 msgstr ""
 
 msgid "Yes"
@@ -435,7 +532,7 @@ msgid ""
 msgstr ""
 
 msgid ""
-"You have disabled downloaded file merge.\n"
+"You have disabled the merge of downloaded files.\n"
 "Installed FFmpeg is no longer necessary.\n"
 "Do you want to remove FFmpeg?"
 msgstr ""
@@ -447,24 +544,4 @@ msgid "YouTube setup"
 msgstr ""
 
 msgid "YouTube starting. Please wait..."
-msgstr ""
-
-msgid "Favorite channels"
-msgstr ""
-
-msgid ""
-"There are no favorite channels yet.\n"
-"Use the menu button in a video or channel list to add a channel."
-msgstr ""
-
-msgid "Add channel to favorites"
-msgstr ""
-
-msgid "Remove channel from favorites"
-msgstr ""
-
-msgid "Added to favorites!"
-msgstr ""
-
-msgid "Removed from favorites!"
 msgstr ""

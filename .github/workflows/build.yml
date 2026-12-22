@@ -1,0 +1,106 @@
+name: build
+
+# Builds the Python 3 (py3) and Python 2 (h1) ipk packages of every push and
+# pull request (workflow artifact "ipk"). A push to master also makes a
+# GitHub release with both packages: tag git<number of commits>, name = the
+# commit subject. "skip-release" in the commit message leaves the release out.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ipk:
+    runs-on: ubuntu-24.04
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gettext
+          pip install setuptools  # NOSONAR
+
+      - name: Build sources
+        run: python setup.py build --build-lib=build/lib
+
+      - name: Set version
+        id: version
+        run: |
+          n=$(git rev-list --count HEAD)
+          echo "PKGV=-git${n}-${GITHUB_SHA::7}-r0.0" >> "$GITHUB_ENV"
+          echo "tag=git${n}" >> "$GITHUB_OUTPUT"
+
+      - name: Package files
+        run: |
+          mkdir -p deploy/data/usr/lib/enigma2/python/Plugins ipk
+          cp -r build/lib/* deploy/data/usr/lib/enigma2/python/Plugins
+          sed -i "s/Version:/Version: py3${PKGV}/" deploy/control/control
+          echo 2.0 > deploy/debian-binary
+
+      - name: Python 3 package
+        run: |
+          python -m compileall -q -b deploy/data/usr/lib/enigma2/python/Plugins/Extensions/YouTube/
+          tar -C deploy/data --numeric-owner --group=0 --owner=0 -czf deploy/data.tar.gz .
+          tar -C deploy/control --numeric-owner --group=0 --owner=0 -czf deploy/control.tar.gz .
+          (cd deploy && ar rv ../ipk/enigma2-plugin-extensions-youtube_py3${PKGV}.ipk debian-binary data.tar.gz control.tar.gz)
+          find deploy/data -name '*.pyc' -delete
+
+      - name: Python 2 package
+        # ubuntu-24.04 has no python2: compile in a python:2.7 container
+        run: |
+          docker run --rm -v "$PWD/deploy/data:/data" python:2.7.18-slim-buster \
+            python -O -m compileall -q /data/usr/lib/enigma2/python/Plugins/Extensions/YouTube/
+          sed -i 's/Version: py3/Version: h1/; s/python3-/python-/g' deploy/control/control
+          sudo tar -C deploy/data --numeric-owner --group=0 --owner=0 -czf deploy/data.tar.gz .
+          tar -C deploy/control --numeric-owner --group=0 --owner=0 -czf deploy/control.tar.gz .
+          (cd deploy && ar rv ../ipk/enigma2-plugin-extensions-youtube_h1${PKGV}.ipk debian-binary data.tar.gz control.tar.gz)
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ipk
+          path: ipk/*.ipk
+
+  release:
+    needs: ipk
+    if: >-
+      github.event_name == 'push' && github.ref == 'refs/heads/master' &&
+      !contains(github.event.head_commit.message, 'skip-release')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: ipk
+          path: ipk
+
+      - name: Release name
+        id: subject
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: echo "subject=${MESSAGE%%$'\n'*}" >> "$GITHUB_OUTPUT"
+
+      - name: Release
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60  # v3.0.5
+        with:
+          tag_name: ${{ needs.ipk.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: ${{ steps.subject.outputs.subject }}
+          body: |
+            ${{ github.event.head_commit.message }}
+
+            `*_py3-*.ipk` for Python 3 images, `*_h1-*.ipk` for Python 2.7 images.
+          files: ipk/*.ipk

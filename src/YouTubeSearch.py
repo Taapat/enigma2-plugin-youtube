@@ -6,6 +6,7 @@ from threading import Thread
 from json import loads
 
 from enigma import ePoint
+from twisted.internet import reactor
 from Screens.ChoiceBox import ChoiceBox
 from Screens.Screen import Screen
 from Screens.VirtualKeyBoard import VirtualKeyBoard
@@ -18,7 +19,7 @@ from Components.Sources.Boolean import Boolean
 from Components.Sources.List import List
 from Components.Sources.StaticText import StaticText
 
-from . import _, screenwidth
+from . import _, screenwidth, svg_skin
 from .compat import compat_quote
 from .compat import compat_urlopen
 
@@ -87,9 +88,9 @@ class YouTubeVirtualKeyBoard(VirtualKeyBoard):
 
 class YouTubeSearch(Screen, ConfigListScreen):
 	if screenwidth == 'svg':
-		skin = """<screen position="center,150*f" size="630*f,370*f">
+		skin = svg_skin("""<screen position="center,150*f" size="630*f,370*f">
 				<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/YouTube/YouTube.svg" \
-					position="15*f,6*f" size="100*f,40*f" transparent="1" alphatest="blend" />
+					position="15*f,6*f" size="100*f,40*f" transparent="1" alphatest="blend" scale="1" />
 				<widget name="config" position="130*f,15*f" size="485*f,30*f" zPosition="2" \
 					scrollbarMode="showNever" itemHeight="25*f" font="Regular;20*f" />
 				<widget source="list" render="Listbox" position="15*f,48*f" size="600*f,273*f" \
@@ -102,13 +103,13 @@ class YouTubeSearch(Screen, ConfigListScreen):
 					</convert>
 				</widget>
 				<ePixmap position="30*f,335*f" size="35*f,25*f" pixmap="skin_default/buttons/key_text.svg" \
-					transparent="1" alphatest="blend" />
+					transparent="1" alphatest="blend" scale="1" />
 				<ePixmap position="85*f,323*f" size="140*f,40*f" pixmap="skin_default/buttons/red.svg" \
-					transparent="1" alphatest="blend" />
+					transparent="1" alphatest="blend" scale="1" />
 				<ePixmap position="245*f,323*f" size="140*f,40*f" pixmap="skin_default/buttons/green.svg" \
-					transparent="1" alphatest="blend" />
+					transparent="1" alphatest="blend" scale="1" />
 				<ePixmap position="405*f,323*f" size="140*f,40*f" pixmap="skin_default/buttons/yellow.svg" \
-					transparent="1" alphatest="blend" />
+					transparent="1" alphatest="blend" scale="1" />
 				<widget source="key_red" render="Label" position="85*f,328*f" zPosition="2" size="140*f,30*f" \
 					valign="center" halign="center" font="Regular;22*f" transparent="1" />
 				<widget source="key_green" render="Label" position="245*f,328*f" zPosition="2" size="140*f,30*f" \
@@ -116,10 +117,10 @@ class YouTubeSearch(Screen, ConfigListScreen):
 				<widget source="key_yellow" render="Label" position="405*f,328*f" zPosition="2" size="140*f,30*f" \
 					valign="center" halign="center" font="Regular;22*f" transparent="1" />
 				<ePixmap position="565*f,335*f" size="35*f,25*f" pixmap="skin_default/buttons/key_menu.svg" \
-					transparent="1" alphatest="blend" />
+					transparent="1" alphatest="blend" scale="1" />
 				<widget name="HelpWindow" position="400*f,540*f" size="1,1" zPosition="5" \
 					pixmap="skin_default/buttons/vkey_icon.svg" transparent="1" alphatest="blend" />
-			</screen>"""
+			</screen>""")
 	elif screenwidth == 1280:
 		skin = """<screen position="center,150" size="630,370">
 				<ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/YouTube/YouTube_HD.png" \
@@ -170,13 +171,13 @@ class YouTubeSearch(Screen, ConfigListScreen):
 					</convert>
 				</widget>
 				<ePixmap position="43,507" size="53,38" pixmap="skin_default/buttons/key_text.png" \
-					transparent="1" alphatest="on" />
+					transparent="1" alphatest="on" scale="1" />
 				<ePixmap position="127,484" size="210,60" pixmap="skin_default/buttons/red.png" \
-					transparent="1" alphatest="on" />
+					transparent="1" alphatest="on" scale="1" />
 				<ePixmap position="367,484" size="210,60" pixmap="skin_default/buttons/green.png" \
-					transparent="1" alphatest="on" />
+					transparent="1" alphatest="on" scale="1" />
 				<ePixmap position="608,484" size="210,60" pixmap="skin_default/buttons/yellow.png" \
-					transparent="1" alphatest="on" />
+					transparent="1" alphatest="on" scale="1" />
 				<widget source="key_red" render="Label" position="127,485" zPosition="2" size="210,60" \
 					valign="center" halign="center" font="Regular;33" transparent="1" />
 				<widget source="key_green" render="Label" position="367,485" zPosition="2" size="210,60" \
@@ -184,7 +185,7 @@ class YouTubeSearch(Screen, ConfigListScreen):
 				<widget source="key_yellow" render="Label" position="608,485" zPosition="2" size="210,60" \
 					valign="center" halign="center" font="Regular;33" transparent="1" />
 				<ePixmap position="849,507" size="53,38" pixmap="skin_default/buttons/key_menu.png" \
-					transparent="1" alphatest="on" />
+					transparent="1" alphatest="on" scale="1" />
 				<widget name="HelpWindow" position="600,810" size="1,1" zPosition="5" \
 					pixmap="%s/vkey_icon.png" transparent="1" alphatest="on" />
 			</screen>""" % DEFAULT_BUTTONS
@@ -225,7 +226,6 @@ class YouTubeSearch(Screen, ConfigListScreen):
 
 	def __init__(self, session, cur_list):
 		Screen.__init__(self, session)
-		self.session = session
 		self.curList = cur_list
 		self.title = _('Search')
 		self['key_red'] = StaticText(_('Exit'))
@@ -245,10 +245,7 @@ class YouTubeSearch(Screen, ConfigListScreen):
 		self.setSearchEntry()
 		self['list'] = List([])
 		self.searchHistory = config.plugins.YouTube.searchHistoryDict[self.curList].value
-		search_list = [('', None)]
-		for entry in self.searchHistory:
-			search_list.append((entry, None))
-		self['list'].list = search_list
+		self['list'].list = self.historyList()
 		self.onLayoutFinish.append(self.moveHelpWindow)
 		self.onClose.append(self.searchValue.stopSuggestions)
 
@@ -256,6 +253,10 @@ class YouTubeSearch(Screen, ConfigListScreen):
 		helpwindowpos = self["HelpWindow"].getPosition()
 		self['config'].getCurrent()[1].help_window.instance.move(ePoint(helpwindowpos[0],
 				helpwindowpos[1]))
+
+	def historyList(self):
+		""" The empty first row searches the typed text, the history below """
+		return [('', None)] + [(entry, None) for entry in self.searchHistory]
 
 	def setSearchEntry(self):
 		self['config'].list = [(_('Search'), self.searchValue)]
@@ -281,8 +282,7 @@ class YouTubeSearch(Screen, ConfigListScreen):
 				if search_value in self.searchHistory:
 					self.searchHistory.remove(search_value)
 				self.searchHistory.insert(0, search_value)
-				if len(self.searchHistory) > 41:
-					self.searchHistory.pop()
+				del self.searchHistory[int(config.plugins.YouTube.searchHistorySize.value):]
 				config.plugins.YouTube.searchHistoryDict[self.curList].value = self.searchHistory
 				config.plugins.YouTube.searchHistoryDict[self.curList].save()
 			self.close(search_value)
@@ -320,7 +320,8 @@ class YouTubeSearch(Screen, ConfigListScreen):
 
 	def openMenu(self):  # pragma: no cover
 		self['config'].getCurrent()[1].help_window.instance.hide()
-		if self['list'].getCurrent()[0]:
+		# only a history entry can be deleted, not a suggestion
+		if self['list'].getCurrent()[0] in self.searchHistory:
 			title = _('What do you want to do?')
 			sellist = ((_('YouTube setup'), 'setup'),
 					(_('Delete this entry'), 'delete'),)
@@ -334,13 +335,10 @@ class YouTubeSearch(Screen, ConfigListScreen):
 			self['config'].getCurrent()[1].help_window.instance.show()
 		else:
 			if answer[1] == 'delete':
-				self.searchHistory.remove(self['list'].getCurrent()[0])
-				search_list = []
-				for entry in self.searchHistory:
-					search_list.append((entry, None))
-				if not search_list:
-					search_list = [('', None)]
-				self['list'].updateList(search_list)
+				current = self['list'].getCurrent()[0]
+				if current in self.searchHistory:
+					self.searchHistory.remove(current)
+				self['list'].updateList(self.historyList())
 				config.plugins.YouTube.searchHistoryDict[self.curList].value = self.searchHistory
 				config.plugins.YouTube.searchHistoryDict[self.curList].save()
 				self['config'].getCurrent()[1].help_window.instance.show()
@@ -357,11 +355,11 @@ class YouTubeSearch(Screen, ConfigListScreen):
 				text=self.searchValue.value)
 
 	def keyBoardCallback(self, name):
-		config = self['config'].getCurrent()[1]
-		config.help_window.instance.show()
+		search_entry = self['config'].getCurrent()[1]
+		search_entry.help_window.instance.show()
 		if name:
 			self.searchValue.value = name
-			config.getSuggestions()
+			search_entry.getSuggestions()
 
 
 class GoogleSuggestionsConfigText(ConfigText):
@@ -369,6 +367,7 @@ class GoogleSuggestionsConfigText(ConfigText):
 		ConfigText.__init__(self, default, fixed_size=False, visible_width=False)
 		self.updateSuggestions = update_suggestions
 		self.use_suggestions = False
+		self.closed = False
 
 		gl = config.plugins.YouTube.searchRegion.value
 		hl = config.plugins.YouTube.searchLanguage.value
@@ -376,37 +375,58 @@ class GoogleSuggestionsConfigText(ConfigText):
 				gl and '&gl=%s' % gl,
 				hl and '&hl=%s' % hl)
 
-	def getGoogleSuggestions(self):
-		suggestions_list = None
+	def fetchSuggestions(self, query_value):
+		""" List entries of the suggestions for query_value, runs in a thread """
 		suggestions = [('', None)]
-		query_value = self.value
 		try:
 			response = compat_urlopen(self.url + compat_quote(query_value), timeout=3)
-			content_type = response.headers.get('Content-Type', '')
+			try:
+				content_type = response.headers.get('Content-Type', '')
+				data = response.read()
+			finally:
+				response.close()
 			if 'charset=' in content_type:
 				charset = content_type.split('charset=', 1)[1]
 			else:
 				charset = 'ISO-8859-1'
-			suggestions_list = loads(response.read().decode(charset).encode('utf-8'))
-			response.close()
+			for s in loads(data.decode(charset))[1]:
+				if s:
+					if not isinstance(s, str):  # python 2: utf-8 str as the rest of the GUI
+						s = s.encode('utf-8')
+					suggestions.append((s, None))
 		except Exception as e:
 			print('[YouTubeSearch] Error in get suggestions from google', e)
-		if self.use_suggestions:
-			if suggestions_list:
-				suggestions.extend([(str(s), None) for s in suggestions_list[1] if s])
+		return suggestions
+
+	def getGoogleSuggestions(self):
+		try:
+			while self.use_suggestions:
+				query_value = self.value
+				suggestions = self.fetchSuggestions(query_value)
+				if not self.use_suggestions:
+					break
+				# enigma2 is not thread safe: the list is changed in the main thread
+				reactor.callFromThread(self.showSuggestions, suggestions)
+				if query_value == self.value:
+					break
+		finally:
+			self.use_suggestions = False
+
+	def showSuggestions(self, suggestions):
+		if not self.closed:
 			self.updateSuggestions(suggestions)
-			if query_value != self.value:
-				self.getGoogleSuggestions()
-			else:
-				self.use_suggestions = False
 
 	def getSuggestions(self):
 		if self.value and not self.use_suggestions:
 			self.use_suggestions = True
-			Thread(target=self.getGoogleSuggestions).start()
+			self.closed = False
+			t = Thread(target=self.getGoogleSuggestions)
+			t.daemon = True
+			t.start()
 
 	def stopSuggestions(self):
 		self.use_suggestions = False
+		self.closed = True
 
 	def handleKey(self, key, callback=None):
 		if callback:

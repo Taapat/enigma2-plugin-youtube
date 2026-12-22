@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Taapat/Rob\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-03-13 20:19+0200\n"
+"POT-Creation-Date: 2026-12-20 14:12+0100\n"
 "PO-Revision-Date: 2019-09-16 14:28+0200\n"
 "Last-Translator: Frenske <voorzitter@openpli.org>\n"
 "Language-Team: LL@li.org\n"
@@ -12,6 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 2.2.3\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #, python-format
 msgid "  (%d-%d of %d)"
@@ -27,8 +28,27 @@ msgstr "gezien"
 msgid "%.1fMB"
 msgstr ""
 
+#, python-format
+msgid "%s audio"
+msgstr ""
+
 msgid "Active video downloads"
 msgstr "Actieve videodownloads"
+
+msgid "Add channel to favorites"
+msgstr "Kanaal toevoegen aan favorieten"
+
+msgid "Add live stream to bouquet"
+msgstr ""
+
+msgid "Added to favorites!"
+msgstr "Toegevoegd aan favorieten!"
+
+msgid "Added to the YouTube bouquet!"
+msgstr ""
+
+msgid "Age gate content player response not found!"
+msgstr ""
 
 msgid "All"
 msgstr "Alle"
@@ -38,6 +58,12 @@ msgstr ""
 
 msgid "Ask user"
 msgstr "Vraag gebruiker"
+
+msgid "Audio track:"
+msgstr ""
+
+msgid "Automatic"
+msgstr ""
 
 msgid "By activity"
 msgstr ""
@@ -58,6 +84,9 @@ msgstr "Kies wat u wilt doen"
 msgid "Close YouTube"
 msgstr "Sluit YouTube af"
 
+msgid "Container of the merged video file. MKV and MP4 can be played on PC, TV and phone, TS is the receiver recording format."
+msgstr "Container van het samengevoegde videobestand. MKV en MP4 spelen af op pc, tv en telefoon, TS is het opnameformaat van de ontvanger."
+
 msgid "Created date"
 msgstr "Gemaakt op"
 
@@ -73,17 +102,19 @@ msgstr "Disliked!"
 msgid "Download directory:"
 msgstr "Locatie t.b.v. gedownloade files"
 
-msgid "Download feed entries. Please wait..."
-msgstr "Bezig feeds te downloaden. Even wachten..."
-
-msgid "Download search results. Please wait..."
-msgstr "Bezig zoekresultaten te downloaden. Even wachten..."
-
 msgid "Download video"
 msgstr "Download video"
 
 msgid "Downloading"
 msgstr "Bezig met downloaden"
+
+#, fuzzy
+msgid "Downloading feed entries. Please wait..."
+msgstr "Bezig feeds te downloaden. Even wachten..."
+
+#, fuzzy
+msgid "Downloading search results. Please wait..."
+msgstr "Bezig zoekresultaten te downloaden. Even wachten..."
 
 msgid "Duration: "
 msgstr "Duur:"
@@ -100,7 +131,8 @@ msgstr "Sluit af"
 msgid "Exteplayer"
 msgstr ""
 
-msgid "Extract video url. Please wait..."
+#, fuzzy
+msgid "Extracting video url. Please wait..."
 msgstr "Bezig video-url te extraheren. Even wachten..."
 
 msgid ""
@@ -108,10 +140,13 @@ msgid ""
 "FFmpeg will be installed if necessary."
 msgstr "Indien geactiveerd, dan zal FFmpeg worden gebruikt om gedownloade DASH video- en audiobestanden samen te voegen. Indien noodzakelijk, dan zal FFmpeg geïnstalleerd worden."
 
-#, python-format
+msgid "Favorite channels"
+msgstr "Favoriete kanalen"
+
+#, fuzzy, python-format
 msgid ""
 "Go to %s\n"
-"And enter the code %s"
+"and enter the code %s"
 msgstr ""
 "Ga naar %s\n"
 "En voer de code in %s"
@@ -122,10 +157,14 @@ msgstr ""
 msgid "HD videos"
 msgstr "HD video's"
 
+#, fuzzy
 msgid ""
 "How many search results will be returned.\n"
-"If greater value then longer time will be needed for thumbnail download."
+"A higher value needs more time to download the thumbnails."
 msgstr "Met deze optie geeft u aan hoeveel zoekresultaten u wenst. Hoe groter het aantal, des te langer het duurt voordat alle voorbeelden geladen zijn."
+
+msgid "How many searches are kept in the history."
+msgstr "Hoeveel zoekopdrachten in de geschiedenis worden bewaard."
 
 msgid "I dislike this"
 msgstr "Ik vind dit niet leuk"
@@ -135,6 +174,11 @@ msgstr "Ik vind dit leuk"
 
 msgid "Info"
 msgstr "Info"
+
+msgid ""
+"Jump over sponsor, self promotion and subscribe reminder parts of a video, as marked by the SponsorBlock community (sponsor.ajay.app).\n"
+"Only the first characters of a hash of the video id are sent there."
+msgstr ""
 
 msgid "Keyboard"
 msgstr "Toetsenbord"
@@ -149,9 +193,10 @@ msgstr "Geliked!"
 msgid "Live broadcast"
 msgstr "Zoek live-uitzendingen"
 
+#, fuzzy
 msgid ""
-"Log in to your YouTube account when plugin starts.\n"
-"This needs to approve in the Google home page!"
+"Log in to your YouTube account when the plugin starts.\n"
+"This needs to be approved on the Google home page!"
 msgstr "Indien geactiveerd, dan logt u in op uw YouTube account zodra het afspelen start. Dat hier authenticatie van Google voor noodzakelijk is spreekt voor zich!"
 
 msgid "Login on startup:"
@@ -166,6 +211,9 @@ msgstr ""
 msgid "Merge downloaded files:"
 msgstr "Voeg gedownloade bestanden samen"
 
+msgid "Merged file format:"
+msgstr "Formaat samengevoegd bestand:"
+
 msgid "Moderate"
 msgstr "Gematigd"
 
@@ -175,11 +223,12 @@ msgstr "Meest bekeken"
 msgid "Movies"
 msgstr "Films"
 
-msgid "My Subscriptions"
-msgstr "Mijn inschrijvingen"
-
 msgid "My feeds"
 msgstr "Mijn feeds"
+
+#, fuzzy
+msgid "My subscriptions"
+msgstr "Mijn inschrijvingen"
 
 #, fuzzy, python-format
 msgid "Next %s entry"
@@ -189,6 +238,9 @@ msgstr[1] "Volgende %s resultaten"
 
 msgid "No"
 msgstr "Nee"
+
+msgid "No supported formats found in video info!"
+msgstr ""
 
 msgid "No, but play video again"
 msgstr "Nee, maar speel video opnieuw"
@@ -203,8 +255,11 @@ msgid "Order in which search results will be displayed."
 msgstr "Met deze optie stelt u de volgorde in waarin zoekresultaten worden getoond."
 
 #, fuzzy
-msgid "Order in which subscriptions results will be displayed."
+msgid "Order in which subscriptions will be displayed."
 msgstr "Met deze optie stelt u de volgorde in waarin zoekresultaten worden getoond."
+
+msgid "Original"
+msgstr ""
 
 msgid "Play next"
 msgstr "Speel volgende"
@@ -220,6 +275,9 @@ msgstr "Speel vorige video"
 
 msgid "Play video again"
 msgstr "Speel video opnieuw"
+
+msgid "Player response not found!"
+msgstr ""
 
 msgid "Playlists"
 msgstr "Afspeellijst "
@@ -257,8 +315,14 @@ msgstr "Recent"
 msgid "Relevance"
 msgstr "Overeenkomst"
 
+msgid "Remove channel from favorites"
+msgstr "Kanaal verwijderen uit favorieten"
+
 msgid "Remove my rating"
 msgstr "Verwijder mijn waardering"
+
+msgid "Removed from favorites!"
+msgstr "Verwijderd uit favorieten!"
 
 msgid "Repeat"
 msgstr "Herhaal"
@@ -278,7 +342,8 @@ msgstr "Ga terug naar de lijst"
 msgid "Save search result:"
 msgstr "Zoekresultaten opslaan"
 
-msgid "Save your search result in the history, when search completed."
+#, fuzzy
+msgid "Save your search in the history when the search is completed."
 msgstr "Indien geactiveerd, dan worden de resultaten aan het eind van deze slag opgeslagen in de geschiedenis."
 
 msgid "Search"
@@ -289,6 +354,13 @@ msgstr "Zoek kanalen"
 
 msgid "Search for similar"
 msgstr "Zoek soortgelijke"
+
+msgid "Search history size:"
+msgstr "Grootte zoekgeschiedenis:"
+
+#, fuzzy
+msgid "Search language"
+msgstr "In welke taal wilt u zoeken"
 
 msgid "Search language:"
 msgstr "In welke taal wilt u zoeken"
@@ -308,12 +380,23 @@ msgstr "Max. aantal zoekresultaten"
 msgid "Search videos"
 msgstr "Zoek video's"
 
+msgid "Shorts only"
+msgstr "Alleen Shorts"
+
+#, python-format
+msgid "Show: %s"
+msgstr "Toon: %s"
+
 msgid "Shows"
 msgstr "voorstellingen"
 
+msgid "Skip sponsor segments:"
+msgstr ""
+
+#, fuzzy
 msgid ""
-"Sorry, download directory not exist!\n"
-"Please specify in the settings existing directory."
+"Sorry, the download directory does not exist!\n"
+"Please specify an existing directory in the settings."
 msgstr ""
 "Sorry, downloadmap bestaat niett!\n"
 "Geef deze aan in de instellingen."
@@ -333,15 +416,16 @@ msgstr "Sorteer zoekresultaten op"
 msgid "Sort subscriptions:"
 msgstr "Mijn inschrijvingen"
 
-msgid ""
-"Specify or you want to use DASH MP4 format streams if available.\n"
-"This requires playing two streams together and may cause problems for some receivers."
-msgstr ""
-
-msgid "Specify the directory where save downloaded video files."
+#, fuzzy
+msgid "Specify the directory where downloaded video files are saved."
 msgstr "Met deze optie geeft u aan waar de gedownloade video's opgeslagen moeten worden."
 
 msgid "Specify the player which will be used for YouTube media playback."
+msgstr ""
+
+msgid ""
+"Specify whether you want to use DASH MP4 format streams if available.\n"
+"This requires playing two streams together and may cause problems for some receivers."
 msgstr ""
 
 msgid "Stop playing this movie?"
@@ -350,22 +434,31 @@ msgstr "Stoppen met afspelen?"
 msgid "Subscribe"
 msgstr "Inschrijven"
 
-msgid "Subscribe this video channel"
+#, fuzzy
+msgid "Subscribe to this video channel"
 msgstr "Schrijf in op dit videokanaal"
 
 msgid "Subscribed!"
 msgstr "Ingeschreven!"
 
 msgid ""
-"There was an error in creating entry list!\n"
+"There are no favorite channels yet.\n"
+"Use the menu button in a video or channel list to add a channel."
+msgstr ""
+"Er zijn nog geen favoriete kanalen.\n"
+"Gebruik de menuknop in een video- of kanalenlijst om een kanaal toe te voegen."
+
+#, fuzzy
+msgid ""
+"There was an error in creating the entry list!\n"
 "Maybe try other feeds..."
 msgstr ""
 "Er is een fout opgetreden bij het aanmaken van de lijst!\n"
 "Probeer eens een andere feed..."
 
-#, python-format
+#, fuzzy, python-format
 msgid ""
-"There was an error in extract video url:\n"
+"There was an error in extracting the video url:\n"
 "%s\n"
 "Video Id %s"
 msgstr ""
@@ -376,8 +469,17 @@ msgstr ""
 msgid "There was an error!"
 msgstr "Er is een fout opgetreden!"
 
+msgid "This live stream is already in the bouquet."
+msgstr ""
+
 msgid "Title"
 msgstr "Titel"
+
+#, fuzzy
+msgid ""
+"To log in, open the Google home page in a web browser and enter the code!\n"
+"Do you have Internet access on another device now, so that we can continue?"
+msgstr "Om de authenticatie uit te voeren moet u in een webbrowser de Google homepage geopend hebben en de code ingeven. Heeft u op dit moment internettoegang op een ander apparaat zodat we door kunnen gaan?"
 
 msgid ""
 "To merge downloaded files FFmpeg will be installed.\n"
@@ -388,15 +490,11 @@ msgstr ""
 "FFmpeg kan echter veel ruimte innemen!\n"
 "Wilt u toch doorgaan?"
 
-msgid ""
-"To perform authentication will need in a web browser open Google home page, and enter the code!\n"
-"Do you currently have Internet access on the other device and we can continue?"
-msgstr "Om de authenticatie uit te voeren moet u in een webbrowser de Google homepage geopend hebben en de code ingeven. Heeft u op dit moment internettoegang op een ander apparaat zodat we door kunnen gaan?"
-
 msgid "Top rated"
 msgstr "Hoogste waarderingen"
 
-msgid "Try to exclude all restricted content from the search result."
+#, fuzzy
+msgid "Try to exclude all restricted content from the search results."
 msgstr "Met deze optie zal geprobeerd worden om vertrouwelijke informatie te verbergen in de zoekresultaten."
 
 msgid "Unsubscribe"
@@ -404,6 +502,9 @@ msgstr "Uitschrijven"
 
 msgid "Unsubscribed!"
 msgstr "Uitgeschreven!"
+
+msgid "Upcoming live broadcast"
+msgstr "Geplande live-uitzending"
 
 msgid "Uploads"
 msgstr "Uploads"
@@ -417,8 +518,17 @@ msgstr ""
 msgid "Video download started!"
 msgstr "Videodownload gestart!"
 
+msgid "Video url not found!"
+msgstr ""
+
+msgid "Videos and Shorts"
+msgstr "Video's en Shorts"
+
 msgid "Videos from this video channel"
 msgstr "Video's van dit videokanaal"
+
+msgid "Videos only"
+msgstr "Alleen video's"
 
 msgid "View count"
 msgstr "Aantal keren gezien"
@@ -426,27 +536,38 @@ msgstr "Aantal keren gezien"
 msgid "Watch YouTube videos"
 msgstr "Bekijk YouTube video's"
 
+msgid "Webpage not found!"
+msgstr ""
+
 msgid "What do you want to do?"
 msgstr "Wat wilt u doen?"
 
-msgid ""
-"What maximum resolution used when playing video, if available.\n"
-"If you have a slow Internet connection, you can use a lower resolution."
-msgstr ""
-"Met deze optie geeft u de maximale resolutie aan voor het afspelen van video, indien beschikbaar.\n"
-"Indien u niet beschikt over snel internet kies dan een lagere resolutie."
-
-msgid "What to do when stop playback in videoplayer."
+#, fuzzy
+msgid "What to do when playback is stopped in the video player."
 msgstr "Met deze optie geeft u aan wat er moet gebeuren bij het stoppen van de weergave."
 
 msgid "What to do when the video ends."
 msgstr "Met deze optie geeft u aan wat er moet gebeuren aan het eind van de weergave."
 
-msgid "When playback stop:"
+#, fuzzy
+msgid "When playback stops:"
 msgstr "Als de weergave is gestopt ..."
 
 msgid "When video ends:"
 msgstr "Indien de video afgelopen is ..."
+
+msgid ""
+"Which audio track to play when a video has several.\n"
+"Original is the language the video was made in, search language also takes a dubbed track in that language."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"Which maximum resolution is used when playing a video, if available.\n"
+"If you have a slow Internet connection, you can use a lower resolution."
+msgstr ""
+"Met deze optie geeft u de maximale resolutie aan voor het afspelen van video, indien beschikbaar.\n"
+"Indien u niet beschikt over snel internet kies dan een lagere resolutie."
 
 msgid "Yes"
 msgstr "Ja"
@@ -456,7 +577,7 @@ msgid "Yes, and return to list"
 msgstr "Ga terug naar de lijst"
 
 msgid "Yes, but play next video"
-msgstr "Ja, maar speel de vorige video af"
+msgstr "Ja, maar speel de volgende video af"
 
 msgid "Yes, but play previous video"
 msgstr "Ja, maar speel de vorige video af"
@@ -466,8 +587,9 @@ msgid ""
 "Do you want to do it again to update access data?"
 msgstr "U heeft al toestemming gegeven aan deze plugin om uw YouTube-account te benaderen. Wilt u dat opnieuw doen om uw toegangsdata te updaten?"
 
+#, fuzzy
 msgid ""
-"You have disabled downloaded file merge.\n"
+"You have disabled the merge of downloaded files.\n"
 "Installed FFmpeg is no longer necessary.\n"
 "Do you want to remove FFmpeg?"
 msgstr ""
@@ -483,25 +605,3 @@ msgstr "YouTube instellingen"
 
 msgid "YouTube starting. Please wait..."
 msgstr "YouTube is aan het starten. Even wachten..."
-
-msgid "Favorite channels"
-msgstr "Favoriete kanalen"
-
-msgid ""
-"There are no favorite channels yet.\n"
-"Use the menu button in a video or channel list to add a channel."
-msgstr ""
-"Er zijn nog geen favoriete kanalen.\n"
-"Gebruik de menuknop in een video- of kanalenlijst om een kanaal toe te voegen."
-
-msgid "Add channel to favorites"
-msgstr "Kanaal toevoegen aan favorieten"
-
-msgid "Remove channel from favorites"
-msgstr "Kanaal verwijderen uit favorieten"
-
-msgid "Added to favorites!"
-msgstr "Toegevoegd aan favorieten!"
-
-msgid "Removed from favorites!"
-msgstr "Verwijderd uit favorieten!"

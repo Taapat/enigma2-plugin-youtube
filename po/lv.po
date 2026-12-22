@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tuxbox-enigma 0.0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-03-13 20:19+0200\n"
+"POT-Creation-Date: 2026-12-20 14:12+0100\n"
 "PO-Revision-Date: 2015-06-25 00:44+0300\n"
 "Last-Translator: Tapat <taapat@gmail.com>\n"
 "Language-Team: Taapat <taapat@gmail.com>\n"
@@ -28,8 +28,27 @@ msgstr " skatījumi"
 msgid "%.1fMB"
 msgstr "%.1fMB"
 
+#, python-format
+msgid "%s audio"
+msgstr ""
+
 msgid "Active video downloads"
 msgstr "Aktīvās video lejupielādes"
+
+msgid "Add channel to favorites"
+msgstr "Pievienot kanālu izlasei"
+
+msgid "Add live stream to bouquet"
+msgstr ""
+
+msgid "Added to favorites!"
+msgstr "Pievienots izlasei!"
+
+msgid "Added to the YouTube bouquet!"
+msgstr ""
+
+msgid "Age gate content player response not found!"
+msgstr ""
 
 msgid "All"
 msgstr "Visas"
@@ -39,6 +58,12 @@ msgstr "Alfabētiski"
 
 msgid "Ask user"
 msgstr "Jautāt"
+
+msgid "Audio track:"
+msgstr ""
+
+msgid "Automatic"
+msgstr ""
 
 msgid "By activity"
 msgstr "Pēc aktivitātes"
@@ -58,6 +83,9 @@ msgstr "Izvēlieties ko vēlaties darīt"
 msgid "Close YouTube"
 msgstr "Aizvērt YouTube"
 
+msgid "Container of the merged video file. MKV and MP4 can be played on PC, TV and phone, TS is the receiver recording format."
+msgstr "Apvienotā video faila konteiners. MKV un MP4 var atskaņot datorā, televizorā un tālrunī, TS ir uztvērēja ierakstu formāts."
+
 msgid "Created date"
 msgstr "Izveidošanas datuma"
 
@@ -73,17 +101,19 @@ msgstr "Atzīmēts, ka nepatīk!"
 msgid "Download directory:"
 msgstr "Lejupielādes mape:"
 
-msgid "Download feed entries. Please wait..."
-msgstr "Lejuplādē barotnes. Lūdzu uzgaidiet..."
-
-msgid "Download search results. Please wait..."
-msgstr "Lejuplādē meklēšanas rezultātus. Lūdzu uzgaidiet..."
-
 msgid "Download video"
 msgstr "Lejuplādēt video"
 
 msgid "Downloading"
 msgstr "Lejuplādē"
+
+#, fuzzy
+msgid "Downloading feed entries. Please wait..."
+msgstr "Lejuplādē barotnes. Lūdzu uzgaidiet..."
+
+#, fuzzy
+msgid "Downloading search results. Please wait..."
+msgstr "Lejuplādē meklēšanas rezultātus. Lūdzu uzgaidiet..."
 
 msgid "Duration: "
 msgstr "Ilgums: "
@@ -100,7 +130,8 @@ msgstr "Iziet"
 msgid "Exteplayer"
 msgstr "Exteplayer"
 
-msgid "Extract video url. Please wait..."
+#, fuzzy
+msgid "Extracting video url. Please wait..."
 msgstr "Meklē video saiti. Lūdzu uzgaidiet..."
 
 msgid ""
@@ -110,10 +141,13 @@ msgstr ""
 "Tiks lietots FFmpeg lai apvienotu lejupielādētos DASH video and audio failus.\n"
 "Ja nepieciešams, FFmpeg tiks uzstādīts."
 
-#, python-format
+msgid "Favorite channels"
+msgstr "Izlases kanāli"
+
+#, fuzzy, python-format
 msgid ""
 "Go to %s\n"
-"And enter the code %s"
+"and enter the code %s"
 msgstr ""
 "Ejiet uz %s\n"
 "Un ievadiet kodu %s"
@@ -124,12 +158,16 @@ msgstr "Gstplayer"
 msgid "HD videos"
 msgstr "HD video"
 
+#, fuzzy
 msgid ""
 "How many search results will be returned.\n"
-"If greater value then longer time will be needed for thumbnail download."
+"A higher value needs more time to download the thumbnails."
 msgstr ""
 "Cik daudz meklēšanas rezultātu tiks parādīti.\n"
 "Jo lielāks skaits, jo ilgāks laiks būs nepieciešmas sīkattēlu lejuplādēšanai."
+
+msgid "How many searches are kept in the history."
+msgstr "Cik meklējumu tiek saglabāts vēsturē."
 
 msgid "I dislike this"
 msgstr "Man nepatīk"
@@ -139,6 +177,11 @@ msgstr "Man patīk"
 
 msgid "Info"
 msgstr "Informācija"
+
+msgid ""
+"Jump over sponsor, self promotion and subscribe reminder parts of a video, as marked by the SponsorBlock community (sponsor.ajay.app).\n"
+"Only the first characters of a hash of the video id are sent there."
+msgstr ""
 
 msgid "Keyboard"
 msgstr "Tastatūra"
@@ -152,9 +195,10 @@ msgstr "Atzīmēts, ka patīk!"
 msgid "Live broadcast"
 msgstr "Tiešraide"
 
+#, fuzzy
 msgid ""
-"Log in to your YouTube account when plugin starts.\n"
-"This needs to approve in the Google home page!"
+"Log in to your YouTube account when the plugin starts.\n"
+"This needs to be approved on the Google home page!"
 msgstr ""
 "Startējot sprudni ielogoties jūsu YouTube kontā.\n"
 "Tam nepieciešams apstiprinājums Google mājas lapā!"
@@ -163,13 +207,16 @@ msgid "Login on startup:"
 msgstr "Startējot ielogoties:"
 
 msgid "Maximum video resolution:"
-msgstr "Мaksimālā video izšķirtspēja:"
+msgstr "Maksimālā video izšķirtspēja:"
 
 msgid "Media player:"
 msgstr "Media atskaņotājs:"
 
 msgid "Merge downloaded files:"
 msgstr "Apvienot lejupielādētos failus:"
+
+msgid "Merged file format:"
+msgstr "Apvienotā faila formāts:"
 
 msgid "Moderate"
 msgstr "Mēreni"
@@ -180,11 +227,12 @@ msgstr "Skatītākie"
 msgid "Movies"
 msgstr "Filmas"
 
-msgid "My Subscriptions"
-msgstr "Mani abonementi"
-
 msgid "My feeds"
 msgstr "Manas saites"
+
+#, fuzzy
+msgid "My subscriptions"
+msgstr "Mani abonementi"
 
 #, python-format
 msgid "Next %s entry"
@@ -195,6 +243,9 @@ msgstr[2] "Nākošie %s ieraksti"
 
 msgid "No"
 msgstr "Nē"
+
+msgid "No supported formats found in video info!"
+msgstr ""
 
 msgid "No, but play video again"
 msgstr "Nē, atskaņot video vēlreiz"
@@ -208,8 +259,12 @@ msgstr "Atvērt"
 msgid "Order in which search results will be displayed."
 msgstr "Kārtība, kādā tiks attēloti meklēšanas rezultāti."
 
-msgid "Order in which subscriptions results will be displayed."
+#, fuzzy
+msgid "Order in which subscriptions will be displayed."
 msgstr "Kārtība, kādā tiks attēlots abonementu saraksts."
+
+msgid "Original"
+msgstr ""
 
 msgid "Play next"
 msgstr "Atskaņot nākošo"
@@ -225,6 +280,9 @@ msgstr "Atskaņot iepriekšējo video"
 
 msgid "Play video again"
 msgstr "Atskaņot video vēlreiz"
+
+msgid "Player response not found!"
+msgstr ""
 
 msgid "Playlists"
 msgstr "Atskaņošanas saraksti"
@@ -263,8 +321,14 @@ msgstr "Jaunākie"
 msgid "Relevance"
 msgstr "Atbilstības"
 
+msgid "Remove channel from favorites"
+msgstr "Noņemt kanālu no izlases"
+
 msgid "Remove my rating"
 msgstr "Dzēst manu vērtējumu"
+
+msgid "Removed from favorites!"
+msgstr "Noņemts no izlases!"
 
 msgid "Repeat"
 msgstr "Atkārtot"
@@ -284,7 +348,8 @@ msgstr "Atgriesties sarakstā"
 msgid "Save search result:"
 msgstr "Saglabāt meklēšnas rezultātu:"
 
-msgid "Save your search result in the history, when search completed."
+#, fuzzy
+msgid "Save your search in the history when the search is completed."
 msgstr "Saglabāt jūsu meklēšanas rezultātu vēsturē, kad meklēšana pabeigta."
 
 msgid "Search"
@@ -295,6 +360,13 @@ msgstr "Meklēt kanālus"
 
 msgid "Search for similar"
 msgstr "Meklēt līdzīgu"
+
+msgid "Search history size:"
+msgstr "Meklēšanas vēstures lielums:"
+
+#, fuzzy
+msgid "Search language"
+msgstr "Meklēšnas valoda:"
 
 msgid "Search language:"
 msgstr "Meklēšnas valoda:"
@@ -314,12 +386,23 @@ msgstr "Meklēšnas rezultāti:"
 msgid "Search videos"
 msgstr "Meklēt video"
 
+msgid "Shorts only"
+msgstr "Tikai Shorts"
+
+#, python-format
+msgid "Show: %s"
+msgstr "Rādīt: %s"
+
 msgid "Shows"
 msgstr "Pārraides"
 
+msgid "Skip sponsor segments:"
+msgstr ""
+
+#, fuzzy
 msgid ""
-"Sorry, download directory not exist!\n"
-"Please specify in the settings existing directory."
+"Sorry, the download directory does not exist!\n"
+"Please specify an existing directory in the settings."
 msgstr ""
 "Atvainojiet, lejupielādes direktorija neeksistē!\n"
 "Lūdzu norādiet uzstādījumos eksistējošu direktoriju."
@@ -338,18 +421,20 @@ msgstr "Kārtot meklēšnas rezultātus pēc:"
 msgid "Sort subscriptions:"
 msgstr "Kārtot abonementus:"
 
-msgid ""
-"Specify or you want to use DASH MP4 format streams if available.\n"
-"This requires playing two streams together and may cause problems for some receivers."
-msgstr ""
-"Norādiet vai vēlaties izmantot DASH MP4 formātu ja tāds pieejams.\n"
-"Lai to izmantotu ir jāatskaņo divas straumes paralēli un dažos uztvērējos tas var nestrādāt."
-
-msgid "Specify the directory where save downloaded video files."
+#, fuzzy
+msgid "Specify the directory where downloaded video files are saved."
 msgstr "Norādiet mapi kurā saglabāt lejupielādētos video failus."
 
 msgid "Specify the player which will be used for YouTube media playback."
 msgstr "Norādiet atskaņotāju kuru izmantot YouTube media atskaņošanai."
+
+#, fuzzy
+msgid ""
+"Specify whether you want to use DASH MP4 format streams if available.\n"
+"This requires playing two streams together and may cause problems for some receivers."
+msgstr ""
+"Norādiet vai vēlaties izmantot DASH MP4 formātu ja tāds pieejams.\n"
+"Lai to izmantotu ir jāatskaņo divas straumes paralēli un dažos uztvērējos tas var nestrādāt."
 
 msgid "Stop playing this movie?"
 msgstr "Apturēt atskaņot šo filmu?"
@@ -357,22 +442,31 @@ msgstr "Apturēt atskaņot šo filmu?"
 msgid "Subscribe"
 msgstr "Abonēt"
 
-msgid "Subscribe this video channel"
+#, fuzzy
+msgid "Subscribe to this video channel"
 msgstr "Abonēt šī video kanālu"
 
 msgid "Subscribed!"
 msgstr "Abonēts!"
 
 msgid ""
-"There was an error in creating entry list!\n"
+"There are no favorite channels yet.\n"
+"Use the menu button in a video or channel list to add a channel."
+msgstr ""
+"Izlases kanālu vēl nav.\n"
+"Lai pievienotu kanālu, video vai kanālu sarakstā izmantojiet pogu Izvēlne."
+
+#, fuzzy
+msgid ""
+"There was an error in creating the entry list!\n"
 "Maybe try other feeds..."
 msgstr ""
 "Kļūda izveidojot barotņu sarakstu!\n"
 "Varbūt pamēģiniet citas saites..."
 
-#, python-format
+#, fuzzy, python-format
 msgid ""
-"There was an error in extract video url:\n"
+"There was an error in extracting the video url:\n"
 "%s\n"
 "Video Id %s"
 msgstr ""
@@ -383,8 +477,19 @@ msgstr ""
 msgid "There was an error!"
 msgstr "Atvainojiet, ir notikusi kļūda!"
 
+msgid "This live stream is already in the bouquet."
+msgstr ""
+
 msgid "Title"
 msgstr "Nosaukuma"
+
+#, fuzzy
+msgid ""
+"To log in, open the Google home page in a web browser and enter the code!\n"
+"Do you have Internet access on another device now, so that we can continue?"
+msgstr ""
+"Lai veiktu autentifikāciju vajag web pārlūkā atvērt Google mājas lapu un ievadīt kodu!\n"
+"Vai jums pašreiz ir pieeja inernetam citā ierīcē, un varam turpināt?"
 
 msgid ""
 "To merge downloaded files FFmpeg will be installed.\n"
@@ -395,17 +500,11 @@ msgstr ""
 "FFmpeg aizņem ļoti daudz vietas!\n"
 "Vai vēlaties turpināt?"
 
-msgid ""
-"To perform authentication will need in a web browser open Google home page, and enter the code!\n"
-"Do you currently have Internet access on the other device and we can continue?"
-msgstr ""
-"Lai veiktu autentifikāciju vajag web pārlūkā atvērt Google mājas lapu un ievadīt kodu!\n"
-"Vai jums pašreiz ir pieeja inernetam citā ierīcē, un varam turpināt?"
-
 msgid "Top rated"
 msgstr "Novērtētākie"
 
-msgid "Try to exclude all restricted content from the search result."
+#, fuzzy
+msgid "Try to exclude all restricted content from the search results."
 msgstr "Mēģinās izslēgt visu ierobežotu saturu no meklēšanas rezultātiem."
 
 msgid "Unsubscribe"
@@ -413,6 +512,9 @@ msgstr "Anulēt abonementu"
 
 msgid "Unsubscribed!"
 msgstr "Abonements anulēts!"
+
+msgid "Upcoming live broadcast"
+msgstr "Plānota tiešraide"
 
 msgid "Uploads"
 msgstr "Augšupielādētie"
@@ -426,8 +528,17 @@ msgstr "Izmantot DASH MP4 formātu:"
 msgid "Video download started!"
 msgstr "Video lejupielāde uzsākta!"
 
+msgid "Video url not found!"
+msgstr ""
+
+msgid "Videos and Shorts"
+msgstr "Video un Shorts"
+
 msgid "Videos from this video channel"
 msgstr "Citi video no šī video kanāla"
+
+msgid "Videos only"
+msgstr "Tikai video"
 
 msgid "View count"
 msgstr "Skatījumiem"
@@ -435,27 +546,38 @@ msgstr "Skatījumiem"
 msgid "Watch YouTube videos"
 msgstr "Atskaņo YouTube video"
 
+msgid "Webpage not found!"
+msgstr ""
+
 msgid "What do you want to do?"
 msgstr "Ko vēlaties darīt?"
 
-msgid ""
-"What maximum resolution used when playing video, if available.\n"
-"If you have a slow Internet connection, you can use a lower resolution."
-msgstr ""
-"Kādu maksimālo izšķirtspēju lietot atskaņojot video, ja tāda ir pieejama.\n"
-"Ja jums ir lēns interneta pieslēgums, varat lietot mazāku izšķirtspēju."
-
-msgid "What to do when stop playback in videoplayer."
+#, fuzzy
+msgid "What to do when playback is stopped in the video player."
 msgstr "Ko darīt kad apstādiniet atskaņošanu."
 
 msgid "What to do when the video ends."
 msgstr "Ko darīt kad video beidzas."
 
-msgid "When playback stop:"
+#, fuzzy
+msgid "When playback stops:"
 msgstr "Kad apstādina atskaņošanu:"
 
 msgid "When video ends:"
 msgstr "Kad video beidzas:"
+
+msgid ""
+"Which audio track to play when a video has several.\n"
+"Original is the language the video was made in, search language also takes a dubbed track in that language."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"Which maximum resolution is used when playing a video, if available.\n"
+"If you have a slow Internet connection, you can use a lower resolution."
+msgstr ""
+"Kādu maksimālo izšķirtspēju lietot atskaņojot video, ja tāda ir pieejama.\n"
+"Ja jums ir lēns interneta pieslēgums, varat lietot mazāku izšķirtspēju."
 
 msgid "Yes"
 msgstr "Jā"
@@ -476,8 +598,9 @@ msgstr ""
 "Jūs jau esat autorizējis pieeju šim sprudnim jūsu YouTube kontam.\n"
 "Vai vēlaties darīt to vēlreiz, lai atjaunotu pieejas datus?"
 
+#, fuzzy
 msgid ""
-"You have disabled downloaded file merge.\n"
+"You have disabled the merge of downloaded files.\n"
 "Installed FFmpeg is no longer necessary.\n"
 "Do you want to remove FFmpeg?"
 msgstr ""
@@ -493,25 +616,3 @@ msgstr "YouTube iestatījumi"
 
 msgid "YouTube starting. Please wait..."
 msgstr "YouTube startējas. Lūdzu uzgaidiet..."
-
-msgid "Favorite channels"
-msgstr "Izlases kanāli"
-
-msgid ""
-"There are no favorite channels yet.\n"
-"Use the menu button in a video or channel list to add a channel."
-msgstr ""
-"Izlases kanālu vēl nav.\n"
-"Lai pievienotu kanālu, video vai kanālu sarakstā izmantojiet pogu Izvēlne."
-
-msgid "Add channel to favorites"
-msgstr "Pievienot kanālu izlasei"
-
-msgid "Remove channel from favorites"
-msgstr "Noņemt kanālu no izlases"
-
-msgid "Added to favorites!"
-msgstr "Pievienots izlasei!"
-
-msgid "Removed from favorites!"
-msgstr "Noņemts no izlases!"

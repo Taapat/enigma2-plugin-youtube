@@ -1,0 +1,14 @@
+[tool.ruff]
+line-length = 120
+target-version = "py37"
+builtins = ["_", "ngettext", "pgettext"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["W191", "E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# vendored from youtube-dl, kept close to the original
+"src/jsinterp.py" = ["E731", "E741"]
+# python 2 / 3 switch: names of the other python and re-exports
+"src/compat.py" = ["F401", "F821"]

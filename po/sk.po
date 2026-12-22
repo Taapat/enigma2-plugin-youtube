@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: YouTube Plugin slovenský preklad\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-03-13 20:19+0200\n"
+"POT-Creation-Date: 2026-12-20 14:12+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Warder <ciksa@seznam.cz>\n"
 "Language-Team: \n"
@@ -27,8 +27,27 @@ msgstr " zobrazenia"
 msgid "%.1fMB"
 msgstr "%.1f MB"
 
+#, python-format
+msgid "%s audio"
+msgstr ""
+
 msgid "Active video downloads"
 msgstr "Aktívne sťahovanie videí"
+
+msgid "Add channel to favorites"
+msgstr "Pridať kanál do obľúbených"
+
+msgid "Add live stream to bouquet"
+msgstr ""
+
+msgid "Added to favorites!"
+msgstr "Pridané do obľúbených!"
+
+msgid "Added to the YouTube bouquet!"
+msgstr ""
+
+msgid "Age gate content player response not found!"
+msgstr ""
 
 msgid "All"
 msgstr "Všetko"
@@ -38,6 +57,12 @@ msgstr "Abecedne"
 
 msgid "Ask user"
 msgstr "Opýtať sa"
+
+msgid "Audio track:"
+msgstr ""
+
+msgid "Automatic"
+msgstr ""
 
 msgid "By activity"
 msgstr "Podľa aktivity"
@@ -57,6 +82,9 @@ msgstr "Vyberte si, čo chcete robiť"
 msgid "Close YouTube"
 msgstr "Zavrieť YouTube"
 
+msgid "Container of the merged video file. MKV and MP4 can be played on PC, TV and phone, TS is the receiver recording format."
+msgstr "Kontajner zlúčeného videosúboru. MKV a MP4 prehrá počítač, televízor aj telefón, TS je formát nahrávok prijímača."
+
 msgid "Created date"
 msgstr "Dátum vytvorenia"
 
@@ -72,17 +100,19 @@ msgstr "Nepáčil!"
 msgid "Download directory:"
 msgstr "Adresár na stiahnutie:"
 
-msgid "Download feed entries. Please wait..."
-msgstr "Stiahnite si položky informačného kanála. Prosím počkajte..."
-
-msgid "Download search results. Please wait..."
-msgstr "Stiahnite si výsledky vyhľadávania. Prosím počkajte..."
-
 msgid "Download video"
 msgstr "Stiahnúť video"
 
 msgid "Downloading"
 msgstr "Sťahovanie"
+
+#, fuzzy
+msgid "Downloading feed entries. Please wait..."
+msgstr "Stiahnite si položky informačného kanála. Prosím počkajte..."
+
+#, fuzzy
+msgid "Downloading search results. Please wait..."
+msgstr "Stiahnite si výsledky vyhľadávania. Prosím počkajte..."
 
 msgid "Duration: "
 msgstr "Trvanie: "
@@ -99,7 +129,8 @@ msgstr "Ukončiť"
 msgid "Exteplayer"
 msgstr "Exteplayer"
 
-msgid "Extract video url. Please wait..."
+#, fuzzy
+msgid "Extracting video url. Please wait..."
 msgstr "Extrahujte adresu URL videa. Prosím počkajte..."
 
 msgid ""
@@ -109,10 +140,13 @@ msgstr ""
 "FFmpeg sa použije na zlúčenie stiahnutých DASH video a audio súborov.\n"
 "V prípade potreby sa nainštaluje FFmpeg."
 
-#, python-format
+msgid "Favorite channels"
+msgstr "Obľúbené kanály"
+
+#, fuzzy, python-format
 msgid ""
 "Go to %s\n"
-"And enter the code %s"
+"and enter the code %s"
 msgstr ""
 "Prejsť na %s\n"
 "A zadajte kód %s"
@@ -123,12 +157,16 @@ msgstr "Gstplayer"
 msgid "HD videos"
 msgstr "Videá vo vysokom rozlíšení"
 
+#, fuzzy
 msgid ""
 "How many search results will be returned.\n"
-"If greater value then longer time will be needed for thumbnail download."
+"A higher value needs more time to download the thumbnails."
 msgstr ""
 "Koľko výsledkov vyhľadávania sa vráti.\n"
 "Ak je to väčšia hodnota, na sťahovanie miniatúr bude potrebný dlhší čas."
+
+msgid "How many searches are kept in the history."
+msgstr "Koľko vyhľadávaní sa uchováva v histórii."
 
 msgid "I dislike this"
 msgstr "Nepáči sa mi to"
@@ -138,6 +176,11 @@ msgstr "Páči sa mi to"
 
 msgid "Info"
 msgstr "Informácie"
+
+msgid ""
+"Jump over sponsor, self promotion and subscribe reminder parts of a video, as marked by the SponsorBlock community (sponsor.ajay.app).\n"
+"Only the first characters of a hash of the video id are sent there."
+msgstr ""
 
 msgid "Keyboard"
 msgstr "Klávesnica"
@@ -151,9 +194,10 @@ msgstr "Páčil!"
 msgid "Live broadcast"
 msgstr "Živé vysielanie"
 
+#, fuzzy
 msgid ""
-"Log in to your YouTube account when plugin starts.\n"
-"This needs to approve in the Google home page!"
+"Log in to your YouTube account when the plugin starts.\n"
+"This needs to be approved on the Google home page!"
 msgstr ""
 "Po spustení doplnku sa prihláste do svojho účtu YouTube.\n"
 "Toto musí byť schválené na domovskej stránke Google!"
@@ -170,6 +214,9 @@ msgstr "Prehrávač médií:"
 msgid "Merge downloaded files:"
 msgstr "Zlúčiť stiahnuté súbory:"
 
+msgid "Merged file format:"
+msgstr "Formát zlúčeného súboru:"
+
 msgid "Moderate"
 msgstr "Mierne"
 
@@ -179,11 +226,12 @@ msgstr "Najviac videné"
 msgid "Movies"
 msgstr "Filmy"
 
-msgid "My Subscriptions"
-msgstr "Automatické zasielanie"
-
 msgid "My feeds"
 msgstr "Moje informačné kanály"
+
+#, fuzzy
+msgid "My subscriptions"
+msgstr "Automatické zasielanie"
 
 #, python-format
 msgid "Next %s entry"
@@ -194,6 +242,9 @@ msgstr[2] "Ďalšie záznamy %s"
 
 msgid "No"
 msgstr "Nie"
+
+msgid "No supported formats found in video info!"
+msgstr ""
 
 msgid "No, but play video again"
 msgstr "Nie, ale znova prehrať video"
@@ -207,8 +258,12 @@ msgstr "Otvorené"
 msgid "Order in which search results will be displayed."
 msgstr "Poradie, v ktorom sa zobrazia výsledky vyhľadávania."
 
-msgid "Order in which subscriptions results will be displayed."
+#, fuzzy
+msgid "Order in which subscriptions will be displayed."
 msgstr "Poradie, v ktorom sa zobrazia výsledky predplatného."
+
+msgid "Original"
+msgstr ""
 
 msgid "Play next"
 msgstr "Prehrať ďalej"
@@ -224,6 +279,9 @@ msgstr "Prehrať predchádzajúce video"
 
 msgid "Play video again"
 msgstr "Prehrať video znova"
+
+msgid "Player response not found!"
+msgstr ""
 
 msgid "Playlists"
 msgstr "Playlisty"
@@ -262,8 +320,14 @@ msgstr "Najnovšie"
 msgid "Relevance"
 msgstr "Relevantnosť"
 
+msgid "Remove channel from favorites"
+msgstr "Odstrániť kanál z obľúbených"
+
 msgid "Remove my rating"
 msgstr "Odstrániť moje hodnotenie"
+
+msgid "Removed from favorites!"
+msgstr "Odstránené z obľúbených!"
 
 msgid "Repeat"
 msgstr "Opakovať"
@@ -283,7 +347,8 @@ msgstr "Návrat na zoznam"
 msgid "Save search result:"
 msgstr "Uložte výsledok vyhľadávania:"
 
-msgid "Save your search result in the history, when search completed."
+#, fuzzy
+msgid "Save your search in the history when the search is completed."
 msgstr "Po dokončení vyhľadávania uložte výsledok vyhľadávania do histórie."
 
 msgid "Search"
@@ -294,6 +359,13 @@ msgstr "Vyhľadávacie kanály"
 
 msgid "Search for similar"
 msgstr "Vyhľadajte podobné"
+
+msgid "Search history size:"
+msgstr "Veľkosť histórie vyhľadávania:"
+
+#, fuzzy
+msgid "Search language"
+msgstr "Jazyk vyhľadávania:"
 
 msgid "Search language:"
 msgstr "Jazyk vyhľadávania:"
@@ -313,12 +385,23 @@ msgstr "Výsledky vyhľadávania:"
 msgid "Search videos"
 msgstr "Vyhľadávanie videí"
 
+msgid "Shorts only"
+msgstr "Iba Shorts"
+
+#, python-format
+msgid "Show: %s"
+msgstr "Zobraziť: %s"
+
 msgid "Shows"
 msgstr "Relácie"
 
+msgid "Skip sponsor segments:"
+msgstr ""
+
+#, fuzzy
 msgid ""
-"Sorry, download directory not exist!\n"
-"Please specify in the settings existing directory."
+"Sorry, the download directory does not exist!\n"
+"Please specify an existing directory in the settings."
 msgstr ""
 "Ľutujeme, adresár sťahovania neexistuje!\n"
 "V nastaveniach zadajte existujúci adresár."
@@ -337,18 +420,20 @@ msgstr "Zoradiť výsledky vyhľadávania podľa:"
 msgid "Sort subscriptions:"
 msgstr "Zoradenie predplatného:"
 
-msgid ""
-"Specify or you want to use DASH MP4 format streams if available.\n"
-"This requires playing two streams together and may cause problems for some receivers."
-msgstr ""
-"Zadajte alebo chcete použiť streamy formátu DASH MP4, ak sú k dispozícii.\n"
-"To si vyžaduje prehrávanie dvoch streamov spolu a môže to spôsobiť problémy niektorým prijímačom."
-
-msgid "Specify the directory where save downloaded video files."
+#, fuzzy
+msgid "Specify the directory where downloaded video files are saved."
 msgstr "Zadajte adresár, do ktorého sa ukladajú stiahnuté videosúbory."
 
 msgid "Specify the player which will be used for YouTube media playback."
 msgstr "Zadajte prehrávač, ktorý sa použije na prehrávanie médií YouTube."
+
+#, fuzzy
+msgid ""
+"Specify whether you want to use DASH MP4 format streams if available.\n"
+"This requires playing two streams together and may cause problems for some receivers."
+msgstr ""
+"Zadajte alebo chcete použiť streamy formátu DASH MP4, ak sú k dispozícii.\n"
+"To si vyžaduje prehrávanie dvoch streamov spolu a môže to spôsobiť problémy niektorým prijímačom."
 
 msgid "Stop playing this movie?"
 msgstr "Prestaňte prehrávať tento film?"
@@ -356,22 +441,31 @@ msgstr "Prestaňte prehrávať tento film?"
 msgid "Subscribe"
 msgstr "Odoberať"
 
-msgid "Subscribe this video channel"
+#, fuzzy
+msgid "Subscribe to this video channel"
 msgstr "Prihláste sa na odber tohto videokanála"
 
 msgid "Subscribed!"
 msgstr "Objednaný!"
 
 msgid ""
-"There was an error in creating entry list!\n"
+"There are no favorite channels yet.\n"
+"Use the menu button in a video or channel list to add a channel."
+msgstr ""
+"Zatiaľ nemáte žiadne obľúbené kanály.\n"
+"Kanál pridáte tlačidlom Menu v zozname videí alebo kanálov."
+
+#, fuzzy
+msgid ""
+"There was an error in creating the entry list!\n"
 "Maybe try other feeds..."
 msgstr ""
 "Pri vytváraní zoznamu vstupov sa vyskytla chyba!\n"
 "Možno vyskúšajte iné informačné kanály..."
 
-#, python-format
+#, fuzzy, python-format
 msgid ""
-"There was an error in extract video url:\n"
+"There was an error in extracting the video url:\n"
 "%s\n"
 "Video Id %s"
 msgstr ""
@@ -382,8 +476,19 @@ msgstr ""
 msgid "There was an error!"
 msgstr "Vyskytla sa chyba!"
 
+msgid "This live stream is already in the bouquet."
+msgstr ""
+
 msgid "Title"
 msgstr "Názov"
+
+#, fuzzy
+msgid ""
+"To log in, open the Google home page in a web browser and enter the code!\n"
+"Do you have Internet access on another device now, so that we can continue?"
+msgstr ""
+"Na vykonanie autentifikácie bude potrebné vo webovom prehliadači otvoriť domovskú stránku Google a zadať kód!\n"
+"Máte v súčasnosti prístup na internet na druhom zariadení a môžeme pokračovať?"
 
 msgid ""
 "To merge downloaded files FFmpeg will be installed.\n"
@@ -394,17 +499,11 @@ msgstr ""
 "FFmpeg môže zaberať veľa miesta!\n"
 "Chcete pokračovať?"
 
-msgid ""
-"To perform authentication will need in a web browser open Google home page, and enter the code!\n"
-"Do you currently have Internet access on the other device and we can continue?"
-msgstr ""
-"Na vykonanie autentifikácie bude potrebné vo webovom prehliadači otvoriť domovskú stránku Google a zadať kód!\n"
-"Máte v súčasnosti prístup na internet na druhom zariadení a môžeme pokračovať?"
-
 msgid "Top rated"
 msgstr "Najlepšie hodnotené"
 
-msgid "Try to exclude all restricted content from the search result."
+#, fuzzy
+msgid "Try to exclude all restricted content from the search results."
 msgstr "Pokúste sa vylúčiť všetok obmedzený obsah z výsledku vyhľadávania."
 
 msgid "Unsubscribe"
@@ -412,6 +511,9 @@ msgstr "Zrušiť odber"
 
 msgid "Unsubscribed!"
 msgstr "Odhlásený!"
+
+msgid "Upcoming live broadcast"
+msgstr "Plánované živé vysielanie"
 
 msgid "Uploads"
 msgstr "Nahrané súbory"
@@ -425,8 +527,17 @@ msgstr "Použite formát DASH MP4:"
 msgid "Video download started!"
 msgstr "Sťahovanie videa sa začalo!"
 
+msgid "Video url not found!"
+msgstr ""
+
+msgid "Videos and Shorts"
+msgstr "Videá a Shorts"
+
 msgid "Videos from this video channel"
 msgstr "Videá z tohto videokanála"
+
+msgid "Videos only"
+msgstr "Iba videá"
 
 msgid "View count"
 msgstr "Počet zobrazení"
@@ -434,27 +545,38 @@ msgstr "Počet zobrazení"
 msgid "Watch YouTube videos"
 msgstr "Pozeranie videí na YouTube"
 
+msgid "Webpage not found!"
+msgstr ""
+
 msgid "What do you want to do?"
 msgstr "Čo chcete urobiť?"
 
-msgid ""
-"What maximum resolution used when playing video, if available.\n"
-"If you have a slow Internet connection, you can use a lower resolution."
-msgstr ""
-"Aké maximálne rozlíšenie sa používa pri prehrávaní videa, ak je k dispozícii.\n"
-"Ak máte pomalé internetové pripojenie, môžete použiť nižšie rozlíšenie."
-
-msgid "What to do when stop playback in videoplayer."
+#, fuzzy
+msgid "What to do when playback is stopped in the video player."
 msgstr "Čo robiť pri zastavení prehrávania vo videoprehrávači."
 
 msgid "What to do when the video ends."
 msgstr "Čo robiť, keď sa video skončí."
 
-msgid "When playback stop:"
+#, fuzzy
+msgid "When playback stops:"
 msgstr "Keď sa prehrávanie zastaví:"
 
 msgid "When video ends:"
 msgstr "Po skončení videa:"
+
+msgid ""
+"Which audio track to play when a video has several.\n"
+"Original is the language the video was made in, search language also takes a dubbed track in that language."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"Which maximum resolution is used when playing a video, if available.\n"
+"If you have a slow Internet connection, you can use a lower resolution."
+msgstr ""
+"Aké maximálne rozlíšenie sa používa pri prehrávaní videa, ak je k dispozícii.\n"
+"Ak máte pomalé internetové pripojenie, môžete použiť nižšie rozlíšenie."
 
 msgid "Yes"
 msgstr "Áno"
@@ -475,8 +597,9 @@ msgstr ""
 "Už ste autorizovali prístup k tomuto doplnku k svojmu účtu YouTube.\n"
 "Chcete to urobiť znova, aby ste aktualizovali prístupové údaje?"
 
+#, fuzzy
 msgid ""
-"You have disabled downloaded file merge.\n"
+"You have disabled the merge of downloaded files.\n"
 "Installed FFmpeg is no longer necessary.\n"
 "Do you want to remove FFmpeg?"
 msgstr ""
@@ -492,25 +615,3 @@ msgstr "Nastavenie služby YouTube"
 
 msgid "YouTube starting. Please wait..."
 msgstr "YouTube začína. Prosím počkajte..."
-
-msgid "Favorite channels"
-msgstr "Obľúbené kanály"
-
-msgid ""
-"There are no favorite channels yet.\n"
-"Use the menu button in a video or channel list to add a channel."
-msgstr ""
-"Zatiaľ nemáte žiadne obľúbené kanály.\n"
-"Kanál pridáte tlačidlom Menu v zozname videí alebo kanálov."
-
-msgid "Add channel to favorites"
-msgstr "Pridať kanál do obľúbených"
-
-msgid "Remove channel from favorites"
-msgstr "Odstrániť kanál z obľúbených"
-
-msgid "Added to favorites!"
-msgstr "Pridané do obľúbených!"
-
-msgid "Removed from favorites!"
-msgstr "Odstránené z obľúbených!"

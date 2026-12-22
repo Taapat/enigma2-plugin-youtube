@@ -136,6 +136,7 @@ modules['enigma'].pNavigation = pNavigation
 class eServiceReference(EnimaInstance, object):
 	def __init__(self, ref_type=0, flags=0, data='', *args):
 		eServiceReference.instance = self
+		self.type = ref_type
 		self._data = data
 		self._name = ''
 
@@ -183,7 +184,7 @@ class eConsoleAppContainer(EnimaInstance):
 		self.appClosed = []
 
 	def execute(self, *cmd):
-		if cmd and 'ffmpeg -i' in cmd[0]:
+		if cmd and cmd[0].startswith('ffmpeg ') and ' -i ' in cmd[0]:
 			with open('test.mkv', 'w') as fp:  # noqa: F841
 				pass  # create empty mkv file
 			return True

@@ -1,6 +1,7 @@
 # coding: utf-8
 from __future__ import unicode_literals
 
+import math
 import operator
 import re
 
@@ -124,7 +125,7 @@ def extract_timezone(date_str):
 	m = re.search(
 		r'''(?x)
 			^.{8,}?  # >=8 char non-TZ prefix, if present
-			(?P<tz>Z|  # just the UTC Z, or
+			(?P<tz>Z$|  # just the UTC Z at the end, or
 				(?:(?<=.\b\d{4}|\b\d{2}:\d\d)|  # preceded by 4 digits or hh:mm or
 					(?<!.\b[a-zA-Z]{3}|[a-zA-Z]{4}|..\b\d\d))  # not preceded by 3 alpha word or >= 4 alpha or 2 digits
 					[ ]?  # optional space
@@ -158,7 +159,7 @@ def unified_timestamp(date_str):
 	timezone, date_str = extract_timezone(date_str)
 
 	# Remove AM/PM + timezone
-	date_str = re.sub(r'(?i)\s*(?:AM|PM)(?:\s+[A-Z]+)?', '', date_str)
+	date_str = ' '.join(re.sub(r'(?i)(?:AM|PM)(?:\s+[A-Z]+)?', '', date_str).split())
 
 	for expression in DATE_FORMATS_MONTH_FIRST:
 		try:
@@ -202,26 +203,25 @@ class JSUndefined():
 	pass
 
 
-def _js_bit_op(op, is_shift=False):
-
-	def zeroise(x, is_shift_arg=False):
-		if isinstance(x, compat_integer_types):
-			return (x % 32) if is_shift_arg else (x & 0xffffffff)
+def _to_int32(x):
+	""" JS ToInt32: the signed 32 bit integer of a value """
+	if not isinstance(x, compat_integer_types):
 		try:
 			x = float(x)
-			if is_shift_arg:
-				x = int(x % 32)
-			elif x < 0:
-				x = -compat_int(-x % 0xffffffff)
-			else:
-				x = compat_int(x % 0xffffffff)
+			if x != x or x in (_Infinity, -_Infinity):
+				return 0
+			x = compat_int(x)  # towards zero
 		except (ValueError, TypeError):
-			# also here for int(NaN), including float('inf') % 32
-			x = 0
-		return x
+			return 0
+	x = compat_int(x) & 0xffffffff
+	return x - 0x100000000 if x & 0x80000000 else x
+
+
+def _js_bit_op(op, is_shift=False):
 
 	def wrapped(a, b):
-		return op(zeroise(a), zeroise(b, is_shift)) & 0xffffffff
+		b = _to_int32(b)
+		return _to_int32(op(_to_int32(a), b & 31 if is_shift else b))
 
 	return wrapped
 
@@ -240,9 +240,19 @@ def _js_arith_op(op, div=False):
 		try:
 			return op(a, b)
 		except ZeroDivisionError:
-			return _NaN if not (div and (a or b)) else _Infinity
+			if not (div and a):  # 0 / 0, x % 0
+				return _NaN
+			# the sign of the infinity: of a and of the zero b (-0 too)
+			return _Infinity if (a > 0) == (math.copysign(1, b) > 0) else -_Infinity
 
 	return wrapped
+
+
+def _fmod(a, b):
+	""" JS %: the result has the sign of a (Python %: of b) """
+	if not b:
+		raise ZeroDivisionError
+	return math.fmod(a, b)
 
 
 _js_arith_add = _js_arith_op(operator.add)
@@ -258,7 +268,7 @@ def _js_add(a, b):
 	return operator.concat(a, b)
 
 
-_js_mod = _js_arith_op(operator.mod)
+_js_mod = _js_arith_op(_fmod)
 __js_exp = _js_arith_op(operator.pow)
 
 
@@ -281,16 +291,19 @@ def _js_to_primitive(v):
 def _js_to_string(v):
 	if v is JSUndefined:
 		return 'undefined'
-	if v == _Infinity:
-		return 'Infinity'
-	if v is _NaN:
-		return 'NaN'
 	if v is None:
 		return 'null'
 	if isinstance(v, bool):
 		return ('false', 'true')[v]
-	if isinstance(v, compat_numeric_types):
-		return '{0:.7f}'.format(v).rstrip('.0')
+	if isinstance(v, compat_numeric_types) and not isinstance(v, complex):
+		if isinstance(v, float) and math.isnan(v):
+			return 'NaN'
+		if v in (_Infinity, -_Infinity):
+			return 'Infinity' if v > 0 else '-Infinity'
+		if v == int(v) and abs(v) < 1e21:
+			return '%d' % v  # 10 -> "10", 1.0 -> "1", -0 -> "0"
+		# rstrip('.0') at once cut the zeros of integers too: 10 -> "1"
+		return '{0:.7f}'.format(v).rstrip('0').rstrip('.')
 	return _js_to_primitive(v)
 
 
@@ -307,10 +320,10 @@ def _js_eq(a, b):
 	# general case
 	if a == b:
 		return True
-	# null == undefined
-	a_b = set((a, b))
-	if a_b & _nullish:
-		return a_b <= _nullish
+	# null == undefined (no set: lists and dicts are not hashable)
+	a_nullish, b_nullish = (x is None or x is JSUndefined for x in (a, b))
+	if a_nullish or b_nullish:
+		return a_nullish and b_nullish
 	a, b = _js_to_primitive(a), _js_to_primitive(b)
 	if not isinstance(a, compat_basestring):
 		a, b = b, a
@@ -344,13 +357,15 @@ def _js_id_op(op):
 def _js_comp_op(op):
 
 	def wrapped(a, b):
-		if JSUndefined in (a, b):
+		if a is JSUndefined or b is JSUndefined:
 			return False
-		if isinstance(a, compat_basestring):
-			b = compat_str(b or 0)
-		elif isinstance(b, compat_basestring):
-			a = compat_str(a or 0)
-		return op(a or 0, b or 0)
+		if isinstance(a, compat_basestring) and isinstance(b, compat_basestring):
+			return op(a, b)
+		# else as numbers ("10" < 9 is false); NaN compares false
+		a, b = (float_or_none(
+			(x.strip() if isinstance(x, compat_basestring) else x) or 0,
+			default=_NaN) for x in (a, b))
+		return op(a, b)
 
 	return wrapped
 
@@ -372,17 +387,13 @@ def _js_unary_op(op):
 
 # https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/typeof
 def _js_typeof(expr):
-	try:
-		return {
-			JSUndefined: 'undefined',
-			_NaN: 'number',
-			_Infinity: 'number',
-			True: 'boolean',
-			False: 'boolean',
-			None: 'object',
-		}[expr]
-	except (TypeError, KeyError):
-		pass
+	# no dict lookup: 1 == True, typeof 1 was "boolean"
+	if isinstance(expr, bool):
+		return 'boolean'
+	if expr is JSUndefined:
+		return 'undefined'
+	if expr is None:
+		return 'object'
 	for t, n in (
 		(compat_basestring, 'string'),
 		(compat_numeric_types, 'number'),
@@ -580,7 +591,7 @@ class JSInterpreter(object):
 		return separated[0][1:].strip(), separated[1].strip()
 
 	@staticmethod
-	def _all_operators(_cached=[]):
+	def _all_operators(_cached=[]):  # noqa: B006 - the default list is the cache
 		if not _cached:
 			_cached.extend(chain(
 				# Ref: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Operator_Precedence
@@ -610,8 +621,15 @@ class JSInterpreter(object):
 	def _index(self, obj, idx):
 		if idx == 'length' and isinstance(obj, list):
 			return len(obj)
+		if isinstance(obj, list):
+			try:
+				idx = int(idx)
+			except (TypeError, ValueError) as e:
+				raise RuntimeError('Cannot get index', idx, e)
+			# JS: undefined outside the array, no counting from the end
+			return obj[idx] if 0 <= idx < len(obj) else JSUndefined
 		try:
-			return obj[int(idx)] if isinstance(obj, list) else obj[compat_str(idx)]
+			return obj[compat_str(idx)]
 		except (TypeError, KeyError, IndexError) as e:
 			raise RuntimeError('Cannot get index', idx, e)
 
@@ -783,7 +801,7 @@ class JSInterpreter(object):
 			if expr.startswith('{'):
 				if_expr, expr = self._separate_at_paren(expr)
 			else:
-				# may lose ... else ... because of ll.368-374
+				# if without braces: may lose a following "else ..." (_separate_at_paren)
 				if_expr, expr = self._separate_at_paren(' %s;' % (expr,), delim=';')
 			else_expr = None
 			m = re.match(r'else\s*(?P<block>\{)?', expr)
@@ -818,12 +836,14 @@ class JSInterpreter(object):
 				ret, should_abort = self.interpret_statement(try_expr, local_vars, allow_recursion)
 				if should_abort:
 					return ret, True
+			except (JSBreak, JSContinue):
+				raise  # break / continue of the loop around the try
 			except Exception as e:
 				# This works for now, but makes debugging future issues very hard
 				err = e
 
 			pending = (None, False)
-			m = re.match(r'catch\s*(?P<err>\(\s*{_NAME_RE}\s*\))?\{{'.format(**globals()), expr)
+			m = re.match(r'catch\s*(?:\(\s*(?P<err>{_NAME_RE})\s*\))?\{{'.format(**globals()), expr)
 			if m:
 				sub_expr, expr = self._separate_at_paren(expr[m.end() - 1:])
 				if err:
@@ -894,7 +914,7 @@ class JSInterpreter(object):
 					try:
 						ret, should_abort = self.interpret_statement(stmt, local_vars, allow_recursion)
 						if should_abort:
-							return ret
+							return ret, True
 					except JSBreak:
 						break
 				if matched:
@@ -913,9 +933,12 @@ class JSInterpreter(object):
 					return ret, True
 			return ret, False
 
-		for m in re.finditer(r'''(?x)
+		# the spans are of the original expr: shift them by what the earlier
+		# replacements changed in length
+		shift = 0
+		for m in list(re.finditer(r'''(?x)
 				(?P<pre_sign>\+\+|--)(?P<var1>{_NAME_RE})|
-				(?P<var2>{_NAME_RE})(?P<post_sign>\+\+|--)'''.format(**globals()), expr):
+				(?P<var2>{_NAME_RE})(?P<post_sign>\+\+|--)'''.format(**globals()), expr)):
 			var = m.group('var1') or m.group('var2')
 			start, end = m.span()
 			sign = m.group('pre_sign') or m.group('post_sign')
@@ -923,7 +946,9 @@ class JSInterpreter(object):
 			local_vars[var] = _js_add(ret, 1 if sign[0] == '+' else -1)
 			if m.group('pre_sign'):
 				ret = local_vars[var]
-			expr = expr[:start] + self._dump(ret, local_vars) + expr[end:]
+			dumped = self._dump(ret, local_vars)
+			expr = expr[:start + shift] + dumped + expr[end + shift:]
+			shift += len(dumped) - (end - start)
 
 		if not expr:
 			return None, should_return
@@ -1087,6 +1112,8 @@ class JSInterpreter(object):
 
 				if member == 'split':
 					assertion(len(argvals) <= 2, 'takes at most two arguments')
+					if not argvals or argvals[0] is JSUndefined:
+						return [obj]  # "abc".split() -> ["abc"]
 					return obj.split(argvals[0]) if argvals[0] else list(obj)
 				elif member == 'join':
 					assertion(isinstance(obj, list), LIST_MSG)
@@ -1106,8 +1133,9 @@ class JSInterpreter(object):
 					# .slice(m, n) - like [m:n] or [slice(m, n)]
 					# [1] https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/slice
 					assertion(len(argvals) <= 2, 'takes between 0 and 2 arguments')
+					argvals = [None if x in (None, JSUndefined) else int(x) for x in argvals]
 					if len(argvals) < 2:
-						argvals += (None,)
+						argvals += [None] * (2 - len(argvals))
 					return obj[slice(*argvals)]
 				elif member == 'splice':
 					assertion(isinstance(obj, list), LIST_MSG)
@@ -1149,8 +1177,12 @@ class JSInterpreter(object):
 				elif member == 'charCodeAt':
 					assertion(isinstance(obj, (str, compat_str)), STR_MSG)
 					# assertion(len(argvals) == 1, 'takes exactly one argument') # but not enforced
-					idx = argvals[0] if len(argvals) > 0 and isinstance(argvals[0], int) else 0
-					if idx >= len(obj):
+					# also float (arithmetic results) and python 2 long
+					idx = argvals[0] if argvals and isinstance(argvals[0], compat_numeric_types) else 0
+					if isinstance(idx, float) and (math.isnan(idx) or math.isinf(idx)):
+						idx = 0 if math.isnan(idx) else -1  # NaN is 0, Infinity out of range
+					idx = int(idx)
+					if idx < 0 or idx >= len(obj):
 						return None
 					return ord(obj[idx])
 

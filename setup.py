@@ -1,6 +1,7 @@
 from __future__ import print_function
-from distutils.core import setup
+from setuptools import setup
 import os
+import subprocess
 
 
 PLUGIN_DIR = 'Extensions.YouTube'
@@ -16,7 +17,8 @@ def compile_translate():
 				os.makedirs(destdir)
 			dest = os.path.join(destdir, 'YouTube.mo')
 			print("Language compile %s -> %s" % (src, dest))
-			if os.system("msgfmt '%s' -o '%s'" % (src, dest)) != 0:
+			# no shell: a file name cannot break the command
+			if subprocess.call(['msgfmt', src, '-o', dest]) != 0:
 				raise RuntimeError("Failed to compile", src)
 
 

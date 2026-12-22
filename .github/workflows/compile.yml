@@ -1,0 +1,40 @@
+name: compile
+
+# The plugin runs on Python 3 images and on Python 2.7 images (OpenPLi 8,
+# openATV 6, VTi, ...): every source has to compile on both.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python3:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.11', '3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          allow-prereleases: true
+
+      - name: Compile
+        run: python -W error -m compileall -q src test setup.py
+
+  python2:
+    name: Python 2.7
+    runs-on: ubuntu-24.04
+    container: python:2.7.18-slim-buster
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Compile
+        run: python -m compileall -q src test setup.py

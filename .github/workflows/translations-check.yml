@@ -1,0 +1,42 @@
+name: Translations check
+
+# Checks po/, changes nothing (script: .github/scripts/check-translations.sh,
+# also runs locally from the repository root with the gettext tools in PATH).
+# Error: msgfmt -c fails on a .po. Warnings only (new _() strings come in
+# English first, translations.yml brings them into the .pot and .po files):
+# YouTube.pot not up to date, a .po without the msgids of the .pot, fuzzy
+# entries.
+
+on:
+  push:
+    paths:
+      - 'src/**.py'
+      - 'po/**'
+      - '.github/scripts/check-translations.sh'
+      - '.github/workflows/translations-check.yml'
+  pull_request:
+    paths:
+      - 'src/**.py'
+      - 'po/**'
+      - '.github/scripts/check-translations.sh'
+      - '.github/workflows/translations-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: .po / .pot check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install gettext
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q gettext
+
+      - name: Check
+        run: bash .github/scripts/check-translations.sh

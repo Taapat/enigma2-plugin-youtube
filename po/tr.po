@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: YouTube / enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-03-13 20:19+0200\n"
+"POT-Creation-Date: 2026-12-20 14:12+0100\n"
 "PO-Revision-Date: 2020-06-12 23:54+0300\n"
 "Last-Translator: audi06_19 <info@dreamosat-forum.com>\n"
 "Language-Team: Turkish\n"
@@ -32,8 +32,27 @@ msgstr " görünümler"
 msgid "%.1fMB"
 msgstr ""
 
+#, python-format
+msgid "%s audio"
+msgstr ""
+
 msgid "Active video downloads"
 msgstr "Aktif video indirme"
+
+msgid "Add channel to favorites"
+msgstr "Kanalı favorilere ekle"
+
+msgid "Add live stream to bouquet"
+msgstr ""
+
+msgid "Added to favorites!"
+msgstr "Favorilere eklendi!"
+
+msgid "Added to the YouTube bouquet!"
+msgstr ""
+
+msgid "Age gate content player response not found!"
+msgstr ""
 
 msgid "All"
 msgstr "Tümü"
@@ -43,6 +62,12 @@ msgstr ""
 
 msgid "Ask user"
 msgstr "Kullanıcıya sor"
+
+msgid "Audio track:"
+msgstr ""
+
+msgid "Automatic"
+msgstr ""
 
 msgid "By activity"
 msgstr ""
@@ -63,6 +88,9 @@ msgstr "Ne yapmak istediğinizi seçin"
 msgid "Close YouTube"
 msgstr "YouTube'u kapat"
 
+msgid "Container of the merged video file. MKV and MP4 can be played on PC, TV and phone, TS is the receiver recording format."
+msgstr "Birleştirilmiş video dosyasının kapsayıcısı. MKV ve MP4 bilgisayarda, televizyonda ve telefonda oynatılabilir, TS alıcının kayıt biçimidir."
+
 msgid "Created date"
 msgstr "Oluşturma tarihi"
 
@@ -78,17 +106,19 @@ msgstr "Beğenmedim!"
 msgid "Download directory:"
 msgstr "İndirme dizini:"
 
-msgid "Download feed entries. Please wait..."
-msgstr "Feed girişlerini indir. Lütfen bekleyin ..."
-
-msgid "Download search results. Please wait..."
-msgstr "Arama sonuçlarını indir. Lütfen bekleyin ..."
-
 msgid "Download video"
 msgstr "Video indir"
 
 msgid "Downloading"
 msgstr "İndiriliyor"
+
+#, fuzzy
+msgid "Downloading feed entries. Please wait..."
+msgstr "Feed girişlerini indir. Lütfen bekleyin ..."
+
+#, fuzzy
+msgid "Downloading search results. Please wait..."
+msgstr "Arama sonuçlarını indir. Lütfen bekleyin ..."
 
 msgid "Duration: "
 msgstr "Süre: "
@@ -105,7 +135,8 @@ msgstr "Çıkış"
 msgid "Exteplayer"
 msgstr "Exteplayer"
 
-msgid "Extract video url. Please wait..."
+#, fuzzy
+msgid "Extracting video url. Please wait..."
 msgstr "Video URL'sini ayıkla. Lütfen bekleyin ..."
 
 msgid ""
@@ -115,10 +146,13 @@ msgstr ""
 "FFmpeg, indirilen DASH video ve ses dosyalarını birleştirmek için kullanılacak.\n"
 "Gerekirse FFmpeg kurulacaktır."
 
-#, python-format
+msgid "Favorite channels"
+msgstr "Favori kanallar"
+
+#, fuzzy, python-format
 msgid ""
 "Go to %s\n"
-"And enter the code %s"
+"and enter the code %s"
 msgstr ""
 "%s adresine git\n"
 "Ve %s kodunu girin"
@@ -129,12 +163,16 @@ msgstr "Gstplayer"
 msgid "HD videos"
 msgstr "HD videolar"
 
+#, fuzzy
 msgid ""
 "How many search results will be returned.\n"
-"If greater value then longer time will be needed for thumbnail download."
+"A higher value needs more time to download the thumbnails."
 msgstr ""
 "Kaç arama sonucu döndürülecek.\n"
 "Daha büyük bir değer varsa, küçük resim indirmek için daha uzun süre gerekecektir."
+
+msgid "How many searches are kept in the history."
+msgstr "Geçmişte kaç arama saklanacağı."
 
 msgid "I dislike this"
 msgstr "Bunu beğenmedim"
@@ -144,6 +182,11 @@ msgstr "Bunu beğendim"
 
 msgid "Info"
 msgstr "Hakkında"
+
+msgid ""
+"Jump over sponsor, self promotion and subscribe reminder parts of a video, as marked by the SponsorBlock community (sponsor.ajay.app).\n"
+"Only the first characters of a hash of the video id are sent there."
+msgstr ""
 
 msgid "Keyboard"
 msgstr "Klavye"
@@ -158,9 +201,10 @@ msgstr "Beğendi!"
 msgid "Live broadcast"
 msgstr "Canlı yayınlarda ara"
 
+#, fuzzy
 msgid ""
-"Log in to your YouTube account when plugin starts.\n"
-"This needs to approve in the Google home page!"
+"Log in to your YouTube account when the plugin starts.\n"
+"This needs to be approved on the Google home page!"
 msgstr ""
 "Eklenti başladığında YouTube hesabınıza giriş yapın.\n"
 "Bunun Google ana sayfasında onaylanması gerekiyor!"
@@ -177,6 +221,9 @@ msgstr "Media player:"
 msgid "Merge downloaded files:"
 msgstr "İndirilen dosyaları birleştir:"
 
+msgid "Merged file format:"
+msgstr "Birleştirilmiş dosya biçimi:"
+
 msgid "Moderate"
 msgstr "Orta"
 
@@ -186,11 +233,12 @@ msgstr "En çok izlenenler"
 msgid "Movies"
 msgstr "Filmler"
 
-msgid "My Subscriptions"
-msgstr "Aboneliklerim"
-
 msgid "My feeds"
 msgstr "Özet Yayınlarım"
+
+#, fuzzy
+msgid "My subscriptions"
+msgstr "Aboneliklerim"
 
 #, fuzzy, python-format
 msgid "Next %s entry"
@@ -200,6 +248,9 @@ msgstr[1] "Sonraki %s giriş"
 
 msgid "No"
 msgstr "Hayır"
+
+msgid "No supported formats found in video info!"
+msgstr ""
 
 msgid "No, but play video again"
 msgstr "Hayır, ama videoyu yeniden oynat"
@@ -214,8 +265,11 @@ msgid "Order in which search results will be displayed."
 msgstr "Arama sonuçlarının görüntüleneceği sıra."
 
 #, fuzzy
-msgid "Order in which subscriptions results will be displayed."
+msgid "Order in which subscriptions will be displayed."
 msgstr "Arama sonuçlarının görüntüleneceği sıra."
+
+msgid "Original"
+msgstr ""
 
 msgid "Play next"
 msgstr "Sonrakini oynat"
@@ -231,6 +285,9 @@ msgstr "Önceki videoyu oynat"
 
 msgid "Play video again"
 msgstr "Videoyu yeniden oynat"
+
+msgid "Player response not found!"
+msgstr ""
 
 msgid "Playlists"
 msgstr "Oynatma Listeleri"
@@ -268,8 +325,14 @@ msgstr "Son"
 msgid "Relevance"
 msgstr "Uygunluk"
 
+msgid "Remove channel from favorites"
+msgstr "Kanalı favorilerden kaldır"
+
 msgid "Remove my rating"
 msgstr "Derecelendirmemi kaldır"
+
+msgid "Removed from favorites!"
+msgstr "Favorilerden kaldırıldı!"
 
 msgid "Repeat"
 msgstr "Tekrar et"
@@ -289,7 +352,8 @@ msgstr "Listeye geri dön"
 msgid "Save search result:"
 msgstr "Arama sonucunu kaydet:"
 
-msgid "Save your search result in the history, when search completed."
+#, fuzzy
+msgid "Save your search in the history when the search is completed."
 msgstr "Arama tamamlandığında arama sonucunuzu geçmişe kaydedin."
 
 msgid "Search"
@@ -300,6 +364,13 @@ msgstr "Kanal ara"
 
 msgid "Search for similar"
 msgstr "Benzerleri ara"
+
+msgid "Search history size:"
+msgstr "Arama geçmişi boyutu:"
+
+#, fuzzy
+msgid "Search language"
+msgstr "Arama dili:"
 
 msgid "Search language:"
 msgstr "Arama dili:"
@@ -319,12 +390,23 @@ msgstr "Arama sonuçları:"
 msgid "Search videos"
 msgstr "Video ara"
 
+msgid "Shorts only"
+msgstr "Yalnızca Shorts"
+
+#, python-format
+msgid "Show: %s"
+msgstr "Göster: %s"
+
 msgid "Shows"
 msgstr "Gösteriler"
 
+msgid "Skip sponsor segments:"
+msgstr ""
+
+#, fuzzy
 msgid ""
-"Sorry, download directory not exist!\n"
-"Please specify in the settings existing directory."
+"Sorry, the download directory does not exist!\n"
+"Please specify an existing directory in the settings."
 msgstr ""
 "Maalesef, indirme dizini mevcut değil!\n"
 "Lütfen mevcut dizinde ayarları belirtin."
@@ -344,16 +426,17 @@ msgstr "Arama sonuçlarını sırala:"
 msgid "Sort subscriptions:"
 msgstr "Aboneliklerim"
 
-msgid ""
-"Specify or you want to use DASH MP4 format streams if available.\n"
-"This requires playing two streams together and may cause problems for some receivers."
-msgstr ""
-
-msgid "Specify the directory where save downloaded video files."
+#, fuzzy
+msgid "Specify the directory where downloaded video files are saved."
 msgstr "İndirilen video dosyalarının kaydedileceği dizini belirtin."
 
 msgid "Specify the player which will be used for YouTube media playback."
 msgstr "YouTube medya oynatımı için kullanılacak oynatıcıyı belirtin."
+
+msgid ""
+"Specify whether you want to use DASH MP4 format streams if available.\n"
+"This requires playing two streams together and may cause problems for some receivers."
+msgstr ""
 
 msgid "Stop playing this movie?"
 msgstr "Film durdurulsun mu?"
@@ -361,22 +444,31 @@ msgstr "Film durdurulsun mu?"
 msgid "Subscribe"
 msgstr "Abone ol"
 
-msgid "Subscribe this video channel"
+#, fuzzy
+msgid "Subscribe to this video channel"
 msgstr "Bu video kanalına abone ol"
 
 msgid "Subscribed!"
 msgstr "Abone olun!"
 
 msgid ""
-"There was an error in creating entry list!\n"
+"There are no favorite channels yet.\n"
+"Use the menu button in a video or channel list to add a channel."
+msgstr ""
+"Henüz favori kanal yok.\n"
+"Kanal eklemek için bir video veya kanal listesinde Menü tuşunu kullanın."
+
+#, fuzzy
+msgid ""
+"There was an error in creating the entry list!\n"
 "Maybe try other feeds..."
 msgstr ""
 "Giriş listesi oluşturulurken bir hata oluştu!\n"
 "Belki diğer yayınları dene ..."
 
-#, python-format
+#, fuzzy, python-format
 msgid ""
-"There was an error in extract video url:\n"
+"There was an error in extracting the video url:\n"
 "%s\n"
 "Video Id %s"
 msgstr ""
@@ -387,8 +479,19 @@ msgstr ""
 msgid "There was an error!"
 msgstr "Bir hata oluştu!"
 
+msgid "This live stream is already in the bouquet."
+msgstr ""
+
 msgid "Title"
 msgstr "Başlık"
+
+#, fuzzy
+msgid ""
+"To log in, open the Google home page in a web browser and enter the code!\n"
+"Do you have Internet access on another device now, so that we can continue?"
+msgstr ""
+"Kimlik doğrulama yapmak için bir web tarayıcısında ihtiyacınız olacak Google ana sayfasını açın ve kodu girin!\n"
+"Şu anda diğer cihazda İnternet erişiminiz var mı ve devam edebilir miyiz?"
 
 msgid ""
 "To merge downloaded files FFmpeg will be installed.\n"
@@ -399,17 +502,11 @@ msgstr ""
 "FFmpeg çok yer kaplayabilir!\n"
 "Devam etmek istiyor musun?"
 
-msgid ""
-"To perform authentication will need in a web browser open Google home page, and enter the code!\n"
-"Do you currently have Internet access on the other device and we can continue?"
-msgstr ""
-"Kimlik doğrulama yapmak için bir web tarayıcısında ihtiyacınız olacak Google ana sayfasını açın ve kodu girin!\n"
-"Şu anda diğer cihazda İnternet erişiminiz var mı ve devam edebilir miyiz?"
-
 msgid "Top rated"
 msgstr "Yüksek oy alanlar"
 
-msgid "Try to exclude all restricted content from the search result."
+#, fuzzy
+msgid "Try to exclude all restricted content from the search results."
 msgstr "Kısıtlanan tüm içeriği arama sonucundan çıkarmaya çalışın."
 
 msgid "Unsubscribe"
@@ -417,6 +514,9 @@ msgstr "Aboneliği iptal et"
 
 msgid "Unsubscribed!"
 msgstr "Abonelikten kaldırıldı!"
+
+msgid "Upcoming live broadcast"
+msgstr "Planlanmış canlı yayın"
 
 msgid "Uploads"
 msgstr "Yüklemeler"
@@ -430,8 +530,17 @@ msgstr ""
 msgid "Video download started!"
 msgstr "Video indirme başladı!"
 
+msgid "Video url not found!"
+msgstr ""
+
+msgid "Videos and Shorts"
+msgstr "Videolar ve Shorts"
+
 msgid "Videos from this video channel"
 msgstr "Bu video kanalından videolar"
+
+msgid "Videos only"
+msgstr "Yalnızca videolar"
 
 msgid "View count"
 msgstr "Görüntüleme sayısı"
@@ -439,27 +548,38 @@ msgstr "Görüntüleme sayısı"
 msgid "Watch YouTube videos"
 msgstr "YouTube videolarını izle"
 
+msgid "Webpage not found!"
+msgstr ""
+
 msgid "What do you want to do?"
 msgstr "Ne yapmak istiyorsun?"
 
-msgid ""
-"What maximum resolution used when playing video, if available.\n"
-"If you have a slow Internet connection, you can use a lower resolution."
-msgstr ""
-"Varsa video oynatılırken hangi maksimum çözünürlük kullanılır?\n"
-"İnternet bağlantınız yavaşsa daha düşük bir çözünürlük kullanabilirsiniz."
-
-msgid "What to do when stop playback in videoplayer."
+#, fuzzy
+msgid "What to do when playback is stopped in the video player."
 msgstr "Video oynatıcıda oynatmayı durdurduğunda ne yapmalı."
 
 msgid "What to do when the video ends."
 msgstr "Video bittiğinde ne yapmalı."
 
-msgid "When playback stop:"
+#, fuzzy
+msgid "When playback stops:"
 msgstr "Oynatma durduğunda:"
 
 msgid "When video ends:"
 msgstr "Video bittiğinde:"
+
+msgid ""
+"Which audio track to play when a video has several.\n"
+"Original is the language the video was made in, search language also takes a dubbed track in that language."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"Which maximum resolution is used when playing a video, if available.\n"
+"If you have a slow Internet connection, you can use a lower resolution."
+msgstr ""
+"Varsa video oynatılırken hangi maksimum çözünürlük kullanılır?\n"
+"İnternet bağlantınız yavaşsa daha düşük bir çözünürlük kullanabilirsiniz."
 
 msgid "Yes"
 msgstr "Evet"
@@ -481,8 +601,9 @@ msgstr ""
 "Bu eklenti için YouTube hesabınıza erişim yetkiniz zaten var.\n"
 "Erişim verilerini güncellemek için tekrar yapmak ister misiniz?"
 
+#, fuzzy
 msgid ""
-"You have disabled downloaded file merge.\n"
+"You have disabled the merge of downloaded files.\n"
 "Installed FFmpeg is no longer necessary.\n"
 "Do you want to remove FFmpeg?"
 msgstr ""
@@ -498,25 +619,3 @@ msgstr "YouTube kurulumu"
 
 msgid "YouTube starting. Please wait..."
 msgstr "YouTube başlıyor. Lütfen bekleyin ..."
-
-msgid "Favorite channels"
-msgstr "Favori kanallar"
-
-msgid ""
-"There are no favorite channels yet.\n"
-"Use the menu button in a video or channel list to add a channel."
-msgstr ""
-"Henüz favori kanal yok.\n"
-"Kanal eklemek için bir video veya kanal listesinde Menü tuşunu kullanın."
-
-msgid "Add channel to favorites"
-msgstr "Kanalı favorilere ekle"
-
-msgid "Remove channel from favorites"
-msgstr "Kanalı favorilerden kaldır"
-
-msgid "Added to favorites!"
-msgstr "Favorilere eklendi!"
-
-msgid "Removed from favorites!"
-msgstr "Favorilerden kaldırıldı!"

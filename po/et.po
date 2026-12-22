@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: enigma2.plugins.mytube\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-03-13 20:19+0200\n"
+"POT-Creation-Date: 2026-12-20 14:12+0100\n"
 "PO-Revision-Date: 2018-11-18 12:37+0200\n"
 "Last-Translator: rimas\n"
 "Language-Team: \n"
@@ -27,8 +27,27 @@ msgstr " vaatamist"
 msgid "%.1fMB"
 msgstr ""
 
+#, python-format
+msgid "%s audio"
+msgstr ""
+
 msgid "Active video downloads"
 msgstr "Aktiivsed allalaadimised"
+
+msgid "Add channel to favorites"
+msgstr "Lisa kanal lemmikutesse"
+
+msgid "Add live stream to bouquet"
+msgstr ""
+
+msgid "Added to favorites!"
+msgstr "Lisatud lemmikutesse!"
+
+msgid "Added to the YouTube bouquet!"
+msgstr ""
+
+msgid "Age gate content player response not found!"
+msgstr ""
 
 msgid "All"
 msgstr "Kõik"
@@ -38,6 +57,12 @@ msgstr ""
 
 msgid "Ask user"
 msgstr "Küsitakse"
+
+msgid "Audio track:"
+msgstr ""
+
+msgid "Automatic"
+msgstr ""
 
 msgid "By activity"
 msgstr ""
@@ -58,6 +83,9 @@ msgstr "Vali soovitud tegevus"
 msgid "Close YouTube"
 msgstr "Sulge YouTube"
 
+msgid "Container of the merged video file. MKV and MP4 can be played on PC, TV and phone, TS is the receiver recording format."
+msgstr "Ühendatud videofaili konteiner. MKV ja MP4 mängivad arvutis, teleris ja telefonis, TS on vastuvõtja salvestusvorming."
+
 msgid "Created date"
 msgstr "Loodud"
 
@@ -73,17 +101,19 @@ msgstr "Ei meeldi kirjas!"
 msgid "Download directory:"
 msgstr "Allalaadimised:"
 
-msgid "Download feed entries. Please wait..."
-msgstr "Kanalite laadimine. Oota..."
-
-msgid "Download search results. Please wait..."
-msgstr "Otsingu tulemuste laadimine. Oota..."
-
 msgid "Download video"
 msgstr "Laadi alla"
 
 msgid "Downloading"
 msgstr "Allalaadimine"
+
+#, fuzzy
+msgid "Downloading feed entries. Please wait..."
+msgstr "Kanalite laadimine. Oota..."
+
+#, fuzzy
+msgid "Downloading search results. Please wait..."
+msgstr "Otsingu tulemuste laadimine. Oota..."
 
 msgid "Duration: "
 msgstr "Kestus: "
@@ -100,7 +130,8 @@ msgstr "Välju"
 msgid "Exteplayer"
 msgstr ""
 
-msgid "Extract video url. Please wait..."
+#, fuzzy
+msgid "Extracting video url. Please wait..."
 msgstr "Video aadressi eraldamine. Oota..."
 
 msgid ""
@@ -110,10 +141,13 @@ msgstr ""
 "Allalaaditud DASH video ja helifailide liitmiseks on vajalik FFmpeg.\n"
 "Vajadusel FFmpeg paigaldatakse."
 
-#, python-format
+msgid "Favorite channels"
+msgstr "Lemmikkanalid"
+
+#, fuzzy, python-format
 msgid ""
 "Go to %s\n"
-"And enter the code %s"
+"and enter the code %s"
 msgstr ""
 "Mine aadressile %s\n"
 "ja sisesta kood %s"
@@ -124,12 +158,16 @@ msgstr ""
 msgid "HD videos"
 msgstr "HD videod"
 
+#, fuzzy
 msgid ""
 "How many search results will be returned.\n"
-"If greater value then longer time will be needed for thumbnail download."
+"A higher value needs more time to download the thumbnails."
 msgstr ""
 "Otsingu tulemuste arv.\n"
 "Mida suurem arv, seda kauem kulub pisipiltide laadimiseks."
+
+msgid "How many searches are kept in the history."
+msgstr "Mitu otsingut ajaloos hoitakse."
 
 msgid "I dislike this"
 msgstr "Mulle ei meeldi"
@@ -139,6 +177,11 @@ msgstr "Mulle meeldib"
 
 msgid "Info"
 msgstr "Info"
+
+msgid ""
+"Jump over sponsor, self promotion and subscribe reminder parts of a video, as marked by the SponsorBlock community (sponsor.ajay.app).\n"
+"Only the first characters of a hash of the video id are sent there."
+msgstr ""
 
 msgid "Keyboard"
 msgstr "Klaviatuur"
@@ -153,9 +196,10 @@ msgstr "Meeldib kirjas!"
 msgid "Live broadcast"
 msgstr "Otsi otsesaateid"
 
+#, fuzzy
 msgid ""
-"Log in to your YouTube account when plugin starts.\n"
-"This needs to approve in the Google home page!"
+"Log in to your YouTube account when the plugin starts.\n"
+"This needs to be approved on the Google home page!"
 msgstr ""
 "Plugina käivitamisel logi sisse oma YouTube kontole.\n"
 "See tuleb kinnitada Google kodulehel!"
@@ -172,6 +216,9 @@ msgstr ""
 msgid "Merge downloaded files:"
 msgstr "Liida allalaaditud failid:"
 
+msgid "Merged file format:"
+msgstr "Ühendatud faili vorming:"
+
 msgid "Moderate"
 msgstr "Keskmine"
 
@@ -181,11 +228,12 @@ msgstr "Vaadatuimad"
 msgid "Movies"
 msgstr "Filmid"
 
-msgid "My Subscriptions"
-msgstr "Мinu tellimused"
-
 msgid "My feeds"
 msgstr "Minu kanalid"
+
+#, fuzzy
+msgid "My subscriptions"
+msgstr "Minu tellimused"
 
 #, fuzzy, python-format
 msgid "Next %s entry"
@@ -195,6 +243,9 @@ msgstr[1] "Järgmised %s tulemust"
 
 msgid "No"
 msgstr "Ei"
+
+msgid "No supported formats found in video info!"
+msgstr ""
 
 msgid "No, but play video again"
 msgstr "Ei, aga esita video uuesti"
@@ -209,8 +260,11 @@ msgid "Order in which search results will be displayed."
 msgstr "Otsingu tulemuste kuvamise järjestus."
 
 #, fuzzy
-msgid "Order in which subscriptions results will be displayed."
+msgid "Order in which subscriptions will be displayed."
 msgstr "Otsingu tulemuste kuvamise järjestus."
+
+msgid "Original"
+msgstr ""
 
 msgid "Play next"
 msgstr "Esita järgmine"
@@ -226,6 +280,9 @@ msgstr "Esita eelmine video"
 
 msgid "Play video again"
 msgstr "Esita video uuesti"
+
+msgid "Player response not found!"
+msgstr ""
 
 msgid "Playlists"
 msgstr "Pleilistid"
@@ -263,8 +320,14 @@ msgstr "Uusimad"
 msgid "Relevance"
 msgstr "Tähtsus"
 
+msgid "Remove channel from favorites"
+msgstr "Eemalda kanal lemmikutest"
+
 msgid "Remove my rating"
 msgstr "Eemalda minu hinnang"
+
+msgid "Removed from favorites!"
+msgstr "Eemaldatud lemmikutest!"
 
 msgid "Repeat"
 msgstr "Korda"
@@ -284,7 +347,8 @@ msgstr "Tagasi nimekirja"
 msgid "Save search result:"
 msgstr "Salvesta otsingu tulemus:"
 
-msgid "Save your search result in the history, when search completed."
+#, fuzzy
+msgid "Save your search in the history when the search is completed."
 msgstr "Jäta otsingu tulemus meelde."
 
 msgid "Search"
@@ -295,6 +359,13 @@ msgstr "Otsi kanaleid"
 
 msgid "Search for similar"
 msgstr "Otsi sarnaseid"
+
+msgid "Search history size:"
+msgstr "Otsinguajaloo suurus:"
+
+#, fuzzy
+msgid "Search language"
+msgstr "Otsingu keel:"
 
 msgid "Search language:"
 msgstr "Otsingu keel:"
@@ -314,12 +385,23 @@ msgstr "Otsingu tulemusi:"
 msgid "Search videos"
 msgstr "Otsi videoid"
 
+msgid "Shorts only"
+msgstr "Ainult Shorts"
+
+#, python-format
+msgid "Show: %s"
+msgstr "Näita: %s"
+
 msgid "Shows"
 msgstr "Saated"
 
+msgid "Skip sponsor segments:"
+msgstr ""
+
+#, fuzzy
 msgid ""
-"Sorry, download directory not exist!\n"
-"Please specify in the settings existing directory."
+"Sorry, the download directory does not exist!\n"
+"Please specify an existing directory in the settings."
 msgstr ""
 "Allalaadimiste kataloog puudub!\n"
 "Määra seadistustes olemasolev kataloog."
@@ -337,17 +419,18 @@ msgstr "Otsingu tulemuste järjestus:"
 
 #, fuzzy
 msgid "Sort subscriptions:"
-msgstr "Мinu tellimused"
+msgstr "Minu tellimused"
 
-msgid ""
-"Specify or you want to use DASH MP4 format streams if available.\n"
-"This requires playing two streams together and may cause problems for some receivers."
-msgstr ""
-
-msgid "Specify the directory where save downloaded video files."
+#, fuzzy
+msgid "Specify the directory where downloaded video files are saved."
 msgstr "Määra kataloog, kuhu tõmmatud videod salvestada."
 
 msgid "Specify the player which will be used for YouTube media playback."
+msgstr ""
+
+msgid ""
+"Specify whether you want to use DASH MP4 format streams if available.\n"
+"This requires playing two streams together and may cause problems for some receivers."
 msgstr ""
 
 msgid "Stop playing this movie?"
@@ -356,22 +439,31 @@ msgstr "Kas peatada video esitus?"
 msgid "Subscribe"
 msgstr "Telli"
 
-msgid "Subscribe this video channel"
+#, fuzzy
+msgid "Subscribe to this video channel"
 msgstr "Telli see kanal"
 
 msgid "Subscribed!"
 msgstr "Tellitud!"
 
 msgid ""
-"There was an error in creating entry list!\n"
+"There are no favorite channels yet.\n"
+"Use the menu button in a video or channel list to add a channel."
+msgstr ""
+"Lemmikkanaleid veel pole.\n"
+"Kanali lisamiseks kasuta video- või kanalite loendis menüünuppu."
+
+#, fuzzy
+msgid ""
+"There was an error in creating the entry list!\n"
 "Maybe try other feeds..."
 msgstr ""
 "Viga nimekirja loomisel!\n"
 "Ehk proovid teisi kanaleid..."
 
-#, python-format
+#, fuzzy, python-format
 msgid ""
-"There was an error in extract video url:\n"
+"There was an error in extracting the video url:\n"
 "%s\n"
 "Video Id %s"
 msgstr ""
@@ -382,8 +474,19 @@ msgstr ""
 msgid "There was an error!"
 msgstr "Toimus viga!"
 
+msgid "This live stream is already in the bouquet."
+msgstr ""
+
 msgid "Title"
 msgstr "Nimi"
+
+#, fuzzy
+msgid ""
+"To log in, open the Google home page in a web browser and enter the code!\n"
+"Do you have Internet access on another device now, so that we can continue?"
+msgstr ""
+"Autentimiseks tuleb avada veebilehitseja Google kodulehel ja sisestada kood!\n"
+"Kas omad teise seadmega ligipääsu internetile ja saame jätkata?"
 
 msgid ""
 "To merge downloaded files FFmpeg will be installed.\n"
@@ -394,17 +497,11 @@ msgstr ""
 "FFmpeg võib võtta palju ruumi!\n"
 "Kas soovid jätkata?"
 
-msgid ""
-"To perform authentication will need in a web browser open Google home page, and enter the code!\n"
-"Do you currently have Internet access on the other device and we can continue?"
-msgstr ""
-"Autentimiseks tuleb avada veebilehitseja Google kodulehel ja sisestada kood!\n"
-"Kas omad teise seadmega ligipääsu internetile ja saame jätkata?"
-
 msgid "Top rated"
 msgstr "Kõrgeima hinnanguga"
 
-msgid "Try to exclude all restricted content from the search result."
+#, fuzzy
+msgid "Try to exclude all restricted content from the search results."
 msgstr "Ürita piiratud sisu otsingu tulemustest eemaldada."
 
 msgid "Unsubscribe"
@@ -412,6 +509,9 @@ msgstr "Loobu tellimusest"
 
 msgid "Unsubscribed!"
 msgstr "Tellimusest loobutud!"
+
+msgid "Upcoming live broadcast"
+msgstr "Tulev otseülekanne"
 
 msgid "Uploads"
 msgstr "Minu lisatud"
@@ -425,8 +525,17 @@ msgstr ""
 msgid "Video download started!"
 msgstr "Alustati allalaadimist!"
 
+msgid "Video url not found!"
+msgstr ""
+
+msgid "Videos and Shorts"
+msgstr "Videod ja Shorts"
+
 msgid "Videos from this video channel"
 msgstr "Videod sellelt kanalilt"
+
+msgid "Videos only"
+msgstr "Ainult videod"
 
 msgid "View count"
 msgstr "Vaatamisi"
@@ -434,27 +543,38 @@ msgstr "Vaatamisi"
 msgid "Watch YouTube videos"
 msgstr "Vaata YouTube videoid"
 
+msgid "Webpage not found!"
+msgstr ""
+
 msgid "What do you want to do?"
 msgstr "Mida soovid teha?"
 
-msgid ""
-"What maximum resolution used when playing video, if available.\n"
-"If you have a slow Internet connection, you can use a lower resolution."
-msgstr ""
-"Vali suurim kasutatav videolahutus.\n"
-"Omades aeglast netiühendust kasuta madalamat lahutust."
-
-msgid "What to do when stop playback in videoplayer."
+#, fuzzy
+msgid "What to do when playback is stopped in the video player."
 msgstr "Tegevus taasesituse peatamisel."
 
 msgid "What to do when the video ends."
 msgstr "Tegevus video lõppedes."
 
-msgid "When playback stop:"
+#, fuzzy
+msgid "When playback stops:"
 msgstr "Taasesituse lõppedes:"
 
 msgid "When video ends:"
 msgstr "Video lõppedes:"
+
+msgid ""
+"Which audio track to play when a video has several.\n"
+"Original is the language the video was made in, search language also takes a dubbed track in that language."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"Which maximum resolution is used when playing a video, if available.\n"
+"If you have a slow Internet connection, you can use a lower resolution."
+msgstr ""
+"Vali suurim kasutatav videolahutus.\n"
+"Omades aeglast netiühendust kasuta madalamat lahutust."
 
 msgid "Yes"
 msgstr "Jah"
@@ -476,8 +596,9 @@ msgstr ""
 "Oled selle plugina ligipääsu oma YouTube kontole juba autoriseerinud.\n"
 "Kas soovid seda teha uuesti, et uuendada ligipääsu andmeid?"
 
+#, fuzzy
 msgid ""
-"You have disabled downloaded file merge.\n"
+"You have disabled the merge of downloaded files.\n"
 "Installed FFmpeg is no longer necessary.\n"
 "Do you want to remove FFmpeg?"
 msgstr ""
@@ -493,25 +614,3 @@ msgstr "YouTube seadistamine"
 
 msgid "YouTube starting. Please wait..."
 msgstr "YouTube käivitub. Oota..."
-
-msgid "Favorite channels"
-msgstr "Lemmikkanalid"
-
-msgid ""
-"There are no favorite channels yet.\n"
-"Use the menu button in a video or channel list to add a channel."
-msgstr ""
-"Lemmikkanaleid veel pole.\n"
-"Kanali lisamiseks kasuta video- või kanalite loendis menüünuppu."
-
-msgid "Add channel to favorites"
-msgstr "Lisa kanal lemmikutesse"
-
-msgid "Remove channel from favorites"
-msgstr "Eemalda kanal lemmikutest"
-
-msgid "Added to favorites!"
-msgstr "Lisatud lemmikutesse!"
-
-msgid "Removed from favorites!"
-msgstr "Eemaldatud lemmikutest!"

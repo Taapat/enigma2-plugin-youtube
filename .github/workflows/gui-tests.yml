@@ -1,0 +1,118 @@
+name: GUI tests
+
+# Opens the plugin screens on the sources of several enigma2 images
+# (test/try_plugin.py with the stubs of test/enigmahelper.py). The run signs
+# in, subscribes and unsubscribes a channel: it needs the secret
+# YOUTUBE_PLUGIN_TOKEN (refresh token of a test account) and is skipped
+# without it.
+
+on:
+  push:
+    paths:
+      - 'src/**'
+      - 'test/**'
+      - '.github/scripts/gui-test-setup.sh'
+      - '.github/workflows/gui-tests.yml'
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'test/**'
+      - '.github/scripts/gui-test-setup.sh'
+      - '.github/workflows/gui-tests.yml'
+  schedule:
+    - cron: '30 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  token:
+    runs-on: ubuntu-24.04
+    outputs:
+      present: ${{ steps.check.outputs.present }}
+    steps:
+      - id: check
+        env:
+          TOKEN: ${{ secrets.YOUTUBE_PLUGIN_TOKEN }}
+        run: |
+          if [ -n "$TOKEN" ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else echo "::notice::YOUTUBE_PLUGIN_TOKEN not set, GUI tests skipped"; fi
+
+  python3:
+    name: ${{ matrix.owner }} ${{ matrix.branch }}
+    needs: token
+    if: needs.token.outputs.present == 'true'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {owner: OpenPLi, branch: develop, python: '3.10', twisted: '==20.3.0'}
+          - {owner: OpenPLi, branch: release-9.1, python: '3.10', twisted: '==20.3.0'}
+          - {owner: openatv, branch: master, python: '3.12', twisted: ''}
+          - {owner: OpenViX, branch: Developer, python: '3.12', twisted: ''}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Checkout enigma2 of ${{ matrix.owner }} ${{ matrix.branch }}
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ matrix.owner }}/enigma2
+          ref: ${{ matrix.branch }}
+          path: enigma2
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Install dependencies
+        run: |
+          pip install "twisted${{ matrix.twisted }}" pyopenssl service_identity pytest  # NOSONAR
+          if [ "${{ matrix.owner }}" != OpenPLi ]; then pip install requests chardet six; fi  # NOSONAR
+
+      - name: Prepare enigma2
+        run: bash .github/scripts/gui-test-setup.sh "${{ matrix.owner }}" "${{ matrix.branch }}"
+
+      - name: Test plugin screens
+        env:
+          YOUTUBE_PLUGIN_TOKEN: ${{ secrets.YOUTUBE_PLUGIN_TOKEN }}
+          E2_VERSION: ${{ matrix.owner }}
+          PYTHONPATH: ./test:./enigma2:./enigma2/lib/python
+        run: python -m pytest -rx -v -s test/try_plugin.py
+
+  python2:
+    name: ${{ matrix.owner }} ${{ matrix.branch }} (Python 2.7)
+    needs: token
+    if: needs.token.outputs.present == 'true'
+    runs-on: ubuntu-24.04
+    container: python:2.7.18-buster
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {owner: OpenPLi, branch: release-8.3}
+          - {owner: OpenPLi, branch: release-6.2}
+          - {owner: openatv, branch: '6.4'}
+          - {owner: Taapat, branch: bh}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Checkout enigma2 of ${{ matrix.owner }} ${{ matrix.branch }}
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ matrix.owner }}/enigma2
+          ref: ${{ matrix.branch }}
+          path: enigma2
+
+      - name: Install dependencies
+        run: pip install "twisted==20.3.0" "zope.interface==4.4.2" "PyHamcrest==1.9.0" pyopenssl service_identity "pytest<5"  # NOSONAR
+
+      - name: Prepare enigma2
+        run: bash .github/scripts/gui-test-setup.sh "${{ matrix.owner }}" "${{ matrix.branch }}"
+
+      - name: Test plugin screens
+        env:
+          YOUTUBE_PLUGIN_TOKEN: ${{ secrets.YOUTUBE_PLUGIN_TOKEN }}
+          E2_VERSION: ${{ matrix.owner }}
+          PYTHONPATH: ./test:./enigma2:./enigma2/lib/python
+        run: python -m pytest -rx -v -s test/try_plugin.py

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: enigma2.plugins.mytube\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-03-13 20:19+0200\n"
+"POT-Creation-Date: 2026-12-20 14:12+0100\n"
 "PO-Revision-Date: 2015-07-25 18:37+0100\n"
 "Last-Translator: kvinto <kvinto@rambler.ru>\n"
 "Language-Team: <kvinto  sat-ukraine.info>\n"
@@ -10,7 +10,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 1.7.4\n"
 
 #, python-format
@@ -27,8 +27,27 @@ msgstr " переглядів"
 msgid "%.1fMB"
 msgstr "%.1fМБ"
 
+#, python-format
+msgid "%s audio"
+msgstr ""
+
 msgid "Active video downloads"
 msgstr "Активні відеозавантаження"
+
+msgid "Add channel to favorites"
+msgstr "Додати канал до обраного"
+
+msgid "Add live stream to bouquet"
+msgstr ""
+
+msgid "Added to favorites!"
+msgstr "Додано до обраного!"
+
+msgid "Added to the YouTube bouquet!"
+msgstr ""
+
+msgid "Age gate content player response not found!"
+msgstr ""
 
 msgid "All"
 msgstr "Всі"
@@ -38,6 +57,12 @@ msgstr ""
 
 msgid "Ask user"
 msgstr "Запитати користувача"
+
+msgid "Audio track:"
+msgstr ""
+
+msgid "Automatic"
+msgstr ""
 
 msgid "By activity"
 msgstr ""
@@ -58,6 +83,9 @@ msgstr "Виберіть, що будете робити"
 msgid "Close YouTube"
 msgstr "Закрити YouTube"
 
+msgid "Container of the merged video file. MKV and MP4 can be played on PC, TV and phone, TS is the receiver recording format."
+msgstr "Контейнер об'єднаного відеофайлу. MKV і MP4 відтворюються на комп'ютері, телевізорі й телефоні, TS — формат записів ресивера."
+
 msgid "Created date"
 msgstr "Дата створення"
 
@@ -73,17 +101,19 @@ msgstr "Не сподобалося!"
 msgid "Download directory:"
 msgstr "Каталог для завантаження:"
 
-msgid "Download feed entries. Please wait..."
-msgstr "Відбувається завантаження фідів. Зачекайте..."
-
-msgid "Download search results. Please wait..."
-msgstr "Завантаження результатів пошуку. Зачекайте..."
-
 msgid "Download video"
 msgstr "Завантажити відео"
 
 msgid "Downloading"
 msgstr "Заванаження"
+
+#, fuzzy
+msgid "Downloading feed entries. Please wait..."
+msgstr "Відбувається завантаження фідів. Зачекайте..."
+
+#, fuzzy
+msgid "Downloading search results. Please wait..."
+msgstr "Завантаження результатів пошуку. Зачекайте..."
 
 msgid "Duration: "
 msgstr "Тривалість: "
@@ -100,7 +130,8 @@ msgstr "Вихід"
 msgid "Exteplayer"
 msgstr "Exteplayer"
 
-msgid "Extract video url. Please wait..."
+#, fuzzy
+msgid "Extracting video url. Please wait..."
 msgstr "Витяг відеопосилання. Зачекайте..."
 
 msgid ""
@@ -110,10 +141,13 @@ msgstr ""
 "FFmpeg буде використовуватися для об'єднання завантажених відео та аудіо файлів DASH.\n"
 "FFmpeg буде встановлено, якщо необхідно."
 
-#, python-format
+msgid "Favorite channels"
+msgstr "Обрані канали"
+
+#, fuzzy, python-format
 msgid ""
 "Go to %s\n"
-"And enter the code %s"
+"and enter the code %s"
 msgstr ""
 "Ідіть на %s\n"
 "Та введіть код %s"
@@ -124,12 +158,16 @@ msgstr ""
 msgid "HD videos"
 msgstr "HD відео"
 
+#, fuzzy
 msgid ""
 "How many search results will be returned.\n"
-"If greater value then longer time will be needed for thumbnail download."
+"A higher value needs more time to download the thumbnails."
 msgstr ""
 "Скільки результатів пошуку будуть показані.\n"
 "Чим більше значення, тим більше часу буде потрібно для завантаження мініатюр."
+
+msgid "How many searches are kept in the history."
+msgstr "Скільки пошукових запитів зберігається в історії."
 
 msgid "I dislike this"
 msgstr "Мені не сподобалося"
@@ -139,6 +177,11 @@ msgstr "Мені сподобалося"
 
 msgid "Info"
 msgstr "Інформація"
+
+msgid ""
+"Jump over sponsor, self promotion and subscribe reminder parts of a video, as marked by the SponsorBlock community (sponsor.ajay.app).\n"
+"Only the first characters of a hash of the video id are sent there."
+msgstr ""
 
 msgid "Keyboard"
 msgstr "Клавіатура"
@@ -153,9 +196,10 @@ msgstr "Сподобалося!"
 msgid "Live broadcast"
 msgstr "Шукати прямі трансляції"
 
+#, fuzzy
 msgid ""
-"Log in to your YouTube account when plugin starts.\n"
-"This needs to approve in the Google home page!"
+"Log in to your YouTube account when the plugin starts.\n"
+"This needs to be approved on the Google home page!"
 msgstr ""
 "Використовувати Ваш аккаунт YouTube, при запуску плагіна.\n"
 "Це треба підтвердити на домашній сторінці Google!"
@@ -172,6 +216,9 @@ msgstr "Медіаплеєр:"
 msgid "Merge downloaded files:"
 msgstr "Об'єднати завантажені файли:"
 
+msgid "Merged file format:"
+msgstr "Формат об'єднаного файлу:"
+
 msgid "Moderate"
 msgstr "Помірно"
 
@@ -181,20 +228,25 @@ msgstr "Лідери переглядів"
 msgid "Movies"
 msgstr "Фільми"
 
-msgid "My Subscriptions"
-msgstr "Мої підписки"
-
 msgid "My feeds"
 msgstr "Мої фіди"
 
-#, fuzzy, python-format
+#, fuzzy
+msgid "My subscriptions"
+msgstr "Мої підписки"
+
+#, python-format
 msgid "Next %s entry"
 msgid_plural "Next %s entries"
 msgstr[0] "Наступний %s запис"
 msgstr[1] "Наступні %s записи"
+msgstr[2] "Наступні %s записів"
 
 msgid "No"
 msgstr "Ні"
+
+msgid "No supported formats found in video info!"
+msgstr ""
 
 msgid "No, but play video again"
 msgstr "Ні, програти це відео ще раз"
@@ -209,8 +261,11 @@ msgid "Order in which search results will be displayed."
 msgstr "Порядок, відображення результатів пошуку."
 
 #, fuzzy
-msgid "Order in which subscriptions results will be displayed."
+msgid "Order in which subscriptions will be displayed."
 msgstr "Порядок, відображення результатів пошуку."
+
+msgid "Original"
+msgstr ""
 
 msgid "Play next"
 msgstr "Відтворити наступне"
@@ -227,17 +282,21 @@ msgstr "Відтворити попереднє відео"
 msgid "Play video again"
 msgstr "Відтворити відео знову"
 
+msgid "Player response not found!"
+msgstr ""
+
 msgid "Playlists"
 msgstr "Плейлисти"
 
 msgid "Please select the download directory"
 msgstr "Пожалуйста, выберите каталог для загрузки"
 
-#, fuzzy, python-format
+#, python-format
 msgid "Previous %s entry"
 msgid_plural "Previous %s entries"
 msgstr[0] "Попередній запис %s"
 msgstr[1] "Попередні записи %s"
+msgstr[2] "Попередні %s записів"
 
 msgid "Public feeds"
 msgstr "Публічні фіди"
@@ -263,8 +322,14 @@ msgstr "Недавні"
 msgid "Relevance"
 msgstr "Актуальність"
 
+msgid "Remove channel from favorites"
+msgstr "Видалити канал з обраного"
+
 msgid "Remove my rating"
 msgstr "Видалити мій рейтинг"
+
+msgid "Removed from favorites!"
+msgstr "Видалено з обраного!"
 
 msgid "Repeat"
 msgstr "Повторення"
@@ -284,7 +349,8 @@ msgstr "Повернутися до списку"
 msgid "Save search result:"
 msgstr "Зберегти результат пошуку:"
 
-msgid "Save your search result in the history, when search completed."
+#, fuzzy
+msgid "Save your search in the history when the search is completed."
 msgstr "Зберегти результат пошуку в історії, після завершення."
 
 msgid "Search"
@@ -295,6 +361,13 @@ msgstr "Пошук каналів"
 
 msgid "Search for similar"
 msgstr "Шукати схоже"
+
+msgid "Search history size:"
+msgstr "Розмір історії пошуку:"
+
+#, fuzzy
+msgid "Search language"
+msgstr "Мова пошуку:"
 
 msgid "Search language:"
 msgstr "Мова пошуку:"
@@ -314,12 +387,23 @@ msgstr "Результати пошуку:"
 msgid "Search videos"
 msgstr "Пошук відео"
 
+msgid "Shorts only"
+msgstr "Лише Shorts"
+
+#, python-format
+msgid "Show: %s"
+msgstr "Показати: %s"
+
 msgid "Shows"
 msgstr "Шоу"
 
+msgid "Skip sponsor segments:"
+msgstr ""
+
+#, fuzzy
 msgid ""
-"Sorry, download directory not exist!\n"
-"Please specify in the settings existing directory."
+"Sorry, the download directory does not exist!\n"
+"Please specify an existing directory in the settings."
 msgstr ""
 "На жаль, каталог для завантаження не існує!\n"
 "Будь ласка, вкажіть в налаштуваннях існуючий каталог."
@@ -339,16 +423,17 @@ msgstr "Сортувати результати пошуку по:"
 msgid "Sort subscriptions:"
 msgstr "Мої підписки"
 
-msgid ""
-"Specify or you want to use DASH MP4 format streams if available.\n"
-"This requires playing two streams together and may cause problems for some receivers."
-msgstr ""
-
-msgid "Specify the directory where save downloaded video files."
+#, fuzzy
+msgid "Specify the directory where downloaded video files are saved."
 msgstr "Вкажіть каталог, для збереження відеофайлів."
 
 msgid "Specify the player which will be used for YouTube media playback."
 msgstr "Вкажіть програвач, який використовуватиметься для відтворення YouTube."
+
+msgid ""
+"Specify whether you want to use DASH MP4 format streams if available.\n"
+"This requires playing two streams together and may cause problems for some receivers."
+msgstr ""
 
 msgid "Stop playing this movie?"
 msgstr "Вийти з цього відео?"
@@ -356,22 +441,31 @@ msgstr "Вийти з цього відео?"
 msgid "Subscribe"
 msgstr "Підписатися"
 
-msgid "Subscribe this video channel"
+#, fuzzy
+msgid "Subscribe to this video channel"
 msgstr "Підписатися на цей відеоканал"
 
 msgid "Subscribed!"
 msgstr "Підписка оформлена!"
 
 msgid ""
-"There was an error in creating entry list!\n"
+"There are no favorite channels yet.\n"
+"Use the menu button in a video or channel list to add a channel."
+msgstr ""
+"Обраних каналів ще немає.\n"
+"Щоб додати канал, натисніть кнопку Меню у списку відео або каналів."
+
+#, fuzzy
+msgid ""
+"There was an error in creating the entry list!\n"
 "Maybe try other feeds..."
 msgstr ""
 "Помилка у створенні списку!\n"
 "Спробуйте інші канали..."
 
-#, python-format
+#, fuzzy, python-format
 msgid ""
-"There was an error in extract video url:\n"
+"There was an error in extracting the video url:\n"
 "%s\n"
 "Video Id %s"
 msgstr ""
@@ -383,8 +477,19 @@ msgstr ""
 msgid "There was an error!"
 msgstr "Помилка в створенні рейтингу!"
 
+msgid "This live stream is already in the bouquet."
+msgstr ""
+
 msgid "Title"
 msgstr "Назва"
+
+#, fuzzy
+msgid ""
+"To log in, open the Google home page in a web browser and enter the code!\n"
+"Do you have Internet access on another device now, so that we can continue?"
+msgstr ""
+"Для виконання перевірки аутентичності потрібно буде в веб-браузері відкрити домашню сторінку Google, та ввести код!\n"
+"Чи є у вас в даний час доступ до інтернету на іншому пристрої, та ми можемо продовжити?"
 
 msgid ""
 "To merge downloaded files FFmpeg will be installed.\n"
@@ -395,17 +500,11 @@ msgstr ""
 "FFmpeg може зайняти багато місця!\n"
 "Хочете продовжити?"
 
-msgid ""
-"To perform authentication will need in a web browser open Google home page, and enter the code!\n"
-"Do you currently have Internet access on the other device and we can continue?"
-msgstr ""
-"Для виконання перевірки аутентичності потрібно буде в веб-браузері відкрити домашню сторінку Google, та ввести код!\n"
-"Чи є у вас в даний час доступ до інтернету на іншому пристрої, та ми можемо продовжити?"
-
 msgid "Top rated"
 msgstr "Кращі по рейтингу"
 
-msgid "Try to exclude all restricted content from the search result."
+#, fuzzy
+msgid "Try to exclude all restricted content from the search results."
 msgstr "Спробувати виключити весь обмежений вміст з результатів пошуку."
 
 msgid "Unsubscribe"
@@ -413,6 +512,9 @@ msgstr "Відмінити підписку"
 
 msgid "Unsubscribed!"
 msgstr "Підписка відмінена!"
+
+msgid "Upcoming live broadcast"
+msgstr "Запланована трансляція"
 
 msgid "Uploads"
 msgstr "Мої завантаження"
@@ -426,8 +528,17 @@ msgstr ""
 msgid "Video download started!"
 msgstr "Завантаження відео розпочалось!"
 
+msgid "Video url not found!"
+msgstr ""
+
+msgid "Videos and Shorts"
+msgstr "Відео та Shorts"
+
 msgid "Videos from this video channel"
 msgstr "Відео з цього відеоканалу"
+
+msgid "Videos only"
+msgstr "Лише відео"
 
 msgid "View count"
 msgstr "Кількість переглядів"
@@ -435,27 +546,38 @@ msgstr "Кількість переглядів"
 msgid "Watch YouTube videos"
 msgstr "Перегляд відео з YouTube"
 
+msgid "Webpage not found!"
+msgstr ""
+
 msgid "What do you want to do?"
 msgstr "Що ви хочете зробити?"
 
-msgid ""
-"What maximum resolution used when playing video, if available.\n"
-"If you have a slow Internet connection, you can use a lower resolution."
-msgstr ""
-"Яка максимальна роздільність екрану має використовуватися при відтворенні відео, якщо така є.\n"
-"Якщо у вас повільне підключення до інтернету, ви можете використовувати більш низьку роздільність."
-
-msgid "What to do when stop playback in videoplayer."
+#, fuzzy
+msgid "What to do when playback is stopped in the video player."
 msgstr "Що робити, якщо зупинити відтворення в відеоплеєрі."
 
 msgid "What to do when the video ends."
 msgstr "Що робити, коли відео закінчилося."
 
-msgid "When playback stop:"
+#, fuzzy
+msgid "When playback stops:"
 msgstr "Коли відтворення зупинено:"
 
 msgid "When video ends:"
 msgstr "Коли відео закінчилося:"
+
+msgid ""
+"Which audio track to play when a video has several.\n"
+"Original is the language the video was made in, search language also takes a dubbed track in that language."
+msgstr ""
+
+#, fuzzy
+msgid ""
+"Which maximum resolution is used when playing a video, if available.\n"
+"If you have a slow Internet connection, you can use a lower resolution."
+msgstr ""
+"Яка максимальна роздільність екрану має використовуватися при відтворенні відео, якщо така є.\n"
+"Якщо у вас повільне підключення до інтернету, ви можете використовувати більш низьку роздільність."
 
 msgid "Yes"
 msgstr "Так"
@@ -477,8 +599,9 @@ msgstr ""
 "Ви вже авторизовали доступ цього плагіну до вашого облікового запису YouTube.\n"
 "Ви хочете це зробити знову, щоб оновити дані доступу?"
 
+#, fuzzy
 msgid ""
-"You have disabled downloaded file merge.\n"
+"You have disabled the merge of downloaded files.\n"
 "Installed FFmpeg is no longer necessary.\n"
 "Do you want to remove FFmpeg?"
 msgstr ""
@@ -494,25 +617,3 @@ msgstr "Налаштування YouTube"
 
 msgid "YouTube starting. Please wait..."
 msgstr "YouTube запускається. Зачекайте..."
-
-msgid "Favorite channels"
-msgstr "Обрані канали"
-
-msgid ""
-"There are no favorite channels yet.\n"
-"Use the menu button in a video or channel list to add a channel."
-msgstr ""
-"Обраних каналів ще немає.\n"
-"Щоб додати канал, натисніть кнопку Меню у списку відео або каналів."
-
-msgid "Add channel to favorites"
-msgstr "Додати канал до обраного"
-
-msgid "Remove channel from favorites"
-msgstr "Видалити канал з обраного"
-
-msgid "Added to favorites!"
-msgstr "Додано до обраного!"
-
-msgid "Removed from favorites!"
-msgstr "Видалено з обраного!"

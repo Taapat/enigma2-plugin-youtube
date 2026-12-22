@@ -1,0 +1,65 @@
+name: Bug scan (advisory)
+
+# Advisory only - this workflow NEVER fails the build. It surfaces likely
+# bugs that the main `ruff` gate (E/F/W) does not cover:
+#   * ruff bugbear / pylint-error rules (B018 useless expression = the "call
+#     without parens" class, B006 mutable default, B023 loop closure, S307
+#     eval, PLW0127 self assign, ...)
+#   * pyflakes scope analysis (used before assignment, undefined names)
+# Findings land in the run's Job Summary and as annotations.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    name: Bug scan (advisory)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Install tools
+        run: python -m pip install --require-hashes -r .github/workflows/bugscan-requirements.txt  # NOSONAR
+
+      - name: Ruff bug-focused rules
+        run: |
+          set +e
+          SEL='B006,B008,B012,B014,B015,B017,B018,B023,B033,B034,S307,PLE,PLW0127,PLW0128,PLW0129,PLW0133,PLW0602,PLW0711,PLW1501,PLW3301,RUF018,SIM222,SIM223'
+          {
+            echo '## Ruff bug-focused scan'
+            echo '_Advisory - does not block a merge._'
+            echo
+            echo '```'
+            ruff check src test setup.py --exit-zero --output-format=concise --select "$SEL"
+            echo '```'
+            echo '### Rule counts'
+            echo '```'
+            ruff check src test setup.py --exit-zero --statistics --select "$SEL"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          ruff check src test setup.py --exit-zero --output-format=github --select "$SEL"
+          exit 0
+
+      - name: Pyflakes scope analysis
+        run: |
+          set +e
+          findings=$(python -m pyflakes src test setup.py 2>&1 \
+            | grep -E "referenced before assignment|undefined name|redefinition of unused" \
+            | grep -v "unable to detect")
+          {
+            echo '## Pyflakes (used before assignment / undefined / shadowing)'
+            echo
+            echo '```'
+            echo "${findings:-no high-signal pyflakes findings}"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit 0
